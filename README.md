@@ -12,9 +12,12 @@ El repo es público: con ese link alcanza, no hace falta cuenta de GitHub. Se ac
 
 La primera vez hay que activar Pages: *Settings → Pages → Build and deployment → Source: GitHub Actions*.
 
+Para pasarle la actualización a quien hostea (FTP / raíz web): ver **`DESPLIEGUE.md`**.
+
 ## Contenido
 
 - `mirror/` — HTML, CSS, JS e imágenes
+- `DESPLIEGUE.md` — checklist para subir `mirror/` a producción
 - `serve.py` — servidor local que reescribe URLs al localhost
 - `scripts/fetch_instagram.py` — trae los 2 últimos posts de @turismoepuyen
 - `urls.txt` / `failed-urls.txt` — sitemap y descargas fallidas
@@ -36,6 +39,8 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-11-13 — Checklist de despliegue para el hosting (`DESPLIEGUE.md`).
+- mariano: 2026-11-13 — Menú: Guías después de Actividades; página `/guias/` con tarjetones.
 - mariano: 2026-11-12 — Actividades: video de YouTube (Primavera y Verano) arriba del listado.
 - mariano: 2026-11-12 — Servicios: grilla de tarjetas, sin mapa.
 - mariano: 2026-11-03 — Actividades: agregada tarjeta Piedra Pintada (07) con `/actividades/piedrapintada2.jpg`.
