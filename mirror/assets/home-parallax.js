@@ -19,8 +19,10 @@
   // Frame state - one paint per scroll tick.
   let ticking = false;
 
-  // Story timing defaults - hold after the last beat; pace stretches each beat.
+  // Story timing defaults - hold after the last beat; short stories get a floor so they don't fling past.
   const STORY_HOLD = 0.45;
+  const STORY_MIN_HOLD = 1.25;
+  const STORY_MIN_TRAVEL = 3.6;
 
   // Stage veil - soft white wash while the hero still peeks through.
   const veil = document.createElement("div");
@@ -112,7 +114,7 @@
     return Number.isFinite(n) && n > 0 ? Math.floor(n) : 2;
   }
 
-  // Story hold - extra viewport travel after the last layer settles.
+  // Story hold - authored rest after the last layer settles.
   function storyHold(story) {
     const n = Number(story.getAttribute("data-hold"));
     return Number.isFinite(n) && n >= 0 ? n : STORY_HOLD;
@@ -144,6 +146,19 @@
     };
   }
 
+  // Effective hold - pad short stories so content can settle before the next module.
+  function storyHoldEffective(story) {
+    const timeline = storyTimeline(story);
+    const reveal = timeline.end * storyPace(story);
+    const authored = storyHold(story);
+    let hold = Math.max(authored, STORY_MIN_HOLD, STORY_MIN_TRAVEL - reveal);
+    // One-beat modules land fully on - keep almost all travel as rest, not empty reveal.
+    if (timeline.beats <= 1) {
+      hold = Math.max(hold, STORY_MIN_TRAVEL - 0.35);
+    }
+    return hold;
+  }
+
   // Hold spacer - modules that only linger (e.g. cultura video) without layer beats.
   function sizeHolds() {
     holds.forEach((mod) => {
@@ -160,11 +175,11 @@
     });
   }
 
-  // Story height - paced fade/dwell timeline, then the module's final hold.
+  // Story height - paced fade/dwell timeline, then the padded final hold.
   function sizeStories() {
     stories.forEach((story) => {
       const timeline = storyTimeline(story);
-      const hold = storyHold(story);
+      const hold = storyHoldEffective(story);
       const pace = storyPace(story);
       story.style.setProperty("--story-beats", String(timeline.beats));
       if (!desktopQuery.matches) {
@@ -251,12 +266,12 @@
     });
   }
 
-  // Story layers - soft reveal, optional dwell between beats, then final hold.
+  // Story layers - soft reveal, optional dwell between beats, then padded final hold.
   function updateStories() {
     stories.forEach((story) => {
       const layers = story.querySelectorAll("[data-story-beat]");
       const timeline = storyTimeline(story);
-      const hold = storyHold(story);
+      const hold = storyHoldEffective(story);
       const pace = storyPace(story);
 
       if (!desktopQuery.matches) {
@@ -264,6 +279,7 @@
         story.style.setProperty("--story-progress", "1");
         layers.forEach((layer) => {
           layer.style.setProperty("--beat-in", "1");
+          layer.style.setProperty("--beat-out", "0");
           layer.classList.add("is-shown");
         });
         if (story === homeMap) updateMapDistanceItems(1);
@@ -288,8 +304,21 @@
         // Beat 0 on at land. Without dwell, later beats stagger by 1; with dwell they wait a full slot.
         const start =
           need === 0 ? -1 : need * timeline.slot - (timeline.dwell > 0 ? 0 : 1);
-        const amount = softstep(cursor - start);
+        const enter = softstep(cursor - start);
+        // Optional exit - layer leaves as a later beat starts (e.g. photo clears for point 2).
+        const exitAttr = layer.getAttribute("data-story-exit");
+        let exit = 0;
+        if (exitAttr != null && exitAttr !== "") {
+          const exitNeed = Number(exitAttr);
+          if (Number.isFinite(exitNeed) && exitNeed > 0) {
+            const exitStart =
+              exitNeed * timeline.slot - (timeline.dwell > 0 ? 0 : 1);
+            exit = softstep(cursor - exitStart);
+          }
+        }
+        const amount = enter * (1 - exit);
         layer.style.setProperty("--beat-in", amount.toFixed(3));
+        layer.style.setProperty("--beat-out", exit.toFixed(3));
         layer.classList.toggle("is-shown", amount > 0.55);
         if (layer.classList.contains("home-distances")) mapPoints = amount;
       });
@@ -298,28 +327,27 @@
     });
   }
 
-  // Visibility - how centered a module is; drives fade and the float from below.
-  function visibilityFor(mod, focusY) {
+  // Visibility - soft enter/exit by viewport overlap; no center-snap fade between modules.
+  function visibilityFor(mod) {
     if (isVideoModule(mod)) return 1;
     const top = layoutTop(mod);
     const height = Math.max(1, mod.offsetHeight);
+    const bottom = top + height;
     const y = window.scrollY;
-    if (mod === homeMap || mod.hasAttribute("data-home-story") || mod.hasAttribute("data-home-hold")) {
-      const bottom = top + height;
-      if (y + window.innerHeight > top + 48 && y < bottom - 48) return 1;
-    }
-    const center = top + height / 2;
-    const range = Math.max(window.innerHeight * 0.62, height * 0.45);
-    const dist = Math.abs(center - focusY);
-    let vis = clamp01(1 - dist / range);
+    const vh = window.innerHeight;
+    // Edge length - fade across ~half a viewport so sticky handoffs stay continuous.
+    const edge = Math.max(96, vh * 0.5);
+    const enter = clamp01((y + vh - top) / edge);
+    const exit = clamp01((bottom - y) / edge);
+    let vis = Math.min(enter, exit);
     vis = vis * vis * (3 - 2 * vis);
-    if (footer && y + window.innerHeight >= layoutTop(footer) + 48 && mod === modules[modules.length - 1]) {
+    if (footer && y + vh >= layoutTop(footer) + 48 && mod === modules[modules.length - 1]) {
       vis *= 0.35;
     }
     return vis;
   }
 
-  // Active module - fade each block with the scroll, keep the closest one interactive.
+  // Active module - fade with overlap; mark the most visible content block interactive.
   function updateFocus() {
     ticking = false;
     const focusY = window.scrollY + window.innerHeight / 2;
@@ -339,7 +367,7 @@
     let bestVis = -1;
 
     modules.forEach((mod) => {
-      const vis = visibilityFor(mod, focusY);
+      const vis = visibilityFor(mod);
       mod.style.setProperty("--home-in", vis.toFixed(3));
       if (!isVideoModule(mod) && vis > bestVis) {
         bestVis = vis;
@@ -347,7 +375,7 @@
       }
     });
 
-    if (bestVis < 0.12) best = null;
+    if (bestVis < 0.08) best = null;
 
     const videoFocus = cultura && focusY >= layoutTop(cultura) - 8 && focusY < layoutTop(cultura) + cultura.offsetHeight
       ? cultura
@@ -379,7 +407,7 @@
   }
 
   // Boot - pin the stage and let native scroll drive fade + story beats.
-  document.documentElement.setAttribute("data-home-focus", "on");
+  document.documentElement.removeAttribute("data-home-focus");
   document.body.classList.add("home-parallax-ready");
   if (hero) hero.classList.add("is-active");
   pinHeroBackdrop();
@@ -388,8 +416,19 @@
   window.addEventListener("scroll", requestFrame, { passive: true });
   window.addEventListener("resize", relayout);
   window.addEventListener("load", () => {
+    // Keep the same module under the viewport after late image/layout reflow.
+    const y = window.scrollY;
+    const anchor = modules.find((mod) => {
+      const top = layoutTop(mod);
+      return y + window.innerHeight * 0.35 >= top && y < top + mod.offsetHeight;
+    });
+    const before = anchor ? y - layoutTop(anchor) : 0;
     pinHeroBackdrop();
     relayout();
+    if (anchor) {
+      const next = layoutTop(anchor) + before;
+      if (Math.abs(next - window.scrollY) > 2) window.scrollTo(0, Math.max(0, next));
+    }
   });
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) syncHeroVideo(false);

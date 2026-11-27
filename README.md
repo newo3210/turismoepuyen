@@ -39,6 +39,10 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-11-24 — Home: foto Antú junto al punto 01 de Por qué Epuyén (fade/parallax in-out).
+- mariano: 2026-11-24 — Home: textos del módulo Por qué Epuyén (belleza, aventura, cultura, hospitalidad).
+- mariano: 2026-11-24 — Home: módulos cortos (pocos beats) alargan el hold para no saltar al siguiente apenas cargan.
+- mariano: 2026-11-24 — Home: sacamos el fade por centrado entre módulos; el pase sticky queda continuo y sin saltos.
 - mariano: 2026-11-13 — Checklist de despliegue para el hosting (`DESPLIEGUE.md`).
 - mariano: 2026-11-13 — Menú: Guías después de Actividades; página `/guias/` con tarjetones.
 - mariano: 2026-11-12 — Actividades: video de YouTube (Primavera y Verano) arriba del listado.

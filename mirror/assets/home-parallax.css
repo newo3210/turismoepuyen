@@ -335,7 +335,8 @@ body.home.home-parallax-ready .home-module {
   background-image: none !important;
   opacity: var(--home-in);
   pointer-events: none;
-  transform: translate3d(0, calc((1 - var(--home-in)) * 48px), 0);
+  /* Light lift only - avoid a hard "snap into center" feel between modules. */
+  transform: translate3d(0, calc((1 - var(--home-in)) * 18px), 0);
   will-change: opacity, transform;
 }
 
@@ -428,6 +429,41 @@ body.home.home-parallax-ready #porque-epuyen [data-story-beat] {
   transform: translate3d(0, calc((1 - var(--beat-in)) * 56px), 0);
 }
 
+/* Por qué Epuyén photo - sits beside point 01; fades/parallax in, then exits for point 02. */
+body.home.home-parallax-ready #porque-epuyen .elementor-element-42d8d26 > .elementor-container {
+  position: relative;
+}
+
+body.home.home-parallax-ready #porque-epuyen .porque-epuyen__photo {
+  --beat-out: 0;
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: clamp(12px, 3vw, 36px);
+  left: auto;
+  width: min(46%, 440px);
+  max-height: min(62vh, 520px);
+  margin: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--beat-in);
+  transform: translate3d(
+    calc((1 - var(--beat-in)) * 56px + var(--beat-out) * 72px),
+    calc(-50% + (1 - var(--beat-in)) * 28px - var(--beat-out) * 36px),
+    0
+  );
+  will-change: opacity, transform;
+}
+
+body.home.home-parallax-ready #porque-epuyen .porque-epuyen__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: min(62vh, 520px);
+  object-fit: cover;
+  object-position: center 35%;
+}
+
 body.home.home-parallax-ready #donde-alojarse .home-stay__photo,
 body.home.home-parallax-ready #piedra-pintada .home-stay__photo {
   height: 100%;
@@ -477,6 +513,12 @@ body.home.home-parallax-ready #piedra-pintada .home-stay__photo img {
 
   body.home.home-parallax-ready #porque-epuyen .elementor-element-42d8d26 > .elementor-container {
     align-items: stretch;
+    min-height: min(68vh, 560px);
+  }
+
+  body.home.home-parallax-ready #porque-epuyen .elementor-element-81da6bf[data-story-beat="0"] {
+    position: relative;
+    z-index: 3;
   }
 }
 
@@ -511,5 +553,21 @@ body.home.home-parallax-ready #piedra-pintada .home-stay__photo img {
   body.home.home-parallax-ready #piedra-pintada .home-stay__inner {
     width: 100%;
     height: auto;
+  }
+
+  /* Por qué Epuyén photo - under point 01 on small screens. */
+  body.home.home-parallax-ready #porque-epuyen .porque-epuyen__photo {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: min(100%, 420px);
+    max-height: none;
+    margin: 0.75rem 0 1.5rem;
+    opacity: 1;
+    transform: none;
+  }
+
+  body.home.home-parallax-ready #porque-epuyen .porque-epuyen__photo img {
+    max-height: 52vh;
   }
 }
