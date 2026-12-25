@@ -27,6 +27,7 @@ export type Profile = {
   mustChangePassword: boolean;
   displayName: string;
   providerId: string | null;
+  lastConnectedAt: string | null;
 };
 
 // Provider - public business record linked to one listing.
@@ -86,6 +87,7 @@ export type Listing = {
   offeringExtras: string[];
   categories: string[];
   publishStatus: PublishStatus;
+  contentUpdatedAt: string | null;
 };
 
 // Photo - stored path and placement on the listing.
@@ -153,6 +155,18 @@ export type Session = {
   profileId: string;
 };
 
+// Contact channel - visitor clicks that count toward directory ranking.
+export type ContactChannel = "whatsapp" | "phone" | "email";
+
+// Contact click - one visitor action on a provider channel.
+export type ContactClick = {
+  id: string;
+  providerId: string;
+  channel: ContactChannel;
+  visitorKey: string;
+  createdAt: string;
+};
+
 // Full portal snapshot - shared by memory, JSON, and seed.
 export type PortalState = {
   profiles: Profile[];
@@ -166,4 +180,5 @@ export type PortalState = {
   coupons: Coupon[];
   claims: CouponClaim[];
   sessions: Session[];
+  contactClicks: ContactClick[];
 };

@@ -26,6 +26,7 @@ export class AuthService {
       throw new Error("Invalid credentials");
     }
     if (profile.status === "disabled") throw new Error("Account disabled");
+    if (profile.role === "provider") profile.lastConnectedAt = new Date().toISOString();
     const token = newId("sess");
     state.sessions.push({ token, profileId: profile.id });
     await this.repo.save(state);
@@ -43,6 +44,7 @@ export class AuthService {
     const profile = state.profiles.find((row) => row.id === profileId);
     if (!profile) throw new Error("Invalid credentials");
     if (profile.status === "disabled") throw new Error("Account disabled");
+    if (profile.role === "provider") profile.lastConnectedAt = new Date().toISOString();
     const token = newId("sess");
     state.sessions.push({ token, profileId: profile.id });
     await this.repo.save(state);

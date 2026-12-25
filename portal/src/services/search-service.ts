@@ -1,6 +1,7 @@
 import { directorySearchSchema, type DirectorySearch } from "../contracts/search";
 import { parseApproximatePrice, rangeOverlaps } from "../lib/dates";
 import type { PortalRepository } from "../repositories/portal-repository";
+import { rankRubro } from "./ranking-service";
 
 // Search service - published listings only; two-level stay filters.
 export class SearchService {
@@ -54,6 +55,12 @@ export class SearchService {
           if (rangeOverlaps(filters.checkIn, filters.checkOut, blocked)) return false;
         }
         return true;
+      })
+      .sort((a, b) => {
+        if (a.provider.rubro !== b.provider.rubro) return a.provider.rubro.localeCompare(b.provider.rubro);
+        const ranked = rankRubro(state, a.provider.rubro);
+        const order = new Map(ranked.map((row, index) => [row.providerId, index]));
+        return (order.get(a.provider.id) ?? 999) - (order.get(b.provider.id) ?? 999);
       })
       .map(({ provider, listing }) => {
         const hero = state.photos

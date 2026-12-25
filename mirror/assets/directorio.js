@@ -236,6 +236,7 @@ function cardHtml(item) {
 function fillSheet(root, item) {
   const sheet = root.querySelector("[data-sheet]");
   if (!sheet || !item) return;
+  sheet.setAttribute("data-id", item.id || "");
   const photo = sheet.querySelector("[data-sheet-photo]");
   const title = sheet.querySelector("[data-sheet-title]");
   const meta = sheet.querySelector("[data-sheet-meta]");

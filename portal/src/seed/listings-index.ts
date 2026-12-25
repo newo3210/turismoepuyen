@@ -1,4 +1,5 @@
 import type { PortalState, Rubro } from "../contracts/types";
+import { rankScoreFor } from "../services/ranking-service";
 
 // Directory index row - public card metadata keyed without slug collisions.
 export type ListingsIndexItem = {
@@ -28,6 +29,7 @@ export type ListingsIndexItem = {
   unavailableDates: string[];
   heroPhoto: string | null;
   listingHref: string | null;
+  rankScore: number;
 };
 
 // Directory lookup key - same legacy id can exist in two rubros.
@@ -75,6 +77,7 @@ export function buildListingsIndex(state: PortalState): { generatedAt: string; i
         unavailableDates: state.unavailableDates.filter((row) => row.listingId === listing.id).map((row) => row.date),
         heroPhoto: hero?.path ?? null,
         listingHref: published ? `/prestadores/${provider.slug}/` : null,
+        rankScore: rankScoreFor(state, provider.id),
       };
     }),
   };
