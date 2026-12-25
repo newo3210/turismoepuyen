@@ -31053,7 +31053,7 @@ ${body}`;
       root.innerHTML = `
       <header class="portal-top"><h1>Consola de Turismo</h1>
         <button type="button" data-logout>Salir</button>
-        <button type="button" data-reset>Reiniciar demo</button>
+        ${isSupabaseConfigured() ? "" : `<button type="button" data-reset>Reiniciar demo</button>`}
       </header>
       <form class="portal-card" data-create>
         <h2>Crear prestador</h2>

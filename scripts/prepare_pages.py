@@ -94,9 +94,17 @@ def write_portal_config(out_dir: Path, base: str) -> None:
     import json
     import os
 
+    current = {"supabaseUrl": "", "supabaseAnonKey": "", "basePath": ""}
+    existing = out_dir / "assets" / "portal-config.js"
+    if existing.is_file():
+        raw = existing.read_text(encoding="utf-8")
+        start = raw.find("{")
+        end = raw.rfind("}")
+        if start >= 0 and end > start:
+            current.update(json.loads(raw[start : end + 1]))
     payload = {
-        "supabaseUrl": os.environ.get("PORTAL_SUPABASE_URL", ""),
-        "supabaseAnonKey": os.environ.get("PORTAL_SUPABASE_ANON_KEY", ""),
+        "supabaseUrl": os.environ.get("PORTAL_SUPABASE_URL") or current.get("supabaseUrl") or "",
+        "supabaseAnonKey": os.environ.get("PORTAL_SUPABASE_ANON_KEY") or current.get("supabaseAnonKey") or "",
         "basePath": base.rstrip("/"),
     }
     target = out_dir / "assets" / "portal-config.js"
