@@ -55,6 +55,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-25 — Dejamos el plan OpenSpec del orden por actividad del micrositio, pendiente de aprobación; todavía sin cambiar el listado.
 - mariano: 2026-12-22 — Cerramos set-password sin sesión admin, el bloqueo HTTP de cuentas deshabilitadas, la búsqueda por descripción viva, el canje admin y los filtros de comodidades.
 - mariano: 2026-12-22 — Corregimos slugs duplicados, la despublicación, hashes públicos, fichas/filtros/cupones y el QR real del portal local.
 - mariano: 2026-12-22 — Implementamos el portal de prestadores y las fichas públicas en demo local, con seed del padrón y sin Supabase vivo.
