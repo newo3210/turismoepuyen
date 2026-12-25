@@ -204,6 +204,14 @@
   background: #d9d3e2 center / cover no-repeat;
 }
 
+.directorio__card-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  object-fit: cover;
+}
+
 .directorio__card-body {
   padding: 14px 16px 16px;
 }
@@ -220,9 +228,9 @@
   padding: 3px 8px;
   border-radius: 999px;
   background: #e7f5f8;
-  color: var(--dir-teal);
+  color: #0b5f74;
   font-family: "Poppins", sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -277,14 +285,14 @@
 }
 
 .directorio__btn--wa {
-  background: #25d366;
-  border-color: #25d366;
+  background: #0f7a45;
+  border-color: #0f7a45;
   color: #fff;
 }
 
 .directorio__btn--wa:hover {
-  background: #1ebe57;
-  border-color: #1ebe57;
+  background: #0c6338;
+  border-color: #0c6338;
   color: #fff;
 }
 
@@ -322,8 +330,8 @@
   position: absolute;
   top: 12px;
   right: 12px;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
@@ -430,5 +438,182 @@
 
   .directorio__card-photo {
     min-height: 140px;
+  }
+}
+
+/* Stay directory - photo-forward cards, quieter filters, and visible focus. */
+
+[data-kind="stay"] .directorio__toolbar {
+  align-items: stretch;
+}
+
+[data-kind="stay"] .directorio__search {
+  max-width: none;
+  flex: 1 1 260px;
+}
+
+[data-kind="stay"] .directorio__chip,
+[data-kind="stay"] .directorio__btn,
+[data-kind="stay"] .directorio__clear {
+  min-height: 44px;
+}
+
+[data-kind="stay"] .directorio__portal-filters {
+  display: grid;
+  gap: 12px;
+}
+
+[data-kind="stay"] .directorio__stay-primary,
+[data-kind="stay"] .directorio__more-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: end;
+}
+
+[data-kind="stay"] .directorio__portal-filters label {
+  display: grid;
+  gap: 4px;
+  color: var(--dir-ink);
+  font-weight: 600;
+}
+
+[data-kind="stay"] .directorio__portal-filters input,
+[data-kind="stay"] .directorio__portal-filters select,
+[data-kind="stay"] .directorio__search input {
+  min-height: 44px;
+  border: 1px solid rgba(21, 14, 31, 0.28);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: #fff;
+  color: var(--dir-ink);
+  font: inherit;
+}
+
+[data-kind="stay"] .directorio__more {
+  width: 100%;
+  border: 1px solid var(--dir-line);
+  border-radius: 12px;
+  background: var(--dir-wash);
+  padding: 4px 12px 8px;
+}
+
+[data-kind="stay"] .directorio__more summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+}
+
+[data-kind="stay"] .directorio__filter-note {
+  flex: 1 1 100%;
+  margin: 0;
+  color: var(--dir-muted);
+  font-weight: 400;
+}
+
+[data-kind="stay"] .directorio__amenities {
+  flex: 1 1 100%;
+  margin: 0;
+  padding: 8px 0 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+[data-kind="stay"] .directorio__amenities legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+[data-kind="stay"] .directorio__amenities label,
+[data-kind="stay"] .directorio__more-body > label:has(input[type="checkbox"]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-weight: 500;
+}
+
+[data-kind="stay"] .directorio__clear {
+  border: 2px solid var(--dir-green);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--dir-green);
+  padding: 8px 12px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+[data-kind="stay"] .directorio__count {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dir-muted);
+}
+
+[data-kind="stay"] .directorio__card {
+  grid-template-columns: minmax(148px, 38%) minmax(0, 1fr);
+}
+
+[data-kind="stay"] .directorio__card-photo {
+  min-height: 168px;
+}
+
+[data-kind="stay"] .directorio__card-title {
+  font-size: 1.35rem;
+}
+
+[data-kind="stay"] [data-card-price] {
+  margin-top: 4px;
+  color: var(--dir-green);
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+[data-kind="stay"] .directorio__btn--listing {
+  background: var(--dir-green);
+  color: #fff;
+}
+
+[data-kind="stay"] .directorio__btn--listing:hover {
+  background: #0f3d04;
+  color: #fff;
+}
+
+.directorio__chip:focus-visible,
+.directorio__btn:focus-visible,
+.directorio__card:focus-visible,
+.directorio__clear:focus-visible,
+.directorio__more summary:focus-visible,
+.directorio__search input:focus-visible,
+.directorio__portal-filters :focus-visible,
+.directorio__sheet-close:focus-visible {
+  outline: 3px solid #0b5f74;
+  outline-offset: 2px;
+}
+
+@media (max-width: 900px) {
+  [data-kind="stay"] .directorio__list {
+    order: -1;
+  }
+
+  [data-kind="stay"] .directorio__map {
+    min-height: 240px;
+  }
+}
+
+@media (max-width: 560px) {
+  [data-kind="stay"] .directorio__card {
+    grid-template-columns: 1fr;
+  }
+
+  [data-kind="stay"] .directorio__card-photo {
+    min-height: 200px;
   }
 }
