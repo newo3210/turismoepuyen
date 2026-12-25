@@ -21,7 +21,7 @@ Directory linking: keep listing pages; add search/filters; cards open listings.
 - Payments, deposits, tourist login, instant book
 - Self-signup, approval queue
 - Outbound coupon email in v1
-- Copying Airbnb trademarks, logo, or pixel-perfect CSS
+- Copying a third-party logo, wordmark, proprietary typeface, or scraped listing photos/copy
 - Scraping Airbnb or any other site for labels, photos, or listing copy
 - AI auto-classification of photos
 - Scraping social networks for avatars (provider pastes URL or uploads)
@@ -40,7 +40,7 @@ Directory linking: keep listing pages; add search/filters; cards open listings.
 - Add a small app for `/portal/`, `/admin/`, `/prestadores/<slug>/`, and directory search widgets.
 - Listings are data-driven from Supabase.
 - Public copy Spanish; code identifiers English.
-- Visual system: existing Epuyén colors/type where possible; marketplace layout only.
+- Visual system: listing microsites use a white marketplace page (mosaic gallery, sticky inquiry card, icon amenities, map, host) with Epuyén green actions and first-party photos/copy. Portal and admin keep the previous chrome.
 
 ### 3. Conceptual layers and concrete paths
 

@@ -11,5 +11,6 @@ await build({
   target: ["es2020"],
 });
 await copyFile("public/assets/portal.css", "../mirror/assets/portal.css");
+await copyFile("public/assets/listing.css", "../mirror/assets/listing.css");
 await copyFile("public/assets/portal-app.js", "../mirror/assets/portal-app.js");
 console.log("Built portal/public/assets/portal-app.js");

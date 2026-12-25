@@ -3641,6 +3641,66 @@
       "promoText": null
     },
     {
+      "id": "pho_lst_uq5n98cf47if_hero_2",
+      "listingId": "lst_uq5n98cf47if",
+      "path": "/wp-content/uploads/2024/12/frente.jpg",
+      "sort": 2,
+      "kind": "hero",
+      "heroRank": 2,
+      "sectorId": null,
+      "promoText": null
+    },
+    {
+      "id": "pho_lst_uq5n98cf47if_hero_3",
+      "listingId": "lst_uq5n98cf47if",
+      "path": "/wp-content/uploads/2024/12/living-1.jpg",
+      "sort": 3,
+      "kind": "hero",
+      "heroRank": 3,
+      "sectorId": null,
+      "promoText": null
+    },
+    {
+      "id": "pho_lst_uq5n98cf47if_hero_4",
+      "listingId": "lst_uq5n98cf47if",
+      "path": "/wp-content/uploads/2024/12/interior-1.jpg",
+      "sort": 4,
+      "kind": "hero",
+      "heroRank": 4,
+      "sectorId": null,
+      "promoText": null
+    },
+    {
+      "id": "pho_lst_uq5n98cf47if_hero_5",
+      "listingId": "lst_uq5n98cf47if",
+      "path": "/wp-content/uploads/2024/12/habitacion-con-bano-3.jpg",
+      "sort": 5,
+      "kind": "hero",
+      "heroRank": 5,
+      "sectorId": null,
+      "promoText": null
+    },
+    {
+      "id": "pho_sec_lst_uq5n98cf47if_living",
+      "listingId": "lst_uq5n98cf47if",
+      "path": "/wp-content/uploads/2024/12/living-1.jpg",
+      "sort": 1,
+      "kind": "sector",
+      "heroRank": null,
+      "sectorId": "sec_lst_uq5n98cf47if_living",
+      "promoText": null
+    },
+    {
+      "id": "pho_sec_lst_uq5n98cf47if_bedroom",
+      "listingId": "lst_uq5n98cf47if",
+      "path": "/wp-content/uploads/2024/12/habitacion-con-bano-3.jpg",
+      "sort": 2,
+      "kind": "sector",
+      "heroRank": null,
+      "sectorId": "sec_lst_uq5n98cf47if_bedroom",
+      "promoText": null
+    },
+    {
       "id": "pho_lst_iq8xxfxl47if_hero",
       "listingId": "lst_iq8xxfxl47if",
       "path": "/wp-content/uploads/2024/04/alojamientos.jpeg",
@@ -4241,7 +4301,24 @@
       "promoText": null
     }
   ],
-  "sectors": [],
+  "sectors": [
+    {
+      "id": "sec_lst_uq5n98cf47if_living",
+      "listingId": "lst_uq5n98cf47if",
+      "sectorType": "living",
+      "label": "Living",
+      "bedNote": "Sofá y estar",
+      "sort": 1
+    },
+    {
+      "id": "sec_lst_uq5n98cf47if_bedroom",
+      "listingId": "lst_uq5n98cf47if",
+      "sectorType": "bedroom",
+      "label": "Dormitorio",
+      "bedNote": "1 cama matrimonial",
+      "sort": 2
+    }
+  ],
   "beds": [
     {
       "id": "bed_lst_uq5n98cf47if_double",

@@ -19,6 +19,7 @@ import {
   saveSession,
 } from "./browser-store";
 import { catalogIconSvg } from "./catalog-icons";
+import { buildListingHtml, type ListingViewModel } from "./listing-view";
 import {
   clearDemoAuthToken,
   localDemoChangePassword,
@@ -249,141 +250,116 @@ async function renderAdmin(app: App) {
   }
 }
 
-// Public listing - marketplace structure with Epuyén styling.
+// Public listing - marketplace microsite painted from listing-view markup.
 async function renderListing(app: App) {
   const root = document.getElementById("app");
   if (!root) return;
   const slug = location.pathname.split("/").filter(Boolean)[1] || "";
   const listing = await app.listings.getPublicBySlug(slug);
   if (!listing) {
-    root.innerHTML = `<main class="listing"><p>Esta ficha no está disponible.</p><p><a href="/">Volver</a></p></main>`;
+    root.innerHTML = `<main class="listing-unavailable"><p>Esta ficha no está disponible.</p><p><a href="/">Volver</a></p></main>`;
     return;
   }
-  const heroes = listing.photos.filter((photo) => photo.kind === "hero").sort((a, b) => (a.heroRank ?? 9) - (b.heroRank ?? 9));
-  const banners = listing.photos.filter((photo) => photo.kind === "banner");
-  const isStay = listing.rubro === "stay";
+  document.title = `${listing.title} · Turismo Epuyén`;
   let clipped: string | null = null;
   const paint = (confirmation = "") => {
-    root.innerHTML = `
-      <article class="listing">
-        <p class="listing__kicker"><a href="/">Turismo Epuyén</a></p>
-        <h1>${escapeHtml(listing.title)}</h1>
-        <p class="listing__meta">${escapeHtml(listing.zone)} ${listing.address ? "· " + escapeHtml(listing.address) : ""}</p>
-        <div class="listing__hero">
-          ${heroes
-            .map(
-              (photo, index) =>
-                `<figure class="${index === 0 ? "is-primary" : ""}"><img src="${escapeHtml(photo.path)}" alt=""></figure>`,
-            )
-            .join("")}
-        </div>
-        <div class="listing__grid">
-          <div>
-            <section class="listing__host">
-              <img class="listing__avatar" src="${escapeHtml(listing.hostAvatarUrl || listing.hostAvatarPath || heroes[0]?.path || "")}" alt="">
-              <div><strong>${escapeHtml(listing.hostName)}</strong><p>Anfitrión en Epuyén</p></div>
-            </section>
-            ${
-              isStay
-                ? `<p>${listing.maxGuests ?? "-"} huéspedes · ${listing.bedroomCount ?? "-"} dorm. · ${bedsLabel(listing.beds)} · ${listing.bathroomCount ?? "-"} baños · ${escapeHtml(labelOf(PROPERTY_TYPES, listing.propertyType))}</p>
-                   <p>${stayRulesLabel(listing)}</p>
-                   <p>Idiomas: ${listing.hostLanguages.map((id) => labelOf(HOST_LANGUAGES, id)).filter(Boolean).join(", ") || "—"}</p>
-                   <p>Destacados: ${listing.locationHighlights.map((id) => labelOf(LOCATION_HIGHLIGHTS, id)).filter(Boolean).join(", ") || "—"}</p>`
-                : ""
-            }
-            <section><h2>Descripción</h2><p>${escapeHtml(listing.description)}</p></section>
-            <section><h2>Comodidades</h2>${groupHtml(listing.amenityGroups)}</section>
-            <section><h2>Prestaciones</h2>${groupHtml(listing.offeringGroups)}</section>
-            <section><h2>Recorrido fotográfico</h2>
-              ${
-                listing.sectors.length
-                  ? listing.sectors
-                      .map(
-                        (sector) => `<div class="listing__tour"><h3>${escapeHtml(sector.label)}</h3>
-                        ${sector.bedNote ? `<p>${escapeHtml(sector.bedNote)}</p>` : ""}
-                        <div class="listing__tour-photos">${sector.photos
-                          .map((photo) => `<img src="${escapeHtml(photo.path)}" alt="">`)
-                          .join("")}</div></div>`,
-                      )
-                      .join("")
-                  : "<p>Todavía no hay fotos de ambientes.</p>"
-              }
-            </section>
-            ${banners
-              .map(
-                (banner) =>
-                  `<aside class="listing__banner"><img src="${escapeHtml(banner.path)}" alt=""><p>${escapeHtml(banner.promoText || "Promoción")}</p></aside>`,
-              )
-              .join("")}
-            ${
-              listing.lat && listing.lng
-                ? `<p><a href="https://www.openstreetmap.org/?mlat=${listing.lat}&mlon=${listing.lng}" target="_blank" rel="noopener">Ver mapa</a></p>`
-                : ""
-            }
-          </div>
-          <aside class="listing__rail">
-            <p class="listing__price">${listing.approximatePriceText ? "Desde " + escapeHtml(listing.approximatePriceText) : "Consultar precio"}</p>
-            <p class="listing__note">Precio aproximado. No se cobra online.</p>
-            ${listing.coupons
-              .map(
-                (coupon) =>
-                  `<button type="button" class="listing__coupon ${clipped === coupon.id ? "is-clipped" : ""}" data-clip="${escapeHtml(coupon.id)}">${escapeHtml(coupon.title)} · recortar</button>`,
-              )
-              .join("")}
-            <form data-inquiry>
-              <input name="name" placeholder="Nombre" required>
-              <input name="email" placeholder="Email" required>
-              ${
-                isStay
-                  ? `<input name="checkIn" type="date" required><input name="checkOut" type="date" required><input name="partySize" type="number" min="1" value="2" required>
-                     <p>Noches no disponibles: ${listing.unavailableDates.join(", ") || "ninguna"}</p>`
-                  : ""
-              }
-              <textarea name="message" placeholder="Consulta" required></textarea>
-              <button type="submit">Enviar consulta</button>
-            </form>
-            <div data-confirm>${confirmation}</div>
-            <p>${listing.whatsapp ? `<a href="https://wa.me/${escapeHtml(listing.whatsapp)}">WhatsApp</a>` : ""}
-               ${listing.contactPhone ? ` · <a href="tel:${escapeHtml(listing.contactPhone)}">Teléfono</a>` : ""}
-               ${listing.contactEmail ? ` · <a href="mailto:${escapeHtml(listing.contactEmail)}">Email</a>` : ""}</p>
-          </aside>
-        </div>
-      </article>`;
-    root.querySelectorAll("[data-clip]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const id = (btn as HTMLElement).dataset.clip!;
-        app.coupons.clip(id);
-        clipped = id;
-        root.querySelectorAll("[data-clip]").forEach((node) => node.classList.remove("is-clipped"));
-        btn.classList.add("is-clipped");
-      });
-    });
-    root.querySelector("[data-inquiry]")?.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const form = event.target as HTMLFormElement;
-      const data = new FormData(form);
-      try {
-        const result = await app.inquiries.submit({
-          slug,
-          name: String(data.get("name")),
-          email: String(data.get("email")),
-          message: String(data.get("message")),
-          checkIn: data.get("checkIn") ? String(data.get("checkIn")) : undefined,
-          checkOut: data.get("checkOut") ? String(data.get("checkOut")) : undefined,
-          partySize: data.get("partySize") ? Number(data.get("partySize")) : undefined,
-          clippedCouponId: clipped ?? undefined,
-        });
-        const extra = result.couponCode
-          ? `<p>Código: <strong>${escapeHtml(result.couponCode)}</strong></p><div class="listing__qr">${result.qrSvg}</div>`
-          : "";
-        clipped = null;
-        paint(`<p>Consulta enviada.</p>${extra}`);
-      } catch (error) {
-        paint(`<p class="portal-error">${escapeHtml((error as Error).message)}</p>`);
-      }
-    });
+    root.innerHTML = buildListingHtml(listing as ListingViewModel, { clippedCouponId: clipped, confirmation });
+    bindListingPage(app, root, slug, listing.rubro === "stay", () => clipped, (id) => {
+      clipped = id;
+    }, paint);
   };
   paint();
+}
+
+// Listing interactions - gallery, share, calendar, coupon clip, and inquiry submit.
+function bindListingPage(
+  app: App,
+  root: HTMLElement,
+  slug: string,
+  isStay: boolean,
+  readClip: () => string | null,
+  writeClip: (id: string | null) => void,
+  paint: (confirmation?: string) => void,
+) {
+  root.querySelector("[data-share]")?.addEventListener("click", async () => {
+    const url = location.href;
+    try {
+      if (navigator.share) await navigator.share({ title: document.title, url });
+      else await navigator.clipboard.writeText(url);
+    } catch {
+      await navigator.clipboard.writeText(url);
+    }
+  });
+  root.querySelectorAll("[data-open-gallery]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      (root.querySelector("[data-gallery-dialog]") as HTMLDialogElement | null)?.showModal();
+    });
+  });
+  root.querySelector("[data-open-amenities]")?.addEventListener("click", () => {
+    (root.querySelector("[data-amenities-dialog]") as HTMLDialogElement | null)?.showModal();
+  });
+  root.querySelector("[data-expand-description]")?.addEventListener("click", (event) => {
+    root.querySelector("[data-description]")?.classList.remove("is-clamped");
+    (event.currentTarget as HTMLElement).hidden = true;
+  });
+  if (isStay) bindStayCalendar(root);
+  root.querySelectorAll("[data-clip]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = (btn as HTMLElement).dataset.clip!;
+      app.coupons.clip(id);
+      writeClip(id);
+      root.querySelectorAll("[data-clip]").forEach((node) => node.classList.remove("is-clipped"));
+      btn.classList.add("is-clipped");
+    });
+  });
+  root.querySelector("[data-inquiry]")?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.target as HTMLFormElement;
+    const data = new FormData(form);
+    try {
+      const result = await app.inquiries.submit({
+        slug,
+        name: String(data.get("name")),
+        email: String(data.get("email")),
+        message: String(data.get("message")),
+        checkIn: data.get("checkIn") ? String(data.get("checkIn")) : undefined,
+        checkOut: data.get("checkOut") ? String(data.get("checkOut")) : undefined,
+        partySize: data.get("partySize") ? Number(data.get("partySize")) : undefined,
+        clippedCouponId: readClip() ?? undefined,
+      });
+      const extra = result.couponCode
+        ? `<p>Código: <strong>${escapeHtml(result.couponCode)}</strong></p><div class="listing__qr">${result.qrSvg}</div>`
+        : "";
+      writeClip(null);
+      paint(`<p>Consulta enviada.</p>${extra}`);
+    } catch (error) {
+      paint(`<p class="portal-error">${escapeHtml((error as Error).message)}</p>`);
+    }
+  });
+}
+
+// Stay calendar clicks - first free day is check-in, later free day is check-out.
+function bindStayCalendar(root: HTMLElement) {
+  const checkIn = root.querySelector('input[name="checkIn"]') as HTMLInputElement | null;
+  const checkOut = root.querySelector('input[name="checkOut"]') as HTMLInputElement | null;
+  if (!checkIn || !checkOut) return;
+  let pickingOut = false;
+  root.querySelectorAll("[data-day]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const day = (btn as HTMLElement).dataset.day!;
+      if (!pickingOut || day <= checkIn.value) {
+        checkIn.value = day;
+        checkOut.value = "";
+        pickingOut = true;
+      } else {
+        checkOut.value = day;
+        pickingOut = false;
+      }
+      root.querySelectorAll("[data-day]").forEach((node) => node.classList.remove("is-selected"));
+      root.querySelector(`[data-day="${checkIn.value}"]`)?.classList.add("is-selected");
+      if (checkOut.value) root.querySelector(`[data-day="${checkOut.value}"]`)?.classList.add("is-selected");
+    });
+  });
 }
 
 // Editor - shared chrome; stay-only fields hidden for other rubros.
@@ -778,36 +754,4 @@ function picker(items: Array<{ id: string; label: string; iconKey: string; group
 
 function bedQty(beds: Array<{ bedType: string; quantity: number }>, type: string) {
   return beds.filter((row) => row.bedType === type).reduce((sum, row) => sum + row.quantity, 0);
-}
-
-function bedsLabel(beds: Array<{ bedType: string; quantity: number }>) {
-  if (!beds.length) return "camas sin cargar";
-  const labels: Record<string, string> = { double: "matrimonial", single: "individual", sofa: "sofá cama" };
-  return beds.map((row) => `${row.quantity} ${labels[row.bedType] || row.bedType}`).join(", ");
-}
-
-function stayRulesLabel(listing: {
-  pets: boolean;
-  familyOk: boolean;
-  freeCancellation: boolean;
-  selfCheckin: boolean;
-}) {
-  const bits = [
-    listing.pets ? "Acepta mascotas" : "",
-    listing.familyOk ? "Apto niños/familias" : "",
-    listing.freeCancellation ? "Cancelación gratuita" : "",
-    listing.selfCheckin ? "Check-in autónomo" : "",
-  ].filter(Boolean);
-  return bits.length ? bits.join(" · ") : "Sin reglas especiales cargadas";
-}
-
-function groupHtml(groups: Array<{ group: string; items: Array<{ label: string }> }>) {
-  if (!groups.length) return "<p>Sin datos cargados.</p>";
-  return groups
-    .map((group) => `<h3>${escapeHtml(group.group)}</h3><ul>${group.items.map((item) => `<li>${escapeHtml(item.label)}</li>`).join("")}</ul>`)
-    .join("");
-}
-
-function labelOf(rows: ReadonlyArray<{ id: string; label: string }>, id: string | null) {
-  return rows.find((row) => row.id === id)?.label ?? "";
 }
