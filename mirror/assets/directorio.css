@@ -450,12 +450,57 @@ html:has([data-kind="stay"]) {
 /* Stay directory - photo-forward cards, quieter filters, and visible focus. */
 
 [data-kind="stay"] .directorio__toolbar {
+  display: flex;
+  flex-direction: column;
   align-items: stretch;
 }
 
 [data-kind="stay"] .directorio__search {
+  order: -1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
   max-width: none;
-  flex: 1 1 260px;
+  flex: none;
+  min-height: 64px;
+  padding: 0 18px;
+  border: 2px solid rgba(21, 14, 31, 0.28);
+  border-left: 0;
+  border-right: 0;
+  border-radius: 0;
+  background: #fff;
+  color: var(--dir-ink);
+  box-sizing: border-box;
+}
+
+[data-kind="stay"] .directorio__search-icon {
+  width: 28px;
+  height: 28px;
+  flex: 0 0 28px;
+  color: var(--dir-green);
+}
+
+[data-kind="stay"] .directorio__search input {
+  flex: 1 1 auto;
+  width: auto;
+  min-height: 60px;
+  border: 0;
+  border-radius: 0;
+  padding: 12px 0;
+  background: transparent;
+  font-family: "Source Sans Pro", sans-serif;
+  font-size: 1.25rem;
+  outline: none;
+}
+
+[data-kind="stay"] .directorio__search:focus-within {
+  border-color: #0b5f74;
+  box-shadow: inset 0 0 0 2px #0b5f74;
+}
+
+[data-kind="stay"] .directorio__search input:focus-visible {
+  outline: none;
 }
 
 [data-kind="stay"] .directorio__chip,
@@ -485,8 +530,7 @@ html:has([data-kind="stay"]) {
 }
 
 [data-kind="stay"] .directorio__portal-filters input,
-[data-kind="stay"] .directorio__portal-filters select,
-[data-kind="stay"] .directorio__search input {
+[data-kind="stay"] .directorio__portal-filters select {
   min-height: 44px;
   border: 1px solid rgba(21, 14, 31, 0.28);
   border-radius: 8px;
