@@ -114,29 +114,37 @@
     box.setAttribute("data-portal-filters", "1");
     box.className = "directorio__portal-filters";
     if (kind === "stay") {
-      // Stay filters - capacity and dates stay visible; the rest opens on demand.
+      // Stay filters - listing facts stay in a card; the rest opens in grouped sections.
       box.innerHTML =
+        '<div class="directorio__filter-card">' +
         '<div class="directorio__stay-primary">' +
-        '<label>Huéspedes <input data-filter-guests type="number" min="1" placeholder="Mín."></label>' +
-        '<label>Desde <input data-filter-in type="date"></label>' +
-        '<label>Hasta <input data-filter-out type="date"></label>' +
-        "</div>" +
+        '<label><span>Huéspedes</span><input data-filter-guests type="number" min="1" placeholder="Cuántos"></label>' +
+        '<label><span>Llegada</span><input data-filter-in type="date"></label>' +
+        '<label><span>Salida</span><input data-filter-out type="date"></label>' +
         '<details class="directorio__more">' +
-        '<summary>Más filtros <span data-filter-count></span></summary>' +
+        '<summary>Filtros <span data-filter-count></span></summary>' +
         '<div class="directorio__more-body">' +
-        '<label>Tipo <select data-filter-type><option value="">Todos</option><option value="cabin">Cabaña</option><option value="house">Casa</option><option value="apartment">Departamento</option><option value="hostel">Hostel</option><option value="camping">Camping / Glamping</option><option value="apartment_hotel">Apart hotel</option></select></label>' +
-        '<label>Lugar <select data-filter-place><option value="">Todos</option><option value="entire">Alojamiento entero</option><option value="private_room">Habitación privada</option></select></label>' +
-        '<label>Dorm. <input data-filter-bedrooms type="number" min="0" placeholder="Mín."></label>' +
-        '<label>Camas <input data-filter-beds type="number" min="0" placeholder="Mín."></label>' +
-        '<label>Baños <input data-filter-baths type="number" min="0" placeholder="Mín."></label>' +
-        '<label>Precio máx. <input data-filter-price type="number" min="0" placeholder="ARS"></label>' +
+        '<section class="directorio__filter-group"><h3>Tipo de alojamiento</h3>' +
+        '<label><span>Tipo</span><select data-filter-type><option value="">Todos</option><option value="cabin">Cabaña</option><option value="house">Casa</option><option value="apartment">Departamento</option><option value="hostel">Hostel</option><option value="camping">Camping / Glamping</option><option value="apartment_hotel">Apart hotel</option></select></label>' +
+        '<label><span>Lugar</span><select data-filter-place><option value="">Todos</option><option value="entire">Alojamiento entero</option><option value="private_room">Habitación privada</option></select></label>' +
+        "</section>" +
+        '<section class="directorio__filter-group"><h3>Capacidad</h3>' +
+        '<label><span>Dormitorios</span><input data-filter-bedrooms type="number" min="0" placeholder="Mín."></label>' +
+        '<label><span>Camas</span><input data-filter-beds type="number" min="0" placeholder="Mín."></label>' +
+        '<label><span>Baños</span><input data-filter-baths type="number" min="0" placeholder="Mín."></label>' +
+        "</section>" +
+        '<section class="directorio__filter-group"><h3>Precio</h3>' +
+        '<label><span>Precio máx.</span><input data-filter-price type="number" min="0" placeholder="ARS"></label>' +
         '<p class="directorio__filter-note" data-price-note hidden>No hay tarifas numéricas para filtrar. La mayoría de las fichas dice Consultar tarifa.</p>' +
-        '<label>Idioma <select data-filter-lang><option value="">Todos</option><option value="lang_es">Español</option><option value="lang_en">Inglés</option><option value="lang_pt">Portugués</option></select></label>' +
-        '<label>Destacado <select data-filter-highlight><option value="">Todos</option><option value="waterfront">Frente al lago/río</option><option value="great_views">Vistas increíbles</option><option value="forest">En el bosque/montaña</option><option value="central">Céntrico</option></select></label>' +
-        '<label><input data-filter-pets type="checkbox"> Acepta mascotas</label>' +
-        '<label><input data-filter-family type="checkbox"> Apto familias</label>' +
-        '<label><input data-filter-cancel type="checkbox"> Cancelación gratuita</label>' +
-        '<label><input data-filter-self type="checkbox"> Check-in autónomo</label>' +
+        "</section>" +
+        '<section class="directorio__filter-group"><h3>Estadía</h3>' +
+        '<label><span>Idioma</span><select data-filter-lang><option value="">Todos</option><option value="lang_es">Español</option><option value="lang_en">Inglés</option><option value="lang_pt">Portugués</option></select></label>' +
+        '<label><span>Destacado</span><select data-filter-highlight><option value="">Todos</option><option value="waterfront">Frente al lago/río</option><option value="great_views">Vistas increíbles</option><option value="forest">En el bosque/montaña</option><option value="central">Céntrico</option></select></label>' +
+        '<label class="directorio__rule"><input data-filter-pets type="checkbox"> Acepta mascotas</label>' +
+        '<label class="directorio__rule"><input data-filter-family type="checkbox"> Apto familias</label>' +
+        '<label class="directorio__rule"><input data-filter-cancel type="checkbox"> Cancelación gratuita</label>' +
+        '<label class="directorio__rule"><input data-filter-self type="checkbox"> Check-in autónomo</label>' +
+        "</section>" +
         '<fieldset class="directorio__amenities"><legend>Comodidades</legend>' +
         STAY_AMENITY_OPTIONS.map(
           (row) =>
@@ -148,7 +156,7 @@
         ).join("") +
         "</fieldset>" +
         '<button type="button" class="directorio__clear" data-filter-clear>Limpiar filtros</button>' +
-        "</div></details>";
+        "</div></details></div></div>";
     } else {
       box.innerHTML =
         '<label>Zona <input data-filter-zone type="search" placeholder="Zona"></label>' +

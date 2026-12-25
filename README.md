@@ -55,6 +55,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-25 — Reordenamos los filtros de alojamientos en una ficha con huéspedes, fechas y grupos como en el micrositio.
 - mariano: 2026-12-25 — El buscador de alojamientos queda grande, a todo el ancho y con ícono de lupa.
 - mariano: 2026-12-25 — Cortamos el desplazamiento horizontal de alojamientos que dejaba la ola decorativa de la portada.
 - mariano: 2026-12-25 — Mejoramos el directorio de alojamientos: filtros avanzados plegados, tarjetas más claras, mapa alineado con la lista y mejor contraste.
