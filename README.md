@@ -23,6 +23,7 @@ Para pasarle la actualización a quien hostea (FTP / raíz web): ver **`DESPLIEG
 - `urls.txt` / `failed-urls.txt` — sitemap y descargas fallidas
 - `PEDIDOS-DIRECCION.md` — pedidos de la Dirección de Turismo (Drive, mapas, artesanos, prestadores)
 - `portal/` — portal de prestadores, fichas públicas y demo local sin Supabase
+- `design.md` — diseño de los micrositios públicos
 
 ## Vista local
 
@@ -57,6 +58,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-25 — Documentamos en `design.md` el diseño de los micrositios a partir de una ficha de alojamiento en Epuyén.
 - mariano: 2026-12-25 — Conectamos el portal al proyecto Supabase TurismoEpuyen, con padrón sembrado, login real y fichas compartidas entre navegadores.
 - mariano: 2026-12-22 — Cerramos set-password sin sesión admin, el bloqueo HTTP de cuentas deshabilitadas, la búsqueda por descripción viva, el canje admin y los filtros de comodidades.
 - mariano: 2026-12-22 — Corregimos slugs duplicados, la despublicación, hashes públicos, fichas/filtros/cupones y el QR real del portal local.
