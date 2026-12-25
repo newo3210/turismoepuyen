@@ -208,15 +208,19 @@ function cardHtml(item) {
     .join("");
   const meta = [item.zone, item.address].filter(Boolean).join(" · ");
   const photo = item.image
-    ? " style=\"background-image:url('" + escapeHtml(item.image) + "')\""
+    ? '<img src="' +
+      escapeHtml(item.image) +
+      '" alt="' +
+      escapeHtml(item.name) +
+      '">'
     : "";
   return (
     '<article class="directorio__card" data-id="' +
     escapeHtml(item.id) +
     '">' +
-    '<div class="directorio__card-photo"' +
+    '<div class="directorio__card-photo">' +
     photo +
-    "></div>" +
+    "</div>" +
     '<div class="directorio__card-body">' +
     '<div class="directorio__card-cats">' +
     cats +
@@ -349,6 +353,12 @@ function renderDirectory(root, payload) {
     paintList(visible);
     paintMap(visible);
   }
+
+  // Portal filters - repaint pins from the cards that stayed visible.
+  root.addEventListener("directorio:visible", (event) => {
+    const ids = new Set((event.detail && event.detail.ids) || []);
+    paintMap(items.filter((item) => ids.has(item.id)));
+  });
 
   function selectItem(id, openSheet) {
     const item = items.find((row) => row.id === id);

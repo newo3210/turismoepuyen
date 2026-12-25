@@ -35,6 +35,7 @@ Visitor
   → mirror directory pages
     → directorio.js + listings-index.json
       → directory-rank.js reorders cards by activity score
+      → stay filters hide cards and directorio.js repaints map pins from that same visible set
       → guide cards match the guide row, not a same-titled service
       → WhatsApp, phone, and email clicks on cards and the detail sheet are stored for ranking
       → published card opens /prestadores/<slug>/
