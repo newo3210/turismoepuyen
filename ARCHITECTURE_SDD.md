@@ -68,6 +68,7 @@ Local paths:
 | `/portal/` | Provider/admin sign-in and editor |
 | `/admin/` | Admin console |
 | `/prestadores/<slug>/` | Public listing |
+| `/guia-prestadores/` | Provider-facing Spanish guide; source text also in `GUIA-PRESTADORES.md` |
 
 ## 5. Data schemas & models
 

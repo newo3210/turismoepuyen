@@ -23,6 +23,7 @@ Para pasarle la actualización a quien hostea (FTP / raíz web): ver **`DESPLIEG
 - `urls.txt` / `failed-urls.txt` — sitemap y descargas fallidas
 - `PEDIDOS-DIRECCION.md` — pedidos de la Dirección de Turismo (Drive, mapas, artesanos, prestadores)
 - `portal/` — portal de prestadores, fichas públicas y demo local sin Supabase
+- `GUIA-PRESTADORES.md` — guía en español para prestadores, también publicada en `/guia-prestadores/`
 
 ## Vista local
 
@@ -55,6 +56,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-25 — Guía para prestadores con el funcionamiento del sitio y las herramientas de su ficha.
 - mariano: 2026-12-25 — Rediseñamos las fichas públicas de prestadores con mosaico de fotos, consulta fija, comodidades, mapa y anfitrión.
 - mariano: 2026-12-22 — Cerramos set-password sin sesión admin, el bloqueo HTTP de cuentas deshabilitadas, la búsqueda por descripción viva, el canje admin y los filtros de comodidades.
 - mariano: 2026-12-22 — Corregimos slugs duplicados, la despublicación, hashes públicos, fichas/filtros/cupones y el QR real del portal local.
