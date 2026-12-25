@@ -441,6 +441,12 @@
   }
 }
 
+/* Stay page overflow - the cover wave is wider than the viewport and must not scroll the page. */
+
+html:has([data-kind="stay"]) {
+  overflow-x: clip;
+}
+
 /* Stay directory - photo-forward cards, quieter filters, and visible focus. */
 
 [data-kind="stay"] .directorio__toolbar {
