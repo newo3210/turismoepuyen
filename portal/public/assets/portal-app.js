@@ -23329,7 +23329,7 @@ ${body}`;
   }
 
   // src/presentation/browser-store.ts
-  var STORAGE_KEY = "turismo-epuyen-portal-state-v2";
+  var STORAGE_KEY = "turismo-epuyen-portal-state-v3";
   var SESSION_KEY = "turismo-epuyen-portal-session";
   async function loadBrowserRepository() {
     const cached2 = localStorage.getItem(STORAGE_KEY);

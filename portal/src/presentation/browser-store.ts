@@ -3,7 +3,7 @@ import { MemoryPortalRepository } from "../repositories/memory-repository";
 import { normalizePortalState } from "../repositories/portal-repository";
 import { stripCredentialFields } from "../seed/public-seed";
 
-export const STORAGE_KEY = "turismo-epuyen-portal-state-v2";
+export const STORAGE_KEY = "turismo-epuyen-portal-state-v3";
 const SESSION_KEY = "turismo-epuyen-portal-session";
 
 // Browser store - seed JSON plus localStorage so the demo works without Supabase.
