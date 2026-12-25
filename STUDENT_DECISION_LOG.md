@@ -40,7 +40,7 @@ Antes, filtros y tarjetas vivían juntos en `directorio.js`. El portal no puede 
 - Repositorios: memoria, archivo JSON, stub Supabase
 - Contratos: Zod + catálogo propio en `listing-taxonomy.ts`
 
-Así se pueden testear dueño, topes de fotos, cupón único por email, solape de fechas, filtros de dos niveles y el orden por actividad **sin red**. La fórmula vive en `ranking-service`; las páginas públicas solo reordenan tarjetas y registran clics.
+Así se pueden testear dueño, topes de fotos, cupón único por email, solape de fechas, filtros de dos niveles y el orden por actividad **sin red**. La fórmula vive en `ranking-service`; las páginas públicas solo reordenan tarjetas y registran clics. En `/guias/` la tarjeta se asocia a la cuenta de guía, aunque el mismo nombre exista como servicio. El panel de detalle del directorio también registra el clic de contacto. Confirmar una estadía que ocupa noches cuenta como actualización de disponibilidad.
 
 ## 4. Control de salida (anti-alucinación)
 

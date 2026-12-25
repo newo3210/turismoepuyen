@@ -49,7 +49,7 @@ Weights are fixed in code for this change so the competition stays explainable. 
 ### 2. What stamps activity
 
 - `AuthService.signIn` and `openSession` set `lastConnectedAt` only for role `provider`.
-- Owning-provider mutations that change stored microsite content set `contentUpdatedAt` on the listing: listing save with a real diff, photo add/replace/promo text, sector add/note, avatar, coupon upsert, stay availability replace.
+- Owning-provider mutations that change stored microsite content set `contentUpdatedAt` on the listing: listing save with a real diff, photo add/replace/promo text, sector add/note, avatar, coupon upsert, stay availability replace, and a stay confirm that blocks nights which were still free.
 - Admin publish, unpublish, disable, and admin sign-in do not stamp provider activity.
 - A save whose compared public fields are unchanged does not stamp `contentUpdatedAt`.
 
@@ -62,7 +62,7 @@ Weights are fixed in code for this change so the competition stays explainable. 
 | Infrastructure / repositories | `portal/src/repositories/*`, seed writers, `portal/supabase/migrations/003_activity_rank.sql` |
 | Contracts | `portal/src/contracts/types.ts`, `portal/src/contracts/ranking.ts` |
 
-The public index MAY include `rankScore` so static pages can sort without receiving login times or inquiry counts. The local demo MUST recompute `rankScore` from the in-browser portal state after overlay, using the same ranking module built into a public script. Directory pages must not reimplement the weights.
+The public index MAY include `rankScore` so static pages can sort without receiving login times or inquiry counts. The local demo MUST recompute `rankScore` from the in-browser portal state after overlay, using the same ranking module built into a public script. Directory pages must not reimplement the weights. Guide cards MUST match the guide row by guide slug or legacy id, and only then by title among `rubro === "guide"`. A same-titled service row MUST NOT supply the guide score. Directory contact clicks MUST resolve from the card or from the detail sheet opened for that card.
 
 ### 4. Contracts
 

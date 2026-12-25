@@ -1,3 +1,4 @@
+import { rankingInputSchema } from "../contracts/ranking";
 import type { Listing, PortalState, Rubro } from "../contracts/types";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -57,6 +58,20 @@ function completeness(state: PortalState, listing: Listing): number {
   const price = Boolean((listing.approximatePriceText || "").trim());
   const contact = Boolean(listing.contactPhone || listing.whatsapp || listing.contactEmail);
   return [hero, description, price, contact].filter(Boolean).length / 4;
+}
+
+// Pure score - validate ranking inputs, then apply the fixed activity weights.
+export function scoreFromRankingInput(input: unknown): number {
+  const parsed = rankingInputSchema.parse(input);
+  const now = new Date(parsed.now);
+  const contactSignal =
+    parsed.maxContacts > 0 ? Math.log1p(parsed.countedContacts) / Math.log1p(parsed.maxContacts) : 0;
+  return (
+    50 * freshness(parsed.contentUpdatedAt, now, 7, 30) +
+    25 * freshness(parsed.lastConnectedAt, now, 3, 21) +
+    15 * contactSignal +
+    10 * parsed.completeness
+  );
 }
 
 // Provider score - content freshness first, then connection, contacts, and completeness.

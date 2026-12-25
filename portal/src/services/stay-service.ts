@@ -34,11 +34,14 @@ export class StayService {
     if (decision === "confirmed" && inquiry.checkIn && inquiry.checkOut) {
       const listing = state.listings.find((row) => row.providerId === providerId);
       if (listing) {
+        let changed = false;
         for (const date of nightsInRange(inquiry.checkIn, inquiry.checkOut)) {
           if (!state.unavailableDates.some((row) => row.listingId === listing.id && row.date === date)) {
             state.unavailableDates.push({ listingId: listing.id, date });
+            changed = true;
           }
         }
+        if (changed) stampContentUpdated(state, providerId);
       }
     }
     await this.repo.save(state);

@@ -19774,6 +19774,14 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     channel: external_exports.enum(["whatsapp", "phone", "email"]),
     visitorKey: external_exports.string().min(1)
   });
+  var rankingInputSchema = external_exports.object({
+    contentUpdatedAt: external_exports.string().nullable(),
+    lastConnectedAt: external_exports.string().nullable(),
+    countedContacts: external_exports.number().int().min(0),
+    maxContacts: external_exports.number().int().min(0),
+    completeness: external_exports.number().min(0).max(1),
+    now: external_exports.string().min(1)
+  });
 
   // src/lib/ids.ts
   function newId(prefix) {
@@ -19875,6 +19883,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   // src/presentation/browser-store.ts
   var STORAGE_KEY = "turismo-epuyen-portal-state-v2";
 
+  // src/presentation/directory-rank-match.ts
+  function matchGuideItem(items, card) {
+    const guides = items.filter((item) => item.rubro === "guide");
+    if (card.legacyId) {
+      const byId = guides.find((item) => item.legacyId === card.legacyId || item.slug === card.legacyId);
+      if (byId) return byId;
+    }
+    if (card.slug) {
+      const bySlug = guides.find((item) => item.slug === card.slug);
+      if (bySlug) return bySlug;
+    }
+    return guides.find((item) => item.title === card.title);
+  }
+  function resolveDirectoryContact(items, target) {
+    const inKind = (item) => !target.kind || item.rubro === target.kind;
+    const legacyId = target.cardLegacyId || target.sheetLegacyId || "";
+    if (legacyId) {
+      return items.find((item) => (item.legacyId === legacyId || item.slug === legacyId) && inKind(item));
+    }
+    if (target.sheetTitle) {
+      return items.find((item) => item.title === target.sheetTitle && inKind(item));
+    }
+    return void 0;
+  }
+  function compareRanked(left, right) {
+    if (right.score !== left.score) return right.score - left.score;
+    return left.title.localeCompare(right.title) || left.slug.localeCompare(right.slug);
+  }
+
   // src/presentation/directory-rank.ts
   var VISITOR_KEY = "turismo-epuyen-visitor-key";
   function visitorKey() {
@@ -19911,10 +19948,18 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const ordered = [...cards].sort((a, b) => {
       const left = items.find((item) => item.legacyId === a.getAttribute("data-id") && (!kind || item.rubro === kind));
       const right = items.find((item) => item.legacyId === b.getAttribute("data-id") && (!kind || item.rubro === kind));
-      const leftScore = scores.get(left?.slug || "") ?? left?.rankScore ?? 0;
-      const rightScore = scores.get(right?.slug || "") ?? right?.rankScore ?? 0;
-      if (rightScore !== leftScore) return rightScore - leftScore;
-      return (left?.title || "").localeCompare(right?.title || "");
+      return compareRanked(
+        {
+          score: scores.get(left?.slug || "") ?? left?.rankScore ?? 0,
+          title: left?.title || "",
+          slug: left?.slug || ""
+        },
+        {
+          score: scores.get(right?.slug || "") ?? right?.rankScore ?? 0,
+          title: right?.title || "",
+          slug: right?.slug || ""
+        }
+      );
     });
     if (ordered.every((card, index) => card === cards[index])) return;
     ordered.forEach((card) => list.appendChild(card));
@@ -19923,15 +19968,28 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const grids = Array.from(document.querySelectorAll("#guias-listado .actividades-cards__grid"));
     const cards = grids.flatMap((grid) => Array.from(grid.querySelectorAll(".actividades-cards__card")));
     if (!cards.length) return;
+    cards.forEach((card) => {
+      const title = card.querySelector(".actividades-cards__title")?.textContent?.trim() || "";
+      const match = matchGuideItem(items, { title, legacyId: card.getAttribute("data-id") });
+      if (match) card.setAttribute("data-id", match.legacyId);
+    });
     const ordered = [...cards].sort((a, b) => {
       const leftTitle = a.querySelector(".actividades-cards__title")?.textContent?.trim() || "";
       const rightTitle = b.querySelector(".actividades-cards__title")?.textContent?.trim() || "";
-      const left = items.find((item) => item.title === leftTitle);
-      const right = items.find((item) => item.title === rightTitle);
-      const leftScore = scores.get(left?.slug || "") ?? left?.rankScore ?? 0;
-      const rightScore = scores.get(right?.slug || "") ?? right?.rankScore ?? 0;
-      if (rightScore !== leftScore) return rightScore - leftScore;
-      return leftTitle.localeCompare(rightTitle);
+      const left = matchGuideItem(items, { title: leftTitle, legacyId: a.getAttribute("data-id") });
+      const right = matchGuideItem(items, { title: rightTitle, legacyId: b.getAttribute("data-id") });
+      return compareRanked(
+        {
+          score: scores.get(left?.slug || "") ?? left?.rankScore ?? 0,
+          title: left?.title || leftTitle,
+          slug: left?.slug || ""
+        },
+        {
+          score: scores.get(right?.slug || "") ?? right?.rankScore ?? 0,
+          title: right?.title || rightTitle,
+          slug: right?.slug || ""
+        }
+      );
     });
     if (ordered.every((card, index) => card === cards[index])) return;
     ordered.forEach((card, index) => {
@@ -19976,10 +20034,15 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       const channel = channelFromHref(link.getAttribute("href") || "");
       if (!channel) return;
       const card = link.closest(".directorio__card");
+      const sheet = link.closest("[data-sheet]");
       const root = link.closest("[data-directorio]");
       const kind = root?.getAttribute("data-kind") || "";
-      const legacyId = card?.getAttribute("data-id") || "";
-      const match = items.find((item) => item.legacyId === legacyId && (!kind || item.rubro === kind));
+      const match = resolveDirectoryContact(items, {
+        kind,
+        cardLegacyId: card?.getAttribute("data-id"),
+        sheetLegacyId: sheet?.getAttribute("data-id"),
+        sheetTitle: sheet?.querySelector("[data-sheet-title]")?.textContent?.trim()
+      });
       if (!match) return;
       void loadState().then(async (state) => {
         if (!state) return;

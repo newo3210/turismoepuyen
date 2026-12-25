@@ -22195,6 +22195,14 @@ ${body}`;
     channel: external_exports.enum(["whatsapp", "phone", "email"]),
     visitorKey: external_exports.string().min(1)
   });
+  var rankingInputSchema = external_exports.object({
+    contentUpdatedAt: external_exports.string().nullable(),
+    lastConnectedAt: external_exports.string().nullable(),
+    countedContacts: external_exports.number().int().min(0),
+    maxContacts: external_exports.number().int().min(0),
+    completeness: external_exports.number().min(0).max(1),
+    now: external_exports.string().min(1)
+  });
 
   // src/services/contact-service.ts
   var ContactService = class {
@@ -23132,11 +23140,14 @@ ${body}`;
       if (decision === "confirmed" && inquiry.checkIn && inquiry.checkOut) {
         const listing = state.listings.find((row) => row.providerId === providerId);
         if (listing) {
+          let changed = false;
           for (const date5 of nightsInRange(inquiry.checkIn, inquiry.checkOut)) {
             if (!state.unavailableDates.some((row) => row.listingId === listing.id && row.date === date5)) {
               state.unavailableDates.push({ listingId: listing.id, date: date5 });
+              changed = true;
             }
           }
+          if (changed) stampContentUpdated(state, providerId);
         }
       }
       await this.repo.save(state);

@@ -35,7 +35,8 @@ Visitor
   → mirror directory pages
     → directorio.js + listings-index.json
       → directory-rank.js reorders cards by activity score
-      → WhatsApp, phone, and email clicks are stored for ranking
+      → guide cards match the guide row, not a same-titled service
+      → WhatsApp, phone, and email clicks on cards and the detail sheet are stored for ranking
       → published card opens /prestadores/<slug>/
         → listing template reads portal state (local demo) or future Supabase
 
@@ -75,7 +76,7 @@ Local paths:
 
 Portal snapshot: `profiles`, `providers`, `listings`, `listing_photos`, `listing_sectors`, `listing_beds`, `stay_unavailable_dates`, `inquiries`, `coupons`, `coupon_claims`, `contactClicks`.
 
-Activity fields: `profiles.lastConnectedAt`, `listings.contentUpdatedAt`. Public `listings-index.json` exposes `rankScore` only.
+Activity fields: `profiles.lastConnectedAt`, `listings.contentUpdatedAt`. A stay confirm that blocks new nights stamps `contentUpdatedAt`. Public `listings-index.json` exposes `rankScore` only.
 
 Directory score: `50 * contentFreshness + 25 * loginFreshness + 15 * contactSignal + 10 * completeness`. Content stays fully fresh for 7 days and reaches zero at 30 days. Login stays fully fresh for 3 days and reaches zero at 21 days. Contacts are inquiries plus WhatsApp, phone, and email clicks from the last 90 days, deduped per visitor or email per UTC day.
 

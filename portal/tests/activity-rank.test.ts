@@ -1,6 +1,12 @@
+import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { MemoryPortalRepository } from "../src/repositories/memory-repository";
+import { createPortalApp } from "../src/app";
 import { buildListingsIndex } from "../src/seed/listings-index";
+import { buildSeedState } from "../src/seed/build-seed";
 import { ADMIN, PROVIDER_A, PROVIDER_B, createTestApp } from "./helpers";
+
+const repoRoot = resolve(__dirname, "../..");
 
 // Ready provider session - demo accounts must change the temporary password first.
 async function readyProvider(email: string, password: string) {
@@ -55,22 +61,67 @@ describe("provider activity timestamps", () => {
     const listing = state.listings.find((row) => row.title === "Amaike");
     expect(listing?.contentUpdatedAt ?? null).toBeNull();
   });
+
+  it("refreshes content time when a stay confirm blocks nights", async () => {
+    const { app, repo, token } = await readyProvider(PROVIDER_A.email, PROVIDER_A.password);
+    const listing = await app.listings.getOwnListing(token);
+    const pending = await app.inquiries.submit({
+      slug: "amaike",
+      name: "Paz",
+      email: "paz@example.com",
+      message: "Disponibles",
+      checkIn: "2027-03-10",
+      checkOut: "2027-03-12",
+      partySize: 2,
+    });
+    await app.stays.decide(token, listing.providerId, pending.id, "confirmed");
+    const state = await repo.load();
+    expect(state.listings.find((row) => row.id === listing.id)?.contentUpdatedAt).toBeTruthy();
+  });
+
+  it("does not refresh content time when a stay inquiry is declined", async () => {
+    const { app, repo, token } = await readyProvider(PROVIDER_A.email, PROVIDER_A.password);
+    const listing = await app.listings.getOwnListing(token);
+    const pending = await app.inquiries.submit({
+      slug: "amaike",
+      name: "Nico",
+      email: "nico@example.com",
+      message: "Otras fechas",
+      checkIn: "2027-06-01",
+      checkOut: "2027-06-03",
+      partySize: 2,
+    });
+    await app.stays.decide(token, listing.providerId, pending.id, "declined");
+    const state = await repo.load();
+    expect(state.listings.find((row) => row.id === listing.id)?.contentUpdatedAt ?? null).toBeNull();
+  });
 });
 
 describe("directory activity ranking", () => {
   it("ranks a freshly updated provider above a stale one", async () => {
-    const { app, token } = await readyProvider(PROVIDER_B.email, PROVIDER_B.password);
-    const listing = await app.listings.getOwnListing(token);
-    await app.listings.save(token, listing.providerId, {
-      title: "Cabure",
-      rubro: "stay",
-      propertyType: "cabin",
-      placeType: "entire",
-      approximatePriceText: "61000",
-      description: listing.description,
-    });
+    const { app, repo } = await createTestApp();
+    const state = await repo.load();
+    const cabure = state.providers.find((row) => row.slug === "cabure")!;
+    const listing = state.listings.find((row) => row.providerId === cabure.id)!;
+    listing.contentUpdatedAt = new Date().toISOString();
+    await repo.save(state);
     const rows = await app.search.searchDirectory({ rubro: "stay" });
     expect(rows[0]?.slug).toBe("cabure");
+  });
+
+  it("ranks a guide by the guide score when a service shares the same title", async () => {
+    const repo = new MemoryPortalRepository(buildSeedState(repoRoot));
+    const app = createPortalApp(repo);
+    const state = await repo.load();
+    const guide = state.providers.find((row) => row.slug === "guia-verdasco-antonela");
+    expect(guide).toBeTruthy();
+    const listing = state.listings.find((row) => row.providerId === guide!.id)!;
+    listing.contentUpdatedAt = new Date().toISOString();
+    await repo.save(state);
+    const guides = await app.search.searchDirectory({ rubro: "guide" });
+    const services = await app.search.searchDirectory({ rubro: "service" });
+    expect(guides[0]?.slug).toBe("guia-verdasco-antonela");
+    expect(services[0]?.slug).not.toBe("verdasco-antonela");
   });
 
   it("ranks the more recently connected provider when content freshness matches", async () => {

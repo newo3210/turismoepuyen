@@ -1,7 +1,7 @@
 ## ADDED Requirements
 
 ### Requirement: Record provider activity
-The system SHALL record `lastConnectedAt` when a provider signs in successfully, and `contentUpdatedAt` when that provider makes a meaningful change to their own microsite. A meaningful change SHALL include a real edit to listing fields, photos, banner text, sectors, avatar, coupons, or stay availability. A sign-in, a password change, an admin action, or a save that changes nothing SHALL NOT refresh `contentUpdatedAt`.
+The system SHALL record `lastConnectedAt` when a provider signs in successfully, and `contentUpdatedAt` when that provider makes a meaningful change to their own microsite. A meaningful change SHALL include a real edit to listing fields, photos, banner text, sectors, avatar, coupons, or stay availability. Confirming a stay inquiry that blocks new nights SHALL count as a stay-availability change. A sign-in, a password change, an admin action, or a save that changes nothing SHALL NOT refresh `contentUpdatedAt`.
 
 #### Scenario: Provider save refreshes content time
 - **WHEN** a signed-in provider changes the approximate price and saves the listing
@@ -14,6 +14,10 @@ The system SHALL record `lastConnectedAt` when a provider signs in successfully,
 #### Scenario: Unchanged save does not refresh content time
 - **WHEN** a provider saves the listing with the same public content already stored
 - **THEN** `contentUpdatedAt` stays unchanged
+
+#### Scenario: Stay confirm refreshes content time
+- **WHEN** a stay provider confirms an inquiry and that confirmation blocks nights that were still free
+- **THEN** that listing `contentUpdatedAt` becomes the confirmation time
 
 ### Requirement: Activity ranking replaces name order
 Each public directory SHALL order its visible cards by activity score, highest first. The score SHALL weigh, in this priority, recent microsite content updates, recent provider connections, and contacts from the last 90 days. Listing completeness MAY only break or soften ties after those activity signals. When scores are equal, the directory SHALL fall back to title ascending, then slug ascending.
@@ -34,8 +38,12 @@ Each public directory SHALL order its visible cards by activity score, highest f
 - **WHEN** two visible providers have the same activity score
 - **THEN** the provider whose title sorts first alphabetically appears first
 
+#### Scenario: Guides use the guide score
+- **WHEN** a guide and a service share the same public title, and only the service microsite was updated
+- **THEN** `/guias/` keeps the guide order and does not move that guide card because of the service update
+
 ### Requirement: Contact counting
-A counted contact SHALL be an inquiry submitted for that provider, or a visitor click on that provider's WhatsApp, phone, or email link on a directory card or public listing. Contacts older than 90 days SHALL NOT count. Multiple inquiries from the same email to the same provider on the same UTC day SHALL count as one contact. Multiple clicks from the same visitor on the same channel for the same provider on the same UTC day SHALL count as one contact. Map and directions clicks SHALL NOT count.
+A counted contact SHALL be an inquiry submitted for that provider, or a visitor click on that provider's WhatsApp, phone, or email link on a directory card, the directory detail sheet, or a public listing. Contacts older than 90 days SHALL NOT count. Multiple inquiries from the same email to the same provider on the same UTC day SHALL count as one contact. Multiple clicks from the same visitor on the same channel for the same provider on the same UTC day SHALL count as one contact. Map and directions clicks SHALL NOT count.
 
 #### Scenario: Old inquiry does not count
 - **WHEN** a provider's only inquiry is older than 90 days
@@ -46,7 +54,7 @@ A counted contact SHALL be an inquiry submitted for that provider, or a visitor 
 - **THEN** the ranking counts one contact for that day
 
 #### Scenario: WhatsApp click counts as a contact
-- **WHEN** a visitor clicks a provider WhatsApp link on the directory or the public listing
+- **WHEN** a visitor clicks a provider WhatsApp link on a directory card, the directory detail sheet, or the public listing
 - **THEN** that click increases the provider's contact signal for ranking
 
 #### Scenario: Same-day repeat click counts once

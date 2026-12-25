@@ -30,3 +30,10 @@
 ## 4. Documentation gate
 
 - [x] 4.1 Confirm root architecture and decision-log files mention this ranking change before any archive request
+
+## 5. Adversarial review fixes
+
+- [x] 5.1 Match `/guias/` cards to guide rows, not to a same-titled service
+- [x] 5.2 Record WhatsApp, phone, and email clicks from the directory detail sheet
+- [x] 5.3 Stamp `contentUpdatedAt` when a stay confirm blocks nights
+- [x] 5.4 Add tests for those three paths and re-check them in the browser
