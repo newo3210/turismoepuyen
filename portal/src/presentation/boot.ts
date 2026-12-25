@@ -343,9 +343,9 @@ async function renderListing(app: App) {
               <button type="submit">Enviar consulta</button>
             </form>
             <div data-confirm>${confirmation}</div>
-            <p>${listing.whatsapp ? `<a href="https://wa.me/${escapeHtml(listing.whatsapp)}">WhatsApp</a>` : ""}
-               ${listing.contactPhone ? ` · <a href="tel:${escapeHtml(listing.contactPhone)}">Teléfono</a>` : ""}
-               ${listing.contactEmail ? ` · <a href="mailto:${escapeHtml(listing.contactEmail)}">Email</a>` : ""}</p>
+            <p>${listing.whatsapp ? `<a href="https://wa.me/${escapeHtml(listing.whatsapp)}" data-contact-channel="whatsapp">WhatsApp</a>` : ""}
+               ${listing.contactPhone ? ` · <a href="tel:${escapeHtml(listing.contactPhone)}" data-contact-channel="phone">Teléfono</a>` : ""}
+               ${listing.contactEmail ? ` · <a href="mailto:${escapeHtml(listing.contactEmail)}" data-contact-channel="email">Email</a>` : ""}</p>
           </aside>
         </div>
       </article>`;
@@ -356,6 +356,14 @@ async function renderListing(app: App) {
         clipped = id;
         root.querySelectorAll("[data-clip]").forEach((node) => node.classList.remove("is-clipped"));
         btn.classList.add("is-clipped");
+      });
+    });
+    root.querySelectorAll("[data-contact-channel]").forEach((link) => {
+      link.addEventListener("click", () => {
+        const channel = (link as HTMLElement).dataset.contactChannel;
+        const visitorKey = localStorage.getItem("turismo-epuyen-visitor-key") || `vis_${Math.random().toString(36).slice(2, 10)}`;
+        localStorage.setItem("turismo-epuyen-visitor-key", visitorKey);
+        void app.contacts.recordClick({ slug, channel, visitorKey });
       });
     });
     root.querySelector("[data-inquiry]")?.addEventListener("submit", async (event) => {
@@ -405,6 +413,7 @@ async function renderEditor(app: App, token: string, root: HTMLElement) {
       <button type="button" data-logout>Salir</button>
     </header>
     ${unpublishedNote}
+    <p class="portal-hint">El orden en el directorio público sube si actualizás la ficha, ingresás al portal y recibís consultas o clics de WhatsApp, teléfono o email.</p>
     <form class="portal-card" data-save>
       <label>Título <input name="title" value="${escapeHtml(listing.title)}" required></label>
       <label>Descripción <textarea name="description">${escapeHtml(listing.description)}</textarea></label>

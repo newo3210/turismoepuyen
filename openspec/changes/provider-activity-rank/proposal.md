@@ -5,7 +5,8 @@ Public directories currently follow the stored payload order, which for gastrono
 ## What Changes
 
 - Record the owning provider's last successful sign-in and the last meaningful microsite content change.
-- Rank visible directory cards with a fixed activity score: recent content updates first, then recent connections, then recent inquiry contacts, with listing completeness only as a small remainder.
+- Rank visible directory cards with a fixed activity score: recent content updates first, then recent connections, then recent contacts, with listing completeness only as a small remainder.
+- Count a contact as an inquiry form submission or a WhatsApp, phone, or email click on the directory card or the public listing.
 - Apply the same order on stays, gastronomy, services, and guides, after existing search and filters.
 - Keep scores, login times, and inquiry counts off the public cards.
 - Tell the signed-in provider, in Spanish, that keeping the listing updated helps its directory place.

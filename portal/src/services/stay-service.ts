@@ -1,5 +1,6 @@
 import type { PortalRepository } from "../repositories/portal-repository";
 import { nightsInRange } from "../lib/dates";
+import { stampContentUpdated } from "./ranking-service";
 import { requireOwner } from "./session";
 
 // Stay service - calendar blocks and confirm/decline for stay inquiries.
@@ -13,11 +14,14 @@ export class StayService {
     if (!listing) throw new Error("Listing not found");
     const provider = state.providers.find((row) => row.id === providerId);
     if (provider?.rubro !== "stay") throw new Error("Calendar is stay-only");
+    let changed = false;
     for (const date of dates) {
       if (!state.unavailableDates.some((row) => row.listingId === listing.id && row.date === date)) {
         state.unavailableDates.push({ listingId: listing.id, date });
+        changed = true;
       }
     }
+    if (changed) stampContentUpdated(state, providerId);
     await this.repo.save(state);
   }
 

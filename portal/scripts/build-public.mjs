@@ -10,6 +10,15 @@ await build({
   platform: "browser",
   target: ["es2020"],
 });
+await build({
+  entryPoints: ["src/presentation/directory-rank.ts"],
+  bundle: true,
+  outfile: "public/assets/directory-rank.js",
+  format: "iife",
+  platform: "browser",
+  target: ["es2020"],
+});
 await copyFile("public/assets/portal.css", "../mirror/assets/portal.css");
 await copyFile("public/assets/portal-app.js", "../mirror/assets/portal-app.js");
+await copyFile("public/assets/directory-rank.js", "../mirror/assets/directory-rank.js");
 console.log("Built portal/public/assets/portal-app.js");

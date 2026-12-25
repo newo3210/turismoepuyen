@@ -16,7 +16,7 @@ The system SHALL record `lastConnectedAt` when a provider signs in successfully,
 - **THEN** `contentUpdatedAt` stays unchanged
 
 ### Requirement: Activity ranking replaces name order
-Each public directory SHALL order its visible cards by activity score, highest first. The score SHALL weigh, in this priority, recent microsite content updates, recent provider connections, and inquiry contacts from the last 90 days. Listing completeness MAY only break or soften ties after those activity signals. When scores are equal, the directory SHALL fall back to title ascending, then slug ascending.
+Each public directory SHALL order its visible cards by activity score, highest first. The score SHALL weigh, in this priority, recent microsite content updates, recent provider connections, and contacts from the last 90 days. Listing completeness MAY only break or soften ties after those activity signals. When scores are equal, the directory SHALL fall back to title ascending, then slug ascending.
 
 #### Scenario: Recent update outranks a stale listing
 - **WHEN** two published providers in the same directory differ only because one updated microsite content today and the other has no content update
@@ -35,7 +35,7 @@ Each public directory SHALL order its visible cards by activity score, highest f
 - **THEN** the provider whose title sorts first alphabetically appears first
 
 ### Requirement: Contact counting
-A counted contact SHALL be an inquiry submitted for that provider in the last 90 days. Inquiries older than 90 days SHALL NOT count. Multiple inquiries from the same email to the same provider on the same UTC day SHALL count as one contact. WhatsApp, phone, and email button clicks SHALL NOT count in this change.
+A counted contact SHALL be an inquiry submitted for that provider, or a visitor click on that provider's WhatsApp, phone, or email link on a directory card or public listing. Contacts older than 90 days SHALL NOT count. Multiple inquiries from the same email to the same provider on the same UTC day SHALL count as one contact. Multiple clicks from the same visitor on the same channel for the same provider on the same UTC day SHALL count as one contact. Map and directions clicks SHALL NOT count.
 
 #### Scenario: Old inquiry does not count
 - **WHEN** a provider's only inquiry is older than 90 days
@@ -44,6 +44,18 @@ A counted contact SHALL be an inquiry submitted for that provider in the last 90
 #### Scenario: Same-day repeat email counts once
 - **WHEN** the same email sends two inquiries to the same provider on the same UTC day
 - **THEN** the ranking counts one contact for that day
+
+#### Scenario: WhatsApp click counts as a contact
+- **WHEN** a visitor clicks a provider WhatsApp link on the directory or the public listing
+- **THEN** that click increases the provider's contact signal for ranking
+
+#### Scenario: Same-day repeat click counts once
+- **WHEN** the same visitor clicks the same provider WhatsApp link twice on the same UTC day
+- **THEN** the ranking counts one contact for that channel and day
+
+#### Scenario: Directions click does not count
+- **WHEN** a visitor clicks only the directions link on a directory card
+- **THEN** that click does not increase the provider's contact signal
 
 ### Requirement: Filters stay in front of ranking
 Search and existing directory filters SHALL keep hiding non-matching cards. Ranking SHALL only order the cards that remain visible.

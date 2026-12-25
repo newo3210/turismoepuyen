@@ -18,6 +18,7 @@ export async function buildDemoAccountState(): Promise<PortalState> {
       mustChangePassword: false,
       displayName: "Dirección de Turismo",
       providerId: null,
+      lastConnectedAt: null,
     },
     "AdminDemo2026!",
   );
@@ -41,6 +42,7 @@ async function addStay(state: PortalState, slug: string, name: string, email: st
       mustChangePassword: true,
       displayName: name,
       providerId,
+      lastConnectedAt: null,
     },
     password,
   );

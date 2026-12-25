@@ -21931,6 +21931,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         throw new Error("Invalid credentials");
       }
       if (profile.status === "disabled") throw new Error("Account disabled");
+      if (profile.role === "provider") profile.lastConnectedAt = (/* @__PURE__ */ new Date()).toISOString();
       const token = newId("sess");
       state.sessions.push({ token, profileId: profile.id });
       await this.repo.save(state);
@@ -21947,6 +21948,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
       const profile = state.profiles.find((row) => row.id === profileId);
       if (!profile) throw new Error("Invalid credentials");
       if (profile.status === "disabled") throw new Error("Account disabled");
+      if (profile.role === "provider") profile.lastConnectedAt = (/* @__PURE__ */ new Date()).toISOString();
       const token = newId("sess");
       state.sessions.push({ token, profileId: profile.id });
       await this.repo.save(state);
@@ -22182,9 +22184,45 @@ ${body}`;
       amenityExtras: [],
       offeringExtras: [],
       categories: [],
-      publishStatus: "unpublished"
+      publishStatus: "unpublished",
+      contentUpdatedAt: null
     };
   }
+
+  // src/contracts/ranking.ts
+  var contactClickSchema = external_exports.object({
+    slug: external_exports.string().min(1),
+    channel: external_exports.enum(["whatsapp", "phone", "email"]),
+    visitorKey: external_exports.string().min(1)
+  });
+
+  // src/services/contact-service.ts
+  var ContactService = class {
+    constructor(repo) {
+      __publicField(this, "repo", repo);
+    }
+    async recordClick(input2) {
+      const parsed = contactClickSchema.parse(input2);
+      const state = await this.repo.load();
+      const provider = state.providers.find((row) => row.slug === parsed.slug);
+      if (!provider) throw new Error("Provider not found");
+      const day = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+      const duplicate = state.contactClicks.some(
+        (row) => row.providerId === provider.id && row.channel === parsed.channel && row.visitorKey === parsed.visitorKey && row.createdAt.slice(0, 10) === day
+      );
+      if (duplicate) return { counted: false };
+      const click = {
+        id: newId("clk"),
+        providerId: provider.id,
+        channel: parsed.channel,
+        visitorKey: parsed.visitorKey,
+        createdAt: (/* @__PURE__ */ new Date()).toISOString()
+      };
+      state.contactClicks.push(click);
+      await this.repo.save(state);
+      return { counted: true };
+    }
+  };
 
   // src/contracts/coupon.ts
   var couponUpsertSchema = external_exports.object({
@@ -22224,6 +22262,74 @@ ${body}`;
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" role="img" aria-label="QR ${code}" data-qr-payload="${payload}">${cells.join("")}</svg>`;
   }
 
+  // src/services/ranking-service.ts
+  var DAY_MS = 24 * 60 * 60 * 1e3;
+  var CONTACT_WINDOW_DAYS = 90;
+  function freshness(iso, now, fullDays, zeroDays) {
+    if (!iso) return 0;
+    const then = new Date(iso).getTime();
+    if (Number.isNaN(then)) return 0;
+    const age = Math.max(0, Math.floor((now.getTime() - then) / DAY_MS));
+    if (age <= fullDays) return 1;
+    if (age >= zeroDays) return 0;
+    return (zeroDays - age) / (zeroDays - fullDays);
+  }
+  function utcDay(iso) {
+    return iso.slice(0, 10);
+  }
+  function inContactWindow(iso, now) {
+    const then = new Date(iso).getTime();
+    if (Number.isNaN(then)) return false;
+    return now.getTime() - then <= CONTACT_WINDOW_DAYS * DAY_MS && then <= now.getTime() + DAY_MS;
+  }
+  function countedContacts(state, providerId, now) {
+    const inquiryKeys = /* @__PURE__ */ new Set();
+    for (const inquiry of state.inquiries ?? []) {
+      if (inquiry.providerId !== providerId || !inContactWindow(inquiry.createdAt, now)) continue;
+      inquiryKeys.add(`${inquiry.email.trim().toLowerCase()}::${utcDay(inquiry.createdAt)}`);
+    }
+    const clickKeys = /* @__PURE__ */ new Set();
+    for (const click of state.contactClicks ?? []) {
+      if (click.providerId !== providerId || !inContactWindow(click.createdAt, now)) continue;
+      clickKeys.add(`${click.visitorKey}::${click.channel}::${utcDay(click.createdAt)}`);
+    }
+    return inquiryKeys.size + clickKeys.size;
+  }
+  function completeness(state, listing) {
+    const hero = (state.photos ?? []).some((photo) => photo.listingId === listing.id && photo.kind === "hero");
+    const description = (listing.description || "").trim().length >= 40;
+    const price = Boolean((listing.approximatePriceText || "").trim());
+    const contact = Boolean(listing.contactPhone || listing.whatsapp || listing.contactEmail);
+    return [hero, description, price, contact].filter(Boolean).length / 4;
+  }
+  function scoreProvider(state, providerId, now, maxContacts) {
+    const provider = state.providers.find((row) => row.id === providerId);
+    const listing = state.listings.find((row) => row.providerId === providerId);
+    if (!provider || !listing) return 0;
+    const profile = state.profiles.find((row) => row.id === provider.profileId);
+    const contacts = countedContacts(state, providerId, now);
+    const contactSignal = maxContacts > 0 ? Math.log1p(contacts) / Math.log1p(maxContacts) : 0;
+    return 50 * freshness(listing.contentUpdatedAt, now, 7, 30) + 25 * freshness(profile?.lastConnectedAt, now, 3, 21) + 15 * contactSignal + 10 * completeness(state, listing);
+  }
+  function rankRubro(state, rubro, now = /* @__PURE__ */ new Date()) {
+    const providers = state.providers.filter((provider) => provider.rubro === rubro);
+    const maxContacts = providers.reduce((max, provider) => Math.max(max, countedContacts(state, provider.id, now)), 0);
+    return providers.map((provider) => {
+      const listing = state.listings.find((row) => row.providerId === provider.id);
+      return {
+        providerId: provider.id,
+        slug: provider.slug,
+        title: listing?.title || provider.displayName,
+        rubro,
+        rankScore: scoreProvider(state, provider.id, now, maxContacts)
+      };
+    }).sort((a, b) => b.rankScore - a.rankScore || a.title.localeCompare(b.title) || a.slug.localeCompare(b.slug));
+  }
+  function stampContentUpdated(state, providerId, now = /* @__PURE__ */ new Date()) {
+    const listing = state.listings.find((row) => row.providerId === providerId);
+    if (listing) listing.contentUpdatedAt = now.toISOString();
+  }
+
   // src/services/coupon-service.ts
   var CouponService = class {
     constructor(repo) {
@@ -22244,6 +22350,7 @@ ${body}`;
       if (!listing) throw new Error("Listing not found");
       let coupon = parsed.id ? state.coupons.find((row) => row.id === parsed.id) : void 0;
       if (coupon && coupon.providerId !== providerId) throw new Error("Ownership forbidden");
+      const before = coupon ? JSON.stringify({ title: coupon.title, conditions: coupon.conditions, expiresAt: coupon.expiresAt, stock: coupon.stock }) : null;
       if (!coupon) {
         coupon = {
           id: newId("cpn"),
@@ -22261,6 +22368,13 @@ ${body}`;
         coupon.expiresAt = parsed.expiresAt;
         coupon.stock = parsed.stock;
       }
+      const after = JSON.stringify({
+        title: coupon.title,
+        conditions: coupon.conditions,
+        expiresAt: coupon.expiresAt,
+        stock: coupon.stock
+      });
+      if (before !== after) stampContentUpdated(state, providerId);
       await this.repo.save(state);
       return coupon;
     }
@@ -22671,6 +22785,7 @@ ${body}`;
       this.assertCatalogIds(parsed.amenityIds ?? [], parsed.rubro);
       this.assertCatalogIds(parsed.offeringIds ?? [], parsed.rubro);
       const listing = this.mustListing(state, providerId);
+      const before = listingSnapshot(state, listing.id);
       listing.title = parsed.title;
       listing.description = parsed.description ?? listing.description;
       listing.hostName = parsed.hostName ?? listing.hostName;
@@ -22721,6 +22836,7 @@ ${body}`;
           });
         }
       }
+      if (listingSnapshot(state, listing.id) !== before) stampContentUpdated(state, providerId);
       await this.repo.save(state);
       return listing;
     }
@@ -22740,6 +22856,7 @@ ${body}`;
         sort: existing.length + 1
       };
       state.sectors.push(sector);
+      stampContentUpdated(state, providerId);
       await this.repo.save(state);
       return sector;
     }
@@ -22771,6 +22888,7 @@ ${body}`;
         promoText: parsed.promoText ?? null
       };
       state.photos.push(photo);
+      stampContentUpdated(state, providerId);
       await this.repo.save(state);
       return photo;
     }
@@ -22780,7 +22898,10 @@ ${body}`;
       const listing = this.mustListing(state, providerId);
       const photo = state.photos.find((row) => row.id === photoId && row.listingId === listing.id);
       if (!photo) throw new Error("Photo not found");
-      photo.path = path;
+      if (photo.path !== path) {
+        photo.path = path;
+        stampContentUpdated(state, providerId);
+      }
       await this.repo.save(state);
       return photo;
     }
@@ -22790,7 +22911,10 @@ ${body}`;
       const listing = this.mustListing(state, providerId);
       const photo = state.photos.find((row) => row.id === photoId && row.listingId === listing.id);
       if (!photo) throw new Error("Photo not found");
-      photo.promoText = promoText;
+      if (photo.promoText !== promoText) {
+        photo.promoText = promoText;
+        stampContentUpdated(state, providerId);
+      }
       await this.repo.save(state);
       return photo;
     }
@@ -22800,7 +22924,10 @@ ${body}`;
       const listing = this.mustListing(state, providerId);
       const sector = state.sectors.find((row) => row.id === sectorId && row.listingId === listing.id);
       if (!sector) throw new Error("Sector not found");
-      sector.bedNote = bedNote;
+      if (sector.bedNote !== bedNote) {
+        sector.bedNote = bedNote;
+        stampContentUpdated(state, providerId);
+      }
       await this.repo.save(state);
       return sector;
     }
@@ -22812,6 +22939,7 @@ ${body}`;
       if (input2.url && !input2.url.startsWith("https://")) throw new Error("Avatar URL must be https");
       listing.hostAvatarPath = input2.path ?? null;
       listing.hostAvatarUrl = input2.url ?? null;
+      stampContentUpdated(state, providerId);
       await this.repo.save(state);
       return listing;
     }
@@ -22869,6 +22997,11 @@ ${body}`;
       }
     }
   };
+  function listingSnapshot(state, listingId) {
+    const listing = state.listings.find((row) => row.id === listingId);
+    const beds = state.beds.filter((row) => row.listingId === listingId).map((row) => ({ bedType: row.bedType, quantity: row.quantity, sectorId: row.sectorId }));
+    return JSON.stringify({ listing: listing ? { ...listing, contentUpdatedAt: null } : null, beds });
+  }
   function couponExpired(expiresAt) {
     const today = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
     return expiresAt.slice(0, 10) < today;
@@ -22946,6 +23079,11 @@ ${body}`;
           if (rangeOverlaps(filters.checkIn, filters.checkOut, blocked)) return false;
         }
         return true;
+      }).sort((a, b) => {
+        if (a.provider.rubro !== b.provider.rubro) return a.provider.rubro.localeCompare(b.provider.rubro);
+        const ranked = rankRubro(state, a.provider.rubro);
+        const order = new Map(ranked.map((row, index) => [row.providerId, index]));
+        return (order.get(a.provider.id) ?? 999) - (order.get(b.provider.id) ?? 999);
       }).map(({ provider, listing }) => {
         const hero = state.photos.filter((photo) => photo.listingId === listing.id && photo.kind === "hero").sort((a, b) => (a.heroRank ?? 99) - (b.heroRank ?? 99))[0];
         return {
@@ -22975,11 +23113,14 @@ ${body}`;
       if (!listing) throw new Error("Listing not found");
       const provider = state.providers.find((row) => row.id === providerId);
       if (provider?.rubro !== "stay") throw new Error("Calendar is stay-only");
+      let changed = false;
       for (const date5 of dates) {
         if (!state.unavailableDates.some((row) => row.listingId === listing.id && row.date === date5)) {
           state.unavailableDates.push({ listingId: listing.id, date: date5 });
+          changed = true;
         }
       }
+      if (changed) stampContentUpdated(state, providerId);
       await this.repo.save(state);
     }
     async decide(token, providerId, inquiryId, decision) {
@@ -23016,8 +23157,19 @@ ${body}`;
       inquiries: [],
       coupons: [],
       claims: [],
-      sessions: []
+      sessions: [],
+      contactClicks: []
     };
+  }
+  function normalizePortalState(state) {
+    state.contactClicks = Array.isArray(state.contactClicks) ? state.contactClicks : [];
+    for (const profile of state.profiles ?? []) {
+      if (profile.lastConnectedAt === void 0) profile.lastConnectedAt = null;
+    }
+    for (const listing of state.listings ?? []) {
+      if (listing.contentUpdatedAt === void 0) listing.contentUpdatedAt = null;
+    }
+    return state;
   }
 
   // src/seed/demo-accounts.ts
@@ -23033,7 +23185,8 @@ ${body}`;
         status: "active",
         mustChangePassword: false,
         displayName: "Direcci\xF3n de Turismo",
-        providerId: null
+        providerId: null,
+        lastConnectedAt: null
       },
       "AdminDemo2026!"
     );
@@ -23055,7 +23208,8 @@ ${body}`;
         status: "active",
         mustChangePassword: true,
         displayName: name,
-        providerId
+        providerId,
+        lastConnectedAt: null
       },
       password
     );
@@ -23090,6 +23244,8 @@ ${body}`;
       search: new SearchService(repo),
       stays: new StayService(repo),
       coupons,
+      contacts: new ContactService(repo),
+      ranking: { countedContacts },
       inquiries: new InquiryService(repo, coupons),
       async seedDemoAccounts() {
         await repo.save(await buildDemoAccountState());
@@ -23134,13 +23290,13 @@ ${body}`;
     constructor(initial) {
       __publicField(this, "kind", "memory");
       __publicField(this, "state");
-      this.state = structuredClone(initial ?? emptyState());
+      this.state = normalizePortalState(structuredClone(initial ?? emptyState()));
     }
     async load() {
-      return structuredClone(this.state);
+      return normalizePortalState(structuredClone(this.state));
     }
     async save(state) {
-      this.state = structuredClone(state);
+      this.state = normalizePortalState(structuredClone(state));
     }
   };
 
@@ -23167,14 +23323,14 @@ ${body}`;
   async function loadBrowserRepository() {
     const cached2 = localStorage.getItem(STORAGE_KEY);
     if (cached2) {
-      const state2 = JSON.parse(cached2);
+      const state2 = normalizePortalState(JSON.parse(cached2));
       hydrateProfiles(state2);
       localStorage.setItem(STORAGE_KEY, JSON.stringify(publicBrowserState(state2)));
       return new MemoryPortalRepository(state2);
     }
     const response = await fetch("/portal-data/seed.json");
     if (!response.ok) throw new Error("No se pudo cargar el padr\xF3n local");
-    const state = await response.json();
+    const state = normalizePortalState(await response.json());
     hydrateProfiles(state);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(publicBrowserState(state)));
     return new MemoryPortalRepository(state);
@@ -23587,9 +23743,9 @@ ${body}`;
               <button type="submit">Enviar consulta</button>
             </form>
             <div data-confirm>${confirmation}</div>
-            <p>${listing.whatsapp ? `<a href="https://wa.me/${escapeHtml(listing.whatsapp)}">WhatsApp</a>` : ""}
-               ${listing.contactPhone ? ` \xB7 <a href="tel:${escapeHtml(listing.contactPhone)}">Tel\xE9fono</a>` : ""}
-               ${listing.contactEmail ? ` \xB7 <a href="mailto:${escapeHtml(listing.contactEmail)}">Email</a>` : ""}</p>
+            <p>${listing.whatsapp ? `<a href="https://wa.me/${escapeHtml(listing.whatsapp)}" data-contact-channel="whatsapp">WhatsApp</a>` : ""}
+               ${listing.contactPhone ? ` \xB7 <a href="tel:${escapeHtml(listing.contactPhone)}" data-contact-channel="phone">Tel\xE9fono</a>` : ""}
+               ${listing.contactEmail ? ` \xB7 <a href="mailto:${escapeHtml(listing.contactEmail)}" data-contact-channel="email">Email</a>` : ""}</p>
           </aside>
         </div>
       </article>`;
@@ -23600,6 +23756,14 @@ ${body}`;
           clipped = id;
           root.querySelectorAll("[data-clip]").forEach((node2) => node2.classList.remove("is-clipped"));
           btn.classList.add("is-clipped");
+        });
+      });
+      root.querySelectorAll("[data-contact-channel]").forEach((link) => {
+        link.addEventListener("click", () => {
+          const channel = link.dataset.contactChannel;
+          const visitorKey = localStorage.getItem("turismo-epuyen-visitor-key") || `vis_${Math.random().toString(36).slice(2, 10)}`;
+          localStorage.setItem("turismo-epuyen-visitor-key", visitorKey);
+          void app.contacts.recordClick({ slug, channel, visitorKey });
         });
       });
       root.querySelector("[data-inquiry]")?.addEventListener("submit", async (event) => {
@@ -23645,6 +23809,7 @@ ${body}`;
       <button type="button" data-logout>Salir</button>
     </header>
     ${unpublishedNote}
+    <p class="portal-hint">El orden en el directorio p\xFAblico sube si actualiz\xE1s la ficha, ingres\xE1s al portal y recib\xEDs consultas o clics de WhatsApp, tel\xE9fono o email.</p>
     <form class="portal-card" data-save>
       <label>T\xEDtulo <input name="title" value="${escapeHtml(listing.title)}" required></label>
       <label>Descripci\xF3n <textarea name="description">${escapeHtml(listing.description)}</textarea></label>

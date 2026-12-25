@@ -21,5 +21,18 @@ export function emptyState(): PortalState {
     coupons: [],
     claims: [],
     sessions: [],
+    contactClicks: [],
   };
+}
+
+// Snapshot normalize - older demo JSON may miss activity fields added later.
+export function normalizePortalState(state: PortalState): PortalState {
+  state.contactClicks = Array.isArray(state.contactClicks) ? state.contactClicks : [];
+  for (const profile of state.profiles ?? []) {
+    if (profile.lastConnectedAt === undefined) profile.lastConnectedAt = null;
+  }
+  for (const listing of state.listings ?? []) {
+    if (listing.contentUpdatedAt === undefined) listing.contentUpdatedAt = null;
+  }
+  return state;
 }
