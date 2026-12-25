@@ -23973,6 +23973,7 @@ ${body}`;
     root.innerHTML = `
     <header class="portal-top"><h1>Editor de ficha</h1>
       <a href="/prestadores/${escapeHtml(provider.slug)}/" target="_blank">Ver ficha</a>
+      <a href="/guia-prestadores/" target="_blank">Gu\xEDa</a>
       <button type="button" data-logout>Salir</button>
     </header>
     ${unpublishedNote}
@@ -24213,6 +24214,7 @@ ${body}`;
       <button type="submit">Ingresar</button>
     </form>
     <p class="portal-hint">Demo local: turismo@local / AdminDemo2026! \xB7 prestadores: email del padr\xF3n o slug@local / CambioDemo2026!</p>
+    <p class="portal-hint"><a href="/guia-prestadores/">Gu\xEDa para prestadores</a></p>
     <p class="portal-error" data-error></p></main>`;
   }
   function passwordForm() {

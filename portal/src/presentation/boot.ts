@@ -378,6 +378,7 @@ async function renderEditor(app: App, token: string, root: HTMLElement) {
   root.innerHTML = `
     <header class="portal-top"><h1>Editor de ficha</h1>
       <a href="/prestadores/${escapeHtml(provider.slug)}/" target="_blank">Ver ficha</a>
+      <a href="/guia-prestadores/" target="_blank">Guía</a>
       <button type="button" data-logout>Salir</button>
     </header>
     ${unpublishedNote}
@@ -658,6 +659,7 @@ function loginForm(title: string) {
       <button type="submit">Ingresar</button>
     </form>
     <p class="portal-hint">Demo local: turismo@local / AdminDemo2026! · prestadores: email del padrón o slug@local / CambioDemo2026!</p>
+    <p class="portal-hint"><a href="/guia-prestadores/">Guía para prestadores</a></p>
     <p class="portal-error" data-error></p></main>`;
 }
 
