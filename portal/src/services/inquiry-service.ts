@@ -3,6 +3,7 @@ import type { Inquiry } from "../contracts/types";
 import { newId } from "../lib/ids";
 import { rangeOverlaps } from "../lib/dates";
 import type { PortalRepository } from "../repositories/portal-repository";
+import { couponQrPayload, couponQrSvg } from "../lib/qr";
 import { CouponService } from "./coupon-service";
 import { requireReadyProfile } from "./session";
 
@@ -15,6 +16,26 @@ export class InquiryService {
 
   async submit(input: unknown) {
     const parsed = inquirySchema.parse(input);
+    if (this.repo.submitInquiry) {
+      const submitted = await this.repo.submitInquiry(parsed);
+      return {
+        id: submitted.inquiryId,
+        providerId: "",
+        listingId: "",
+        name: parsed.name,
+        email: parsed.email.trim().toLowerCase(),
+        message: parsed.message,
+        checkIn: parsed.checkIn ?? null,
+        checkOut: parsed.checkOut ?? null,
+        partySize: parsed.partySize ?? null,
+        couponClaimId: submitted.claimId,
+        status: "pending" as const,
+        createdAt: new Date().toISOString(),
+        couponCode: submitted.couponCode ?? undefined,
+        qrPayload: submitted.couponCode ? couponQrPayload(submitted.couponCode) : undefined,
+        qrSvg: submitted.couponCode ? couponQrSvg(submitted.couponCode) : undefined,
+      };
+    }
     const state = await this.repo.load();
     const provider = state.providers.find((row) => row.slug === parsed.slug);
     if (!provider || provider.status === "disabled" || provider.publishStatus !== "published") {

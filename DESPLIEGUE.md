@@ -10,8 +10,9 @@ Plan v1:
 
 - Cloudflare Pages (HTTPS con certificado de Cloudflare, sin SSL de pago)
 - Mismo origen para sitio, `/portal/`, `/admin/` y `/prestadores/<slug>/`
-- Supabase (Auth, Postgres, Storage) cuando exista el proyecto; la demo local no lo necesita
+- Supabase (Auth, Postgres, Storage) con las migraciones de `portal/supabase/migrations/` y la función `admin-accounts`
 - Copiar `mirror/` + `portal/public/` a la carpeta de salida y publicar `_redirects` (`portal/public/_redirects`)
+- En GitHub Pages, secretos `PORTAL_SUPABASE_URL` y `PORTAL_SUPABASE_ANON_KEY` (clave publicable, nunca la service role)
 - No hace falta Wrangler para este layout estático; ver `portal/CLOUDFLARE.md`
 
 Hasta tener dominio y proyecto Pages, usar preview local con `python serve.py`.

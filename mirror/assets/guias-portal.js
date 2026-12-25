@@ -12,10 +12,13 @@
     '<label><input type="checkbox" data-guide-wifi> Wifi</label>';
   section.parentNode.insertBefore(box, section);
 
-  fetch("/data/listings-index.json")
-    .then((res) => (res.ok ? res.json() : { items: [] }))
+  const loadIndex = window.TURISMO_LOAD_INDEX
+    ? window.TURISMO_LOAD_INDEX()
+    : fetch("/data/listings-index.json").then((res) => (res.ok ? res.json() : { items: [] }));
+  loadIndex
     .then((index) => {
-      const guides = overlayLocalState((index.items || []).filter((item) => item.rubro === "guide"));
+      const source = (index.items || []).filter((item) => item.rubro === "guide");
+      const guides = index.live ? source : overlayLocalState(source);
       const cards = Array.from(document.querySelectorAll("#guias-listado .actividades-cards__card"));
       const apply = () => wireCards(cards, guides);
       apply();

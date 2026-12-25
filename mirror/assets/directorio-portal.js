@@ -36,10 +36,12 @@
     ["first_aid", "Botiquín"],
   ];
 
-  fetch("/data/listings-index.json")
-    .then((res) => (res.ok ? res.json() : { items: [] }))
+  const loadIndex = window.TURISMO_LOAD_INDEX
+    ? window.TURISMO_LOAD_INDEX()
+    : fetch("/data/listings-index.json").then((res) => (res.ok ? res.json() : { items: [] }));
+  loadIndex
     .then((index) => {
-      const live = overlayLocalState(index.items || []);
+      const live = index.live ? index.items || [] : overlayLocalState(index.items || []);
       roots.forEach((root) => enhanceRoot(root, live));
     })
     .catch(() => {});
