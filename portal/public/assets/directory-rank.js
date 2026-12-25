@@ -19881,7 +19881,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
 
   // src/presentation/browser-store.ts
-  var STORAGE_KEY = "turismo-epuyen-portal-state-v2";
+  var STORAGE_KEY = "turismo-epuyen-portal-state-v3";
 
   // src/presentation/directory-rank-match.ts
   function matchGuideItem(items, card) {
