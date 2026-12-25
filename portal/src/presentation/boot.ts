@@ -26,12 +26,18 @@ import {
   localDemoSetPassword,
   localDemoSetStatus,
 } from "./local-demo-auth";
+import { appHref, appPath, isSupabaseConfigured, readPortalConfig } from "./portal-config";
+import { SupabasePortalRepository } from "../repositories/supabase-repository";
 
 const page = document.body.getAttribute("data-page") || "";
+let liveRepo: SupabasePortalRepository | null = null;
 
-// Boot - load local demo state, then render the matching portal surface.
+// Boot - local demo store, or Supabase when the host config is present.
 async function boot() {
-  const repo = persistRepository(await loadBrowserRepository());
+  const config = readPortalConfig();
+  const repo = isSupabaseConfigured(config)
+    ? (liveRepo = new SupabasePortalRepository(config.supabaseUrl, config.supabaseAnonKey))
+    : persistRepository(await loadBrowserRepository());
   const app = createPortalApp(repo);
   if (page === "portal") await renderPortal(app);
   if (page === "admin") await renderAdmin(app);
@@ -49,7 +55,7 @@ type App = ReturnType<typeof createPortalApp>;
 async function renderPortal(app: App) {
   const root = document.getElementById("app");
   if (!root) return;
-  const token = readSession();
+  const token = await currentToken(app);
   if (!token) {
     root.innerHTML = loginForm("Ingresá al portal de prestadores");
     bindLogin(app, async () => renderPortal(app));
@@ -58,7 +64,7 @@ async function renderPortal(app: App) {
   try {
     const profile = await app.auth.current(token);
     if (profile.role === "admin") {
-      location.href = "/admin/";
+      location.href = appHref("/admin/");
       return;
     }
     if (profile.mustChangePassword) {
@@ -77,7 +83,7 @@ async function renderPortal(app: App) {
 async function renderAdmin(app: App) {
   const root = document.getElementById("app");
   if (!root) return;
-  const token = readSession();
+  const token = await currentToken(app);
   if (!token) {
     root.innerHTML = loginForm("Consola de Turismo");
     bindLogin(app, async () => renderAdmin(app));
@@ -146,6 +152,7 @@ async function renderAdmin(app: App) {
     `;
     root.querySelector("[data-logout]")?.addEventListener("click", async () => {
       await app.auth.signOut(token);
+      await signOutLive();
       clearSession();
       clearDemoAuthToken();
       await renderAdmin(app);
@@ -253,10 +260,10 @@ async function renderAdmin(app: App) {
 async function renderListing(app: App) {
   const root = document.getElementById("app");
   if (!root) return;
-  const slug = location.pathname.split("/").filter(Boolean)[1] || "";
+  const slug = appPath().split("/").filter(Boolean)[1] || "";
   const listing = await app.listings.getPublicBySlug(slug);
   if (!listing) {
-    root.innerHTML = `<main class="listing"><p>Esta ficha no está disponible.</p><p><a href="/">Volver</a></p></main>`;
+    root.innerHTML = `<main class="listing"><p>Esta ficha no está disponible.</p><p><a href="${appHref("/")}">Volver</a></p></main>`;
     return;
   }
   const heroes = listing.photos.filter((photo) => photo.kind === "hero").sort((a, b) => (a.heroRank ?? 9) - (b.heroRank ?? 9));
@@ -266,7 +273,7 @@ async function renderListing(app: App) {
   const paint = (confirmation = "") => {
     root.innerHTML = `
       <article class="listing">
-        <p class="listing__kicker"><a href="/">Turismo Epuyén</a></p>
+        <p class="listing__kicker"><a href="${appHref("/")}">Turismo Epuyén</a></p>
         <h1>${escapeHtml(listing.title)}</h1>
         <p class="listing__meta">${escapeHtml(listing.zone)} ${listing.address ? "· " + escapeHtml(listing.address) : ""}</p>
         <div class="listing__hero">
@@ -401,7 +408,7 @@ async function renderEditor(app: App, token: string, root: HTMLElement) {
   const unpublishedNote = listing.publishStatus !== "published" ? `<p class="portal-hint">La ficha está despublicada. Guardar no la vuelve a publicar; Turismo debe republicarla.</p>` : "";
   root.innerHTML = `
     <header class="portal-top"><h1>Editor de ficha</h1>
-      <a href="/prestadores/${escapeHtml(provider.slug)}/" target="_blank">Ver ficha</a>
+      <a href="${appHref(`/prestadores/${provider.slug}/`)}" target="_blank">Ver ficha</a>
       <button type="button" data-logout>Salir</button>
     </header>
     ${unpublishedNote}
@@ -526,6 +533,7 @@ async function renderEditor(app: App, token: string, root: HTMLElement) {
   `;
   root.querySelector("[data-logout]")?.addEventListener("click", async () => {
     await app.auth.signOut(token);
+    await signOutLive();
     clearSession();
     clearDemoAuthToken();
     location.reload();
@@ -674,6 +682,9 @@ async function syncSidecarStatus(app: App, providerId: string, status: "active" 
 }
 
 function loginForm(title: string) {
+  const hint = isSupabaseConfigured()
+    ? ""
+    : `<p class="portal-hint">Demo local: turismo@local / AdminDemo2026! · prestadores: email del padrón o slug@local / CambioDemo2026!</p>`;
   return `<main class="portal-auth"><h1>${escapeHtml(title)}</h1>
     <p>No hay registro público. Turismo entrega las cuentas.</p>
     <form data-login>
@@ -681,8 +692,13 @@ function loginForm(title: string) {
       <input name="password" type="password" placeholder="Clave" required>
       <button type="submit">Ingresar</button>
     </form>
-    <p class="portal-hint">Demo local: turismo@local / AdminDemo2026! · prestadores: email del padrón o slug@local / CambioDemo2026!</p>
+    ${hint}
     <p class="portal-error" data-error></p></main>`;
+}
+
+// Live sign-out - clear the Supabase session when the portal is in production mode.
+async function signOutLive() {
+  if (liveRepo) await liveRepo.client.auth.signOut();
 }
 
 function passwordForm() {
@@ -694,6 +710,17 @@ function passwordForm() {
     </form><p class="portal-error" data-error></p></main>`;
 }
 
+// Current session - demo token, or the persisted Supabase login.
+async function currentToken(app: App) {
+  const stored = readSession();
+  if (stored) return stored;
+  if (!liveRepo) return null;
+  const state = await app.repo.load();
+  const token = state.sessions[0]?.token ?? null;
+  if (token) saveSession(token);
+  return token;
+}
+
 function bindLogin(app: App, next: () => Promise<void>) {
   document.querySelector("[data-login]")?.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -701,20 +728,32 @@ function bindLogin(app: App, next: () => Promise<void>) {
     try {
       const email = String(data.get("email"));
       const password = String(data.get("password"));
-      const state = await app.repo.load();
-      const profile = state.profiles.find((row) => row.email.toLowerCase() === email.toLowerCase());
-      if (profile?.status === "disabled") throw new Error("Account disabled");
       let session;
-      try {
-        const profileId = await localDemoLogin(email, password);
-        session = await app.auth.openSession(profileId);
-      } catch (error) {
-        const message = (error as Error).message || "";
-        const offline = /failed to fetch|networkerror|load failed/i.test(message);
-        if (offline && profile?.passwordHash) {
-          session = await app.auth.signIn(email, password);
-        } else {
-          throw error;
+      if (liveRepo) {
+        const signed = await liveRepo.client.auth.signInWithPassword({ email, password });
+        if (signed.error || !signed.data.user) throw new Error("Invalid credentials");
+        const state = await app.repo.load();
+        const profile = state.profiles.find((row) => row.id === signed.data.user?.id);
+        if (!profile || profile.status === "disabled") {
+          await liveRepo.client.auth.signOut();
+          throw new Error(profile?.status === "disabled" ? "Account disabled" : "Invalid credentials");
+        }
+        session = { token: "supabase" };
+      } else {
+        const state = await app.repo.load();
+        const profile = state.profiles.find((row) => row.email.toLowerCase() === email.toLowerCase());
+        if (profile?.status === "disabled") throw new Error("Account disabled");
+        try {
+          const profileId = await localDemoLogin(email, password);
+          session = await app.auth.openSession(profileId);
+        } catch (error) {
+          const message = (error as Error).message || "";
+          const offline = /failed to fetch|networkerror|load failed/i.test(message);
+          if (offline && profile?.passwordHash) {
+            session = await app.auth.signIn(email, password);
+          } else {
+            throw error;
+          }
         }
       }
       saveSession(session.token);
@@ -734,14 +773,22 @@ function bindPassword(app: App, token: string, next: () => Promise<void>) {
       const current = String(data.get("current"));
       const nextPassword = String(data.get("next"));
       const profile = await app.auth.current(token);
-      try {
-        await localDemoChangePassword(profile.email, current, nextPassword);
-        await app.auth.markPasswordChanged(token);
-      } catch (error) {
-        if (profile.passwordHash) {
-          await app.auth.changePassword(token, current, nextPassword);
-        } else {
-          throw error;
+      if (liveRepo) {
+        const checked = await liveRepo.client.auth.signInWithPassword({ email: profile.email, password: current });
+        if (checked.error) throw new Error("Invalid credentials");
+        const updated = await liveRepo.client.auth.updateUser({ password: nextPassword });
+        if (updated.error) throw new Error(updated.error.message);
+        await liveRepo.markPasswordChanged();
+      } else {
+        try {
+          await localDemoChangePassword(profile.email, current, nextPassword);
+          await app.auth.markPasswordChanged(token);
+        } catch (error) {
+          if (profile.passwordHash) {
+            await app.auth.changePassword(token, current, nextPassword);
+          } else {
+            throw error;
+          }
         }
       }
       await next();

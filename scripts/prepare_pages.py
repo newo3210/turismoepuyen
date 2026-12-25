@@ -67,6 +67,46 @@ def rewrite_file(path: Path, base: str) -> None:
     path.write_text(prefix_base(strip_origin(raw), base), encoding="utf-8")
 
 
+PORTAL_PUBLIC = ROOT / "portal" / "public"
+
+
+# Portal copy - publish login, admin, listing shells, and the Pages 404 fallback.
+def copy_portal(out_dir: Path) -> None:
+    if not PORTAL_PUBLIC.is_dir():
+        return
+    for name in ("portal", "admin", "prestadores"):
+        source = PORTAL_PUBLIC / name
+        if source.is_dir():
+            shutil.copytree(source, out_dir / name, dirs_exist_ok=True)
+    assets = out_dir / "assets"
+    assets.mkdir(exist_ok=True)
+    for name in ("portal-app.js", "portal.css", "portal-config.js"):
+        source = PORTAL_PUBLIC / "assets" / name
+        if source.is_file():
+            shutil.copy2(source, assets / name)
+    fallback = PORTAL_PUBLIC / "404.html"
+    if fallback.is_file():
+        shutil.copy2(fallback, out_dir / "404.html")
+
+
+# Public runtime config - Pages base path plus optional Supabase publishable values.
+def write_portal_config(out_dir: Path, base: str) -> None:
+    import json
+    import os
+
+    payload = {
+        "supabaseUrl": os.environ.get("PORTAL_SUPABASE_URL", ""),
+        "supabaseAnonKey": os.environ.get("PORTAL_SUPABASE_ANON_KEY", ""),
+        "basePath": base.rstrip("/"),
+    }
+    target = out_dir / "assets" / "portal-config.js"
+    target.parent.mkdir(exist_ok=True)
+    target.write_text(
+        "window.__TURISMO_CONFIG__ = " + json.dumps(payload) + ";\n",
+        encoding="utf-8",
+    )
+
+
 # Site copy - duplicate mirror/, rewrite text, and disable Jekyll.
 def build_site(out_dir: Path, base: str) -> None:
     if not MIRROR.is_dir():
@@ -75,11 +115,13 @@ def build_site(out_dir: Path, base: str) -> None:
     if out_dir.exists():
         shutil.rmtree(out_dir)
     shutil.copytree(MIRROR, out_dir, ignore=shutil.ignore_patterns("__pycache__"))
+    copy_portal(out_dir)
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
 
     for path in out_dir.rglob("*"):
-        if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:
+        if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES and path.name != "portal-config.js":
             rewrite_file(path, base)
+    write_portal_config(out_dir, base)
 
 
 # Entry point - build _site for the GitHub Pages workflow.

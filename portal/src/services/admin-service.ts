@@ -30,6 +30,28 @@ export class AdminService {
     const state = await this.repo.load();
     requireAdmin(state, token);
     const parsed = createProviderSchema.parse(input);
+    if (this.repo.createProviderAccount) {
+      await this.repo.createProviderAccount({
+        email: parsed.email,
+        displayName: parsed.displayName,
+        rubro: parsed.rubro,
+        temporaryPassword: parsed.temporaryPassword,
+        slug: parsed.slug,
+      });
+      return {
+        id: "",
+        slug: parsed.slug ?? "",
+        rubro: parsed.rubro,
+        legacyId: "",
+        profileId: "",
+        status: "active" as const,
+        publishStatus: "unpublished" as const,
+        displayName: parsed.displayName,
+        adminUnpublished: false,
+        mustChangePassword: true,
+        email: parsed.email,
+      };
+    }
     if (state.profiles.some((row) => row.email.toLowerCase() === parsed.email.toLowerCase())) {
       throw new Error("Email already exists");
     }
@@ -85,6 +107,7 @@ export class AdminService {
     const listing = state.listings.find((row) => row.providerId === providerId);
     if (listing) listing.publishStatus = "unpublished";
     await this.repo.save(state);
+    if (this.repo.setProviderAccountStatus) await this.repo.setProviderAccountStatus(providerId, "disabled");
   }
 
   async enableProvider(token: string, providerId: string) {
@@ -96,6 +119,7 @@ export class AdminService {
     const profile = state.profiles.find((row) => row.id === provider.profileId);
     if (profile) profile.status = "active";
     await this.repo.save(state);
+    if (this.repo.setProviderAccountStatus) await this.repo.setProviderAccountStatus(providerId, "active");
   }
 
   async resetPassword(token: string, providerId: string, temporaryPassword: string) {
@@ -105,6 +129,10 @@ export class AdminService {
     if (!provider) throw new Error("Provider not found");
     const profile = state.profiles.find((row) => row.id === provider.profileId);
     if (!profile) throw new Error("Profile not found");
+    if (this.repo.resetProviderPassword) {
+      await this.repo.resetProviderPassword(providerId, temporaryPassword);
+      return;
+    }
     await withPassword(profile, temporaryPassword);
     profile.mustChangePassword = true;
     await this.repo.save(state);
