@@ -1,11 +1,11 @@
 ## ADDED Requirements
 
 ### Requirement: One public listing template
-Every published provider SHALL have a public listing rendered from the same template, regardless of rubro. The information architecture SHALL follow a listing-marketplace pattern (hero grid, title, host, amenities, offerings, photo tour, price/inquiry rail). Visual design SHALL use this project’s own look, not a copy of Airbnb branding. Stay listings SHALL also show taxonomy fields defined in `listing-taxonomy`.
+Every published provider SHALL have a public listing rendered from the same template, regardless of rubro. The information architecture and visual rhythm SHALL follow a listing-marketplace page: title row, photo mosaic, two-column body, sticky inquiry card, icon amenity grid, photo tour, map, and host block. Branding, photos, and copy SHALL stay first-party to Turismo Epuyén (no third-party logo, wordmark, or scraped listing media). Stay listings SHALL also show taxonomy fields defined in `listing-taxonomy`.
 
 #### Scenario: Stay and gastronomy share layout
 - **WHEN** a visitor opens a stay listing and a gastronomy listing
-- **THEN** both use the same layout regions: title, hero photos, host, amenities, offerings, sector photo tour, description, banners, map, coupons, and inquiry/contact rail
+- **THEN** both use the same layout regions: title, hero photos, host, amenities, offerings, sector photo tour, description, banners, map, coupons, and inquiry/contact rail, with the stay page also showing capacity, sleep cards, and a date inquiry
 
 ### Requirement: Editable listing fields
 A provider SHALL be able to edit title, hero photos, description, host display name, host avatar, taxonomy tags that apply to their rubro, photo-tour sectors, approximate price, promotional banners, map pin, and contact details.

@@ -3,7 +3,7 @@
 > **Language:** English (technical contract).  
 > **Location:** repository root `ARCHITECTURE_SDD.md`.
 
-**Last updated:** 2026-12-22  
+**Last updated:** 2026-12-25  
 **Related OpenSpec change:** `openspec/changes/provider-portal/` (implemented locally; live Supabase/Cloudflare not provisioned in this session)
 
 ---
@@ -23,7 +23,7 @@ Payments, tourist login, outbound mail, and third-party scraping are out of scop
 
 | Conceptual layer | Paths in this repo | Notes |
 |---|---|---|
-| Presentation / HTTP thin | `portal/public/**`, `portal/src/presentation/**`, `mirror/**/*.html`, `mirror/assets/directorio*.js`, `guias-portal.js` | Thin UI; `serve.py` is local preview |
+| Presentation / HTTP thin | `portal/public/**`, `portal/src/presentation/**` (`listing-view.ts` paints `/prestadores/<slug>/`), `mirror/**/*.html`, `mirror/assets/directorio*.js`, `guias-portal.js` | Thin UI; `serve.py` is local preview |
 | Application / services | `portal/src/services/` | Auth, listing publish, search, inquiries, coupons, stays, admin |
 | Infrastructure / repositories | `portal/src/repositories/` | Memory, JSON file, Supabase stub reading env vars |
 | Contracts / schemas | `portal/src/contracts/` Zod + `portal/src/catalog/listing-taxonomy.ts` | First-party catalog; no scrape |
@@ -107,3 +107,4 @@ Not applicable. No photo classification.
 | 2026-11-27 | Initial archaeology after SDD bootstrap | _(bootstrap)_ |
 | 2026-12-22 | Documented planned provider portal | `provider-portal` |
 | 2026-12-22 | Implemented local portal, listings, seed, SQL, and directory bridge | `provider-portal` |
+| 2026-12-25 | Restyled public listing microsites as a marketplace page | `provider-portal` |
