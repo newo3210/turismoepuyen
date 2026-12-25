@@ -461,14 +461,12 @@ html:has([data-kind="stay"]) {
   align-items: center;
   gap: 12px;
   width: 100%;
-  max-width: none;
+  max-width: 100%;
   flex: none;
   min-height: 64px;
   padding: 0 18px;
   border: 2px solid rgba(21, 14, 31, 0.28);
-  border-left: 0;
-  border-right: 0;
-  border-radius: 0;
+  border-radius: 16px;
   background: #fff;
   color: var(--dir-ink);
   box-sizing: border-box;

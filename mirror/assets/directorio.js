@@ -4,22 +4,8 @@
   roots.forEach((root) => bootDirectory(root));
 })();
 
-// Stay search width - stretch the field to the viewport edges.
-function fitStaySearch(root) {
-  if (root.getAttribute("data-kind") !== "stay") return;
-  const search = root.querySelector(".directorio__search");
-  if (!search) return;
-  search.style.width = "";
-  search.style.marginLeft = "";
-  const left = search.getBoundingClientRect().left;
-  search.style.width = document.documentElement.clientWidth + "px";
-  search.style.marginLeft = -left + "px";
-}
-
 // Page bootstrap - fetch listings for one directory root and render the UI.
 function bootDirectory(root) {
-  fitStaySearch(root);
-  window.addEventListener("resize", () => fitStaySearch(root));
   const src = root.getAttribute("data-src");
   if (!src) return;
 
