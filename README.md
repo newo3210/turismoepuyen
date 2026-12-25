@@ -22,6 +22,7 @@ Para pasarle la actualización a quien hostea (FTP / raíz web): ver **`DESPLIEG
 - `scripts/fetch_instagram.py` — trae los 2 últimos posts de @turismoepuyen
 - `urls.txt` / `failed-urls.txt` — sitemap y descargas fallidas
 - `PEDIDOS-DIRECCION.md` — pedidos de la Dirección de Turismo (Drive, mapas, artesanos, prestadores)
+- `portal/` — portal de prestadores, fichas públicas y demo local sin Supabase
 
 ## Vista local
 
@@ -31,13 +32,38 @@ python serve.py
 
 Abrir http://127.0.0.1:8080/
 
-Es un espejo estático: formularios, búsquedas y el panel de WordPress no funcionan offline.
+El espejo público sigue en http://127.0.0.1:8080/. El portal local (sin Supabase) se previsualiza así:
+
+```powershell
+cd portal
+npm install
+npm run seed
+npm run build
+cd ..
+python serve.py
+```
+
+- Portal: http://127.0.0.1:8080/portal/
+- Admin: http://127.0.0.1:8080/admin/
+- Ficha de ejemplo: http://127.0.0.1:8080/prestadores/amaike/
+
+Demo: `turismo@local` / `AdminDemo2026!`. Prestadores: email del padrón (o `slug@local`) / `CambioDemo2026!` (obliga a cambiar la clave).
 
 ## Destacados de la home
 
 Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Instagram). El script `scripts/fetch_instagram.py` y el workflow quedan por si más adelante se vuelve a conectar un feed.
 
 ## Log de cambios
+
+- mariano: 2026-12-22 — Cerramos set-password sin sesión admin, el bloqueo HTTP de cuentas deshabilitadas, la búsqueda por descripción viva, el canje admin y los filtros de comodidades.
+- mariano: 2026-12-22 — Corregimos slugs duplicados, la despublicación, hashes públicos, fichas/filtros/cupones y el QR real del portal local.
+- mariano: 2026-12-22 — Implementamos el portal de prestadores y las fichas públicas en demo local, con seed del padrón y sin Supabase vivo.
+- mariano: 2026-12-22 — Sectores de fotos opcionales; filtros y comodidades se eligen con iconos y alimentan ficha y búsqueda.
+- mariano: 2026-12-22 — Sumamos al plan el catálogo propio de filtros, comodidades y recorrido fotográfico por sector (sin scrapear Airbnb).
+- mariano: 2026-12-22 — Ajustamos el plan del portal: fichas tipo Airbnb con diseño propio, buscador, sectores, precio aprox. y cupón al lado del precio.
+- mariano: 2026-12-22 — Plan OpenSpec del portal de prestadores (`openspec/changes/provider-portal/`) listo para aprobación; sin código todavía.
+- mariano: 2026-12-22 — Enriquecimos el alcance del portal de prestadores (`tmp/provider-portal-enriched-us.md`); `tmp/` quedó fuera de git.
+- mariano: 2026-11-27 — Bootstrap SDD/OpenSpec (`ai-specs/`, `openspec/`, `docs/base-standards.md`, `ARCHITECTURE_SDD.md`, bitácora).
 
 - mariano: 2026-11-24 — Home: foto Antú junto al punto 01 de Por qué Epuyén (fade/parallax in-out).
 - mariano: 2026-11-24 — Home: textos del módulo Por qué Epuyén (belleza, aventura, cultura, hospitalidad).

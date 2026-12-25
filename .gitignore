@@ -13,3 +13,10 @@ googledrive/
 epuyen-original-opti.mp4
 epuyen-header_opti_1-web.mp4
 _site/
+
+tmp/
+.worktrees/
+portal/node_modules/
+portal/.env
+portal/data/runtime.json
+portal/private/

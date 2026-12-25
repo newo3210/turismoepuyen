@@ -77,6 +77,21 @@
   color: #fff;
 }
 
+.directorio__portal-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  width: 100%;
+  margin-top: 8px;
+  font-family: "Poppins", sans-serif;
+  font-size: 0.8rem;
+}
+
+.directorio__portal-filters select[multiple] {
+  min-width: 12rem;
+  max-height: 8.5rem;
+}
+
 .directorio__search {
   flex: 1 1 220px;
   max-width: 320px;

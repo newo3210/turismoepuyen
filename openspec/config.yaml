@@ -1,0 +1,42 @@
+schema: spec-driven
+
+context: |
+  Turismo Epuyén: public tourism site plus a planned provider portal.
+
+  Current production artifact is a static mirror under mirror/ (HTML/CSS/JS +
+  JSON directories). There is no auth, API, or database in the repo today.
+
+  Planned portal stack (change provider-portal, pending approval):
+  - Cloudflare Pages hosting (new domain; turismoepuyen.com.ar is retired)
+  - Supabase Auth, Postgres, Storage
+  - Free/low-cost first; municipal billing prefers ARS / $0
+
+  All code, comments, OpenSpec artifacts, and ARCHITECTURE_SDD.md in English.
+  STUDENT_DECISION_LOG.md, README changelog, and public UX copy in Spanish.
+
+  Standards:
+  - docs/base-standards.md
+  - docs/backend-standards.md / docs/frontend-standards.md
+  - docs/documentation-standards.md
+
+  Entry point: /director. Assisted OpenSpec: write openspec/changes/ without CLI.
+
+rules:
+  _global:
+    - Before creating any artifact, read and apply docs/base-standards.md.
+    - Prefer skills under ai-specs/skills/ over inventing process.
+    - Spec before code: proposal → specs → design → tasks before implementation.
+    - Writer ≠ reviewer: adversarial review must run in a separate session from apply.
+
+  tasks:
+    - Break tasks into chunks of max 2 hours of focused work.
+    - Every implementation task includes: branch, tests first (TDD), verification evidence, docs update when contracts change.
+    - Mark tasks [x] only with concrete evidence.
+
+  spec:
+    - Specs are testable requirements with scenarios; implementation detail belongs in design.md.
+    - Keep requirement IDs stable within a change when possible.
+
+  design:
+    - Map work to conceptual Clean Architecture layers; declare concrete paths for THIS product.
+    - Call out risks, migrations, and rollback briefly.

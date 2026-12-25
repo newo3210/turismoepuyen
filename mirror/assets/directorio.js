@@ -9,12 +9,28 @@ function bootDirectory(root) {
   const src = root.getAttribute("data-src");
   if (!src) return;
 
-  fetch(src)
-    .then((res) => {
+  Promise.all([
+    fetch(src).then((res) => {
       if (!res.ok) throw new Error("No se pudo cargar el directorio");
       return res.json();
+    }),
+    fetch("/data/listings-index.json")
+      .then((res) => (res.ok ? res.json() : { items: [] }))
+      .catch(() => ({ items: [] })),
+  ])
+    .then(([payload, index]) => {
+      const kind = root.getAttribute("data-kind") || "";
+      (payload.items || []).forEach((item) => {
+        const row = (index.items || []).find(
+          (entry) => entry.legacyId === item.id && (!kind || entry.rubro === kind),
+        );
+        if (!row) return;
+        item.description = row.description || item.description || "";
+        item.notes = item.notes || row.description || "";
+      });
+      overlayLiveDirectoryText(payload.items || [], kind);
+      renderDirectory(root, payload);
     })
-    .then((payload) => renderDirectory(root, payload))
     .catch(() => {
       const list = root.querySelector("[data-list]");
       if (list) {
@@ -78,15 +94,41 @@ function collectCategories(items) {
   return ["Todos", ...Array.from(set).sort()];
 }
 
+// Live listing text - apply provider saves from localStorage before search runs.
+function overlayLiveDirectoryText(items, kind) {
+  try {
+    const raw = localStorage.getItem("turismo-epuyen-portal-state-v2");
+    if (!raw) return;
+    const state = JSON.parse(raw);
+    items.forEach((item) => {
+      const provider = (state.providers || []).find(
+        (row) => row.legacyId === item.id && (!kind || row.rubro === kind),
+      );
+      if (!provider) return;
+      const listing = (state.listings || []).find((row) => row.providerId === provider.id);
+      if (!listing) return;
+      if (listing.description) {
+        item.description = listing.description;
+        item.notes = listing.description;
+      }
+      if (listing.title) item.name = listing.title;
+      if (listing.zone) item.zone = listing.zone;
+    });
+  } catch {
+    /* keep boot-time directory text if local demo state is unreadable */
+  }
+}
+
 // Visible rows - category chip plus free-text search over name, zone, and address.
 function filterItems(items, category, query) {
   const needle = query.trim().toLowerCase();
+  const deferTextSearch = Boolean(window.TURISMO_PORTAL_DIRECTORY);
   return items.filter((item) => {
     const cats = item.categories || [];
     const catOk = category === "Todos" || cats.includes(category);
     if (!catOk) return false;
-    if (!needle) return true;
-    const hay = [item.name, item.zone, item.address, item.responsable, cats.join(" ")]
+    if (!needle || deferTextSearch) return true;
+    const hay = [item.name, item.zone, item.address, item.responsable, item.notes, item.description, cats.join(" ")]
       .join(" ")
       .toLowerCase();
     return hay.includes(needle);

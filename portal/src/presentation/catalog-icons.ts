@@ -1,0 +1,50 @@
+// Catalog icons - small inline SVGs keyed by taxonomy iconKey.
+const PATHS: Record<string, string> = {
+  wifi: "M2 8c6-6 14-6 20 0M5 12c4-4 10-4 14 0M8.5 15.5c2-2 5-2 7 0M12 19h.01",
+  "wifi-desk": "M3 7h18v10H3zM8 21h8M12 17v4",
+  heater: "M6 4v16M12 4v16M18 4v16M4 8h16M4 16h16",
+  fire: "M12 3c2 4-2 5 0 9 3-2 6 1 6 5a6 6 0 1 1-12 0c0-4 3-6 6-14z",
+  "floor-heat": "M4 18h16M6 14h12M8 10h8M10 6h4",
+  ac: "M4 8h16v4H4zM7 16h2M12 16h2M17 16h2",
+  tv: "M4 6h16v10H4zM9 20h6",
+  "smart-tv": "M3 5h18v12H3zM8 21h8M12 17v4",
+  linens: "M4 10h16v8H4zM4 10c0-3 3-5 8-5s8 2 8 5",
+  kitchen: "M5 4h6v16H5zM13 8h6v12h-6zM8 8v3",
+  microwave: "M3 6h18v12H3zM15 9h3v6h-3z",
+  kettle: "M7 10h10l-1 9H8zM17 12h3v3h-3M10 7c0-2 4-2 4 0",
+  fridge: "M7 3h10v18H7zM7 11h10M10 7h1M10 15h1",
+  dishes: "M4 14h16M6 14c0 4 12 4 12 0M8 8c0-2 8-2 8 0",
+  grill: "M5 10h14l-2 8H7zM8 10V7M12 10V6M16 10V7",
+  parking: "M7 4h7a5 5 0 0 1 0 10H10v6H7z",
+  pool: "M3 16c2 2 4 2 6 0s4-2 6 0 4 2 6 0M5 12c1-4 4-7 7-7s6 3 7 7",
+  jacuzzi: "M4 14h16v4H4zM7 10c1-2 3-2 4 0M13 10c1-2 3-2 4 0",
+  garden: "M12 21V11M12 11c-4 0-6-3-6-6 4 0 6 2 6 6zM12 11c4 0 6-3 6-6-4 0-6 2-6 6z",
+  firepit: "M5 16h14l-2 4H7zM12 4c2 3-1 4 0 7 2-1 4 1 4 3H8c0-2 2-3 4-10z",
+  "step-free": "M4 18h16M4 14h10l6 4",
+  "wide-doors": "M6 3h12v18H6zM12 3v18",
+  "accessible-parking": "M12 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM8 20l2-7h4l2 7M9 13h6",
+  "bath-bars": "M5 8v10M19 8v10M5 12h14",
+  co: "M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7z",
+  smoke: "M12 3l8 4v6c0 5-3.5 7.5-8 9-4.5-1.5-8-4-8-9V7zM9 12h6",
+  extinguisher: "M9 8h6v12H9zM12 8V5h3M10 5h4",
+  "first-aid": "M4 8h16v12H4zM12 11v6M9 14h6",
+  breakfast: "M4 11h16v2a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6zM8 11V7M12 11V6M16 11V7",
+  cleaning: "M5 19l4-9h6l4 9M9 10V5h6v5",
+  transfer: "M4 15h16v3H4zM6 15l2-6h8l2 6M8 18v2M16 18v2",
+  bike: "M6 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 17a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 14l4-7h4l2 4h3",
+  pets: "M8 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 10a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM12 20c-4 0-6-3-6-6 2 0 4 2 6 2s4-2 6-2c0 3-2 6-6 6z",
+  family: "M8 8a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM16 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 20v-5a3 3 0 0 1 6 0v5M13 20v-4a3 3 0 0 1 6 0v4",
+  cancel: "M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zM8 12h8",
+  key: "M8 14a4 4 0 1 1 3.5-6H20v3h-2v2h-3v-2h-3.5A4 4 0 0 1 8 14z",
+  water: "M3 16c2 2 4 2 6 0s4-2 6 0 4 2 6 0M3 11c2 2 4 2 6 0s4-2 6 0 4 2 6 0",
+  views: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+  forest: "M12 3l5 8h-3l4 7H6l4-7H7z",
+  central: "M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11zM12 12a2 2 0 1 0 0-4 2 2 0 0 0 0 4z",
+  lang: "M4 6h16M12 6c0 8-4 12-8 14M12 6c0 8 4 12 8 14M7 14h10",
+};
+
+// Render icon - always returns a visible inline SVG for picker chips.
+export function catalogIconSvg(iconKey: string): string {
+  const path = PATHS[iconKey] ?? "M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16z";
+  return `<svg class="icon-chip__svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="${path}"/></svg>`;
+}

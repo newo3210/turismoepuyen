@@ -1,0 +1,25 @@
+{
+  "name": "turismo-epuyen-portal",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "seed": "tsx src/seed/write-seed.ts",
+    "build": "node scripts/build-public.mjs",
+    "demo": "node scripts/demo-server.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "zod": "^4.6.7"
+  }
+}

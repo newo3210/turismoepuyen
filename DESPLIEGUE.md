@@ -1,6 +1,22 @@
 # Checklist de despliegue — Turismo Epuyén
 
-Para quien administra el hosting. Este repo **no es un tema/plugin de WordPress**: es el sitio en HTML estático. La carpeta a publicar es `mirror/`.
+Para quien administra el hosting. Este repo **no es un tema/plugin de WordPress**: es el sitio en HTML estático más el portal de prestadores.
+
+## Hosting previsto (Cloudflare) — dominio TBD
+
+El dominio `turismoepuyen.com.ar` ya no está disponible. El string del dominio nuevo lo define el municipio (**TBD**).
+
+Plan v1:
+
+- Cloudflare Pages (HTTPS con certificado de Cloudflare, sin SSL de pago)
+- Mismo origen para sitio, `/portal/`, `/admin/` y `/prestadores/<slug>/`
+- Supabase (Auth, Postgres, Storage) cuando exista el proyecto; la demo local no lo necesita
+- Copiar `mirror/` + `portal/public/` a la carpeta de salida y publicar `_redirects` (`portal/public/_redirects`)
+- No hace falta Wrangler para este layout estático; ver `portal/CLOUDFLARE.md`
+
+Hasta tener dominio y proyecto Pages, usar preview local con `python serve.py`.
+
+La carpeta histórica a publicar por FTP sigue siendo `mirror/` para el espejo. El portal agrega rutas nuevas; no alcanza con subir solo el HTML viejo si se quiere login y fichas.
 
 ## Referencias
 
