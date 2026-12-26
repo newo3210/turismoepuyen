@@ -22,6 +22,9 @@ Para pasarle la actualización a quien hostea (FTP / raíz web): ver **`DESPLIEG
 - `scripts/fetch_instagram.py` — trae los 2 últimos posts de @turismoepuyen
 - `urls.txt` / `failed-urls.txt` — sitemap y descargas fallidas
 - `PEDIDOS-DIRECCION.md` — pedidos de la Dirección de Turismo (Drive, mapas, artesanos, prestadores)
+- `INTEGRACION-META-WEB.md` — integración de Meta (píxel, catálogo, eventos) con la web y los micrositios
+- `REUNION-PRESTADORES-VISITA-EPUYEN.md` — guion simple para la reunión con prestadores sobre Visita Epuyén
+- `openspec/changes/visita-epuyen-marketing/` — plan OpenSpec de medición, catálogo y marketing cruzado
 - `portal/` — portal de prestadores, fichas públicas y demo local sin Supabase
 
 ## Vista local
@@ -55,6 +58,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-26 — Documentamos la integración Meta con la web, el guion de reunión Visita Epuyén y el plan OpenSpec de marketing cruzado.
 - mariano: 2026-12-22 — Cerramos set-password sin sesión admin, el bloqueo HTTP de cuentas deshabilitadas, la búsqueda por descripción viva, el canje admin y los filtros de comodidades.
 - mariano: 2026-12-22 — Corregimos slugs duplicados, la despublicación, hashes públicos, fichas/filtros/cupones y el QR real del portal local.
 - mariano: 2026-12-22 — Implementamos el portal de prestadores y las fichas públicas en demo local, con seed del padrón y sin Supabase vivo.
