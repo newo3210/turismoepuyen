@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T20:15:21.775Z",
+  "generatedAt": "2026-12-25T22:34:29.182Z",
   "items": [
     {
       "legacyId": "amaike",
@@ -8,14 +8,1027 @@
       "published": true,
       "title": "Amaike",
       "zone": "El Pedregoso",
-      "description": "Amaike en Epuyén.",
-      "price": "Consultar tarifa",
-      "maxGuests": 4,
+      "description": "Datos de prueba. Amaike es un alojamiento de demostración en El Pedregoso, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 46.500",
+      "maxGuests": 5,
       "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 4,
+      "bathroomCount": 1,
+      "bedCount": 5,
+      "pets": true,
+      "familyOk": true,
+      "freeCancellation": true,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "forest"
+      ],
+      "amenityIds": [
+        "co_detector",
+        "parking",
+        "heating_wood",
+        "microwave",
+        "kettle",
+        "wifi_workspace",
+        "dishes"
+      ],
+      "offeringIds": [
+        "transfer",
+        "cleaning"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-01-08",
+        "2027-01-14",
+        "2027-01-17"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/12/interior-1.jpg",
+      "listingHref": "/prestadores/amaike/",
+      "rankScore": 68.6419427717548
+    },
+    {
+      "legacyId": "cabanas-paty",
+      "slug": "cabanas-paty",
+      "rubro": "stay",
+      "published": true,
+      "title": "Cabañas Paty",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. Cabañas Paty es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 72.500",
+      "maxGuests": 8,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 1,
+      "bathroomCount": 3,
+      "bedCount": 2,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es",
+        "lang_en",
+        "lang_pt"
+      ],
+      "locationHighlights": [
+        "great_views"
+      ],
+      "amenityIds": [
+        "wide_doors",
+        "ac",
+        "kettle",
+        "smart_tv",
+        "full_kitchen",
+        "heating_wood",
+        "linens"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "breakfast"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-01-02"
+      ],
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2099.webp",
+      "listingHref": "/prestadores/cabanas-paty/",
+      "rankScore": 47.0274454441084
+    },
+    {
+      "legacyId": "cabanas-del-epuyen",
+      "slug": "cabanas-del-epuyen",
+      "rubro": "stay",
+      "published": true,
+      "title": "Cabañas del Epuyen",
+      "zone": "Riconada",
+      "description": "Datos de prueba. Cabañas del Epuyen es un alojamiento de demostración en Riconada, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 86.000",
+      "maxGuests": 3,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 3,
+      "bathroomCount": 2,
+      "bedCount": 4,
+      "pets": true,
+      "familyOk": true,
+      "freeCancellation": true,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "great_views",
+        "waterfront"
+      ],
+      "amenityIds": [
+        "first_aid",
+        "jacuzzi",
+        "heating_floor",
+        "tv",
+        "grill",
+        "dishes"
+      ],
+      "offeringIds": [
+        "breakfast",
+        "transfer"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-01-04",
+        "2027-01-07",
+        "2027-01-02"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/05/GOPR5184-2.webp",
+      "listingHref": "/prestadores/cabanas-del-epuyen/",
+      "rankScore": 46.21028316431385
+    },
+    {
+      "legacyId": "cabure",
+      "slug": "cabure",
+      "rubro": "stay",
+      "published": true,
+      "title": "Cabure",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. Cabure es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 95.500",
+      "maxGuests": 5,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 3,
+      "bathroomCount": 3,
+      "bedCount": 4,
+      "pets": true,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es",
+        "lang_en",
+        "lang_pt"
+      ],
+      "locationHighlights": [
+        "waterfront",
+        "central"
+      ],
+      "amenityIds": [
+        "step_free",
+        "smoke_detector",
+        "heating_wood",
+        "firepit",
+        "linens",
+        "accessible_parking",
+        "first_aid",
+        "fridge"
+      ],
+      "offeringIds": [
+        "bikes_kayaks",
+        "transfer"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-01-22",
+        "2027-01-18"
+      ],
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2157.webp",
+      "listingHref": "/prestadores/cabure/",
+      "rankScore": 90.56609278710356
+    },
+    {
+      "legacyId": "candi",
+      "slug": "candi",
+      "rubro": "stay",
+      "published": true,
+      "title": "Candi",
+      "zone": "Casco Urbano",
+      "description": "Datos de prueba. Candi es un alojamiento de demostración en Casco Urbano, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 95.500",
+      "maxGuests": 2,
+      "propertyType": "house",
       "placeType": "entire",
       "bedroomCount": 1,
       "bathroomCount": 1,
       "bedCount": 1,
+      "pets": true,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es",
+        "lang_pt",
+        "lang_en"
+      ],
+      "locationHighlights": [
+        "central",
+        "waterfront"
+      ],
+      "amenityIds": [
+        "extinguisher",
+        "first_aid",
+        "microwave",
+        "smoke_detector",
+        "wifi",
+        "bath_bars",
+        "kettle",
+        "heating_floor"
+      ],
+      "offeringIds": [
+        "breakfast"
+      ],
+      "categories": [
+        "Casa"
+      ],
+      "unavailableDates": [],
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2097.webp",
+      "listingHref": "/prestadores/candi/",
+      "rankScore": 80.14009757846748
+    },
+    {
+      "legacyId": "carelhue",
+      "slug": "carelhue",
+      "rubro": "stay",
+      "published": true,
+      "title": "Carelhue",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. Carelhue es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 63.500",
+      "maxGuests": 2,
+      "propertyType": "hostel",
+      "placeType": "entire",
+      "bedroomCount": 2,
+      "bathroomCount": 1,
+      "bedCount": 2,
+      "pets": true,
+      "familyOk": false,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "forest"
+      ],
+      "amenityIds": [
+        "parking",
+        "full_kitchen",
+        "jacuzzi",
+        "garden"
+      ],
+      "offeringIds": [
+        "cleaning"
+      ],
+      "categories": [
+        "Hostel"
+      ],
+      "unavailableDates": [
+        "2026-12-30"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/04/encurntro-de-artesanos.jpg",
+      "listingHref": "/prestadores/carelhue/",
+      "rankScore": 71.10417082455885
+    },
+    {
+      "legacyId": "casa-de-tato",
+      "slug": "casa-de-tato",
+      "rubro": "stay",
+      "published": true,
+      "title": "Casa de Tato",
+      "zone": "Cascco Urbano (Céntrico )",
+      "description": "Datos de prueba. Casa de Tato es un alojamiento de demostración en Cascco Urbano (Céntrico ), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 61.500",
+      "maxGuests": 7,
+      "propertyType": "house",
+      "placeType": "entire",
+      "bedroomCount": 1,
+      "bathroomCount": 1,
+      "bedCount": 2,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es",
+        "lang_pt"
+      ],
+      "locationHighlights": [
+        "waterfront"
+      ],
+      "amenityIds": [
+        "garden",
+        "bath_bars",
+        "dishes",
+        "accessible_parking",
+        "smoke_detector",
+        "microwave"
+      ],
+      "offeringIds": [
+        "bikes_kayaks"
+      ],
+      "categories": [
+        "Casa"
+      ],
+      "unavailableDates": [
+        "2027-01-22"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/12/WhatsApp-Image-2024-01-31-at-18.19.30.jpeg",
+      "listingHref": "/prestadores/casa-de-tato/",
+      "rankScore": 57.670358973461276
+    },
+    {
+      "legacyId": "chacra-nadia",
+      "slug": "chacra-nadia",
+      "rubro": "stay",
+      "published": true,
+      "title": "Chacra Nadia",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. Chacra Nadia es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 85.500",
+      "maxGuests": 8,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 3,
+      "bathroomCount": 2,
+      "bedCount": 4,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "great_views"
+      ],
+      "amenityIds": [
+        "fridge",
+        "ac",
+        "linens",
+        "wifi_workspace"
+      ],
+      "offeringIds": [
+        "bikes_kayaks",
+        "breakfast"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [],
+      "heroPhoto": "/wp-content/uploads/2024/04/lahosteria1-1.webp",
+      "listingHref": "/prestadores/chacra-nadia/",
+      "rankScore": 54.49789063132213
+    },
+    {
+      "legacyId": "chacra-pura-vida",
+      "slug": "chacra-pura-vida",
+      "rubro": "stay",
+      "published": true,
+      "title": "Chacra Pura Vida",
+      "zone": "Zona Vialidad",
+      "description": "Datos de prueba. Chacra Pura Vida es un alojamiento de demostración en Zona Vialidad, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 42.500",
+      "maxGuests": 4,
+      "propertyType": "hostel",
+      "placeType": "private_room",
+      "bedroomCount": 1,
+      "bathroomCount": 3,
+      "bedCount": 2,
+      "pets": true,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es",
+        "lang_en",
+        "lang_pt"
+      ],
+      "locationHighlights": [
+        "forest"
+      ],
+      "amenityIds": [
+        "jacuzzi",
+        "bath_bars",
+        "garden",
+        "microwave"
+      ],
+      "offeringIds": [
+        "breakfast",
+        "transfer",
+        "bikes_kayaks"
+      ],
+      "categories": [
+        "Hostel"
+      ],
+      "unavailableDates": [],
+      "heroPhoto": "/wp-content/uploads/2024/12/WhatsApp-Image-2024-02-15-at-12.21.27.jpeg",
+      "listingHref": "/prestadores/chacra-pura-vida/",
+      "rankScore": 46.87453437204332
+    },
+    {
+      "legacyId": "complejo-alojamiento-epuyen",
+      "slug": "complejo-alojamiento-epuyen",
+      "rubro": "stay",
+      "published": true,
+      "title": "Complejo Alojamiento Epuyen",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. Complejo Alojamiento Epuyen es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 92.000",
+      "maxGuests": 5,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 3,
+      "bathroomCount": 1,
+      "bedCount": 4,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es",
+        "lang_pt",
+        "lang_en"
+      ],
+      "locationHighlights": [
+        "great_views"
+      ],
+      "amenityIds": [
+        "heating_balanced",
+        "wifi",
+        "wide_doors"
+      ],
+      "offeringIds": [
+        "breakfast"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-01-03"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/04/maxresdefault.jpg",
+      "listingHref": "/prestadores/complejo-alojamiento-epuyen/",
+      "rankScore": 57.13285120165588
+    },
+    {
+      "legacyId": "dulces-momentos",
+      "slug": "dulces-momentos",
+      "rubro": "stay",
+      "published": true,
+      "title": "Dulces Momentos",
+      "zone": "Casco Urbano",
+      "description": "Datos de prueba. Dulces Momentos es un alojamiento de demostración en Casco Urbano, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 81.000",
+      "maxGuests": 6,
+      "propertyType": "apartment_hotel",
+      "placeType": "entire",
+      "bedroomCount": 2,
+      "bathroomCount": 2,
+      "bedCount": 3,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": true,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "great_views"
+      ],
+      "amenityIds": [
+        "extinguisher",
+        "smart_tv",
+        "kettle",
+        "pool"
+      ],
+      "offeringIds": [
+        "bikes_kayaks",
+        "cleaning"
+      ],
+      "categories": [
+        "Hostería"
+      ],
+      "unavailableDates": [
+        "2027-01-04",
+        "2027-01-28",
+        "2027-01-29"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/12/Ruca-2.jpg",
+      "listingHref": "/prestadores/dulces-momentos/",
+      "rankScore": 97.55243255430084
+    },
+    {
+      "legacyId": "el-arca-de-epuyen",
+      "slug": "el-arca-de-epuyen",
+      "rubro": "stay",
+      "published": true,
+      "title": "El Arca de Epuyen",
+      "zone": "Casco Urbano (Céntrico)",
+      "description": "Datos de prueba. El Arca de Epuyen es un alojamiento de demostración en Casco Urbano (Céntrico), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 53.500",
+      "maxGuests": 8,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 3,
+      "bathroomCount": 2,
+      "bedCount": 4,
+      "pets": false,
+      "familyOk": false,
+      "freeCancellation": false,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es",
+        "lang_pt",
+        "lang_en"
+      ],
+      "locationHighlights": [
+        "waterfront"
+      ],
+      "amenityIds": [
+        "pool",
+        "bath_bars",
+        "first_aid",
+        "microwave",
+        "accessible_parking",
+        "smart_tv",
+        "heating_balanced",
+        "garden"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "bikes_kayaks"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-02-01",
+        "2027-01-10"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
+      "listingHref": "/prestadores/el-arca-de-epuyen/",
+      "rankScore": 31.596756594265543
+    },
+    {
+      "legacyId": "el-esquilador",
+      "slug": "el-esquilador",
+      "rubro": "stay",
+      "published": true,
+      "title": "El Esquilador",
+      "zone": "La Rinconada",
+      "description": "Datos de prueba. El Esquilador es un alojamiento de demostración en La Rinconada, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 70.500",
+      "maxGuests": 6,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 4,
+      "bathroomCount": 3,
+      "bedCount": 5,
+      "pets": true,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es",
+        "lang_pt",
+        "lang_en"
+      ],
+      "locationHighlights": [
+        "great_views",
+        "waterfront"
+      ],
+      "amenityIds": [
+        "kettle",
+        "grill",
+        "accessible_parking",
+        "wide_doors",
+        "bath_bars",
+        "dishes",
+        "extinguisher",
+        "step_free"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "transfer"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-01-20",
+        "2027-01-18",
+        "2027-01-09"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/04/DSC_2729.jpg",
+      "listingHref": "/prestadores/el-esquilador/",
+      "rankScore": 62.50724733692158
+    },
+    {
+      "legacyId": "el-morenito",
+      "slug": "el-morenito",
+      "rubro": "stay",
+      "published": true,
+      "title": "El Morenito",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. El Morenito es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 52.000",
+      "maxGuests": 8,
+      "propertyType": "camping",
+      "placeType": "entire",
+      "bedroomCount": 2,
+      "bathroomCount": 1,
+      "bedCount": 3,
+      "pets": true,
+      "familyOk": true,
+      "freeCancellation": true,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es",
+        "lang_en"
+      ],
+      "locationHighlights": [
+        "central",
+        "waterfront"
+      ],
+      "amenityIds": [
+        "grill",
+        "bath_bars",
+        "kettle"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "transfer"
+      ],
+      "categories": [
+        "Camping"
+      ],
+      "unavailableDates": [
+        "2027-01-27",
+        "2027-01-10",
+        "2027-01-31"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20231214_140059_338.webp",
+      "listingHref": "/prestadores/el-morenito/",
+      "rankScore": 54.2343004770182
+    },
+    {
+      "legacyId": "el-refugio-de-la-abuela",
+      "slug": "el-refugio-de-la-abuela",
+      "rubro": "stay",
+      "published": true,
+      "title": "El Refugio de la Abuela",
+      "zone": "La Rinconada",
+      "description": "Datos de prueba. El Refugio de la Abuela es un alojamiento de demostración en La Rinconada, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 62.500",
+      "maxGuests": 4,
+      "propertyType": "house",
+      "placeType": "entire",
+      "bedroomCount": 1,
+      "bathroomCount": 3,
+      "bedCount": 2,
+      "pets": true,
+      "familyOk": false,
+      "freeCancellation": true,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "central",
+        "great_views"
+      ],
+      "amenityIds": [
+        "parking",
+        "step_free",
+        "full_kitchen",
+        "fridge",
+        "pool",
+        "garden",
+        "ac"
+      ],
+      "offeringIds": [
+        "transfer",
+        "cleaning"
+      ],
+      "categories": [
+        "Casa"
+      ],
+      "unavailableDates": [
+        "2027-01-29",
+        "2027-01-01",
+        "2027-01-25"
+      ],
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2110.webp",
+      "listingHref": "/prestadores/el-refugio-de-la-abuela/",
+      "rankScore": 56.64251207729468
+    },
+    {
+      "legacyId": "el-refugio-del-lago",
+      "slug": "el-refugio-del-lago",
+      "rubro": "stay",
+      "published": true,
+      "title": "El Refugio del Lago",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. El Refugio del Lago es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 75.000",
+      "maxGuests": 4,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 4,
+      "bathroomCount": 3,
+      "bedCount": 5,
+      "pets": true,
+      "familyOk": false,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "forest"
+      ],
+      "amenityIds": [
+        "co_detector",
+        "linens",
+        "tv",
+        "bath_bars",
+        "pool"
+      ],
+      "offeringIds": [
+        "cleaning"
+      ],
+      "categories": [
+        "Cabañas",
+        "Hostería",
+        "Dormis"
+      ],
+      "unavailableDates": [],
+      "heroPhoto": "/wp-content/uploads/2024/12/habitacion-con-bano-3.jpg",
+      "listingHref": "/prestadores/el-refugio-del-lago/",
+      "rankScore": 26.261438870757285
+    },
+    {
+      "legacyId": "el-santy",
+      "slug": "el-santy",
+      "rubro": "stay",
+      "published": true,
+      "title": "El Santy",
+      "zone": "El Pedregoso",
+      "description": "Datos de prueba. El Santy es un alojamiento de demostración en El Pedregoso, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 51.000",
+      "maxGuests": 4,
+      "propertyType": "hostel",
+      "placeType": "entire",
+      "bedroomCount": 1,
+      "bathroomCount": 3,
+      "bedCount": 2,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": true,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es",
+        "lang_en",
+        "lang_pt"
+      ],
+      "locationHighlights": [
+        "great_views",
+        "central"
+      ],
+      "amenityIds": [
+        "smart_tv",
+        "linens",
+        "full_kitchen",
+        "co_detector",
+        "wifi"
+      ],
+      "offeringIds": [
+        "breakfast",
+        "cleaning",
+        "transfer"
+      ],
+      "categories": [
+        "Camping",
+        "Dormis"
+      ],
+      "unavailableDates": [],
+      "heroPhoto": "/wp-content/uploads/2024/04/IMG_1525.jpg",
+      "listingHref": "/prestadores/el-santy/",
+      "rankScore": 69.03253957726335
+    },
+    {
+      "legacyId": "el-vecino",
+      "slug": "el-vecino",
+      "rubro": "stay",
+      "published": true,
+      "title": "El Vecino",
+      "zone": "Casco Urbano (Céntrico)",
+      "description": "Datos de prueba. El Vecino es un alojamiento de demostración en Casco Urbano (Céntrico), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 72.500",
+      "maxGuests": 2,
+      "propertyType": "house",
+      "placeType": "entire",
+      "bedroomCount": 2,
+      "bathroomCount": 3,
+      "bedCount": 2,
+      "pets": true,
+      "familyOk": false,
+      "freeCancellation": true,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "forest",
+        "central"
+      ],
+      "amenityIds": [
+        "first_aid",
+        "heating_floor",
+        "co_detector",
+        "garden"
+      ],
+      "offeringIds": [
+        "breakfast",
+        "transfer",
+        "bikes_kayaks"
+      ],
+      "categories": [
+        "Casa"
+      ],
+      "unavailableDates": [
+        "2027-01-18",
+        "2027-01-10",
+        "2027-01-13"
+      ],
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2097.webp",
+      "listingHref": "/prestadores/el-vecino/",
+      "rankScore": 45.169082125603865
+    },
+    {
+      "legacyId": "kecheu",
+      "slug": "kecheu",
+      "rubro": "stay",
+      "published": true,
+      "title": "Kecheu",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. Kecheu es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 37.000",
+      "maxGuests": 6,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 1,
+      "bathroomCount": 1,
+      "bedCount": 2,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": true,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "great_views"
+      ],
+      "amenityIds": [
+        "wifi",
+        "wifi_workspace",
+        "step_free",
+        "parking",
+        "wide_doors",
+        "dishes",
+        "heating_balanced",
+        "smoke_detector"
+      ],
+      "offeringIds": [
+        "breakfast",
+        "cleaning"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-01-26",
+        "2027-01-03",
+        "2027-01-03"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/05/DSC_4414.jpg",
+      "listingHref": "/prestadores/kecheu/",
+      "rankScore": 73.2634232609322
+    },
+    {
+      "legacyId": "la-cordillera",
+      "slug": "la-cordillera",
+      "rubro": "stay",
+      "published": true,
+      "title": "La Cordillera",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. La Cordillera es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 95.000",
+      "maxGuests": 2,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 2,
+      "bathroomCount": 3,
+      "bedCount": 2,
+      "pets": true,
+      "familyOk": true,
+      "freeCancellation": true,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "great_views"
+      ],
+      "amenityIds": [
+        "jacuzzi",
+        "ac",
+        "full_kitchen",
+        "bath_bars"
+      ],
+      "offeringIds": [
+        "bikes_kayaks",
+        "cleaning",
+        "transfer"
+      ],
+      "categories": [
+        "Cabañas",
+        "Dormis",
+        "Camping"
+      ],
+      "unavailableDates": [],
+      "heroPhoto": "/wp-content/uploads/2024/04/Folleto-para-descarga.jpeg",
+      "listingHref": "/prestadores/la-cordillera/",
+      "rankScore": 32.857488882815304
+    },
+    {
+      "legacyId": "la-montanesa",
+      "slug": "la-montanesa",
+      "rubro": "stay",
+      "published": true,
+      "title": "La Montañesa",
+      "zone": "Casco Urbano (Barrio Alto)",
+      "description": "Datos de prueba. La Montañesa es un alojamiento de demostración en Casco Urbano (Barrio Alto), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 82.000",
+      "maxGuests": 6,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 2,
+      "bathroomCount": 3,
+      "bedCount": 3,
+      "pets": true,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es",
+        "lang_pt"
+      ],
+      "locationHighlights": [
+        "great_views",
+        "waterfront"
+      ],
+      "amenityIds": [
+        "heating_balanced",
+        "step_free",
+        "accessible_parking",
+        "fridge"
+      ],
+      "offeringIds": [
+        "bikes_kayaks"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [],
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_9280.webp",
+      "listingHref": "/prestadores/la-montanesa/",
+      "rankScore": 28.06609278710357
+    },
+    {
+      "legacyId": "la-playita",
+      "slug": "la-playita",
+      "rubro": "stay",
+      "published": true,
+      "title": "La Playita",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. La Playita es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 33.000",
+      "maxGuests": 4,
+      "propertyType": "camping",
+      "placeType": "private_room",
+      "bedroomCount": 4,
+      "bathroomCount": 2,
+      "bedCount": 5,
       "pets": false,
       "familyOk": false,
       "freeCancellation": false,
@@ -23,8 +1036,414 @@
       "hostLanguages": [
         "lang_es"
       ],
-      "locationHighlights": [],
+      "locationHighlights": [
+        "great_views"
+      ],
       "amenityIds": [
+        "kettle",
+        "accessible_parking",
+        "parking",
+        "heating_wood",
+        "garden",
+        "dishes",
+        "smoke_detector",
+        "fridge"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "breakfast"
+      ],
+      "categories": [
+        "Camping"
+      ],
+      "unavailableDates": [
+        "2027-01-25"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20231021_175226.jpg",
+      "listingHref": "/prestadores/la-playita/",
+      "rankScore": 73.2634232609322
+    },
+    {
+      "legacyId": "la-plaza",
+      "slug": "la-plaza",
+      "rubro": "stay",
+      "published": true,
+      "title": "La Plaza",
+      "zone": "Casco Urbano (Céntrico)",
+      "description": "Datos de prueba. La Plaza es un alojamiento de demostración en Casco Urbano (Céntrico), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 51.500",
+      "maxGuests": 4,
+      "propertyType": "house",
+      "placeType": "entire",
+      "bedroomCount": 3,
+      "bathroomCount": 3,
+      "bedCount": 4,
+      "pets": true,
+      "familyOk": false,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es",
+        "lang_pt",
+        "lang_en"
+      ],
+      "locationHighlights": [
+        "waterfront",
+        "central"
+      ],
+      "amenityIds": [
+        "step_free",
+        "co_detector",
+        "wifi",
+        "smart_tv",
+        "full_kitchen",
+        "first_aid"
+      ],
+      "offeringIds": [
+        "transfer",
+        "breakfast",
+        "bikes_kayaks"
+      ],
+      "categories": [
+        "Casa"
+      ],
+      "unavailableDates": [
+        "2027-01-27"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/12/WhatsApp-Image-2024-02-15-at-12.21.26-1.jpeg",
+      "listingHref": "/prestadores/la-plaza/",
+      "rankScore": 48.337456708890215
+    },
+    {
+      "legacyId": "miradas-del-lago",
+      "slug": "miradas-del-lago",
+      "rubro": "stay",
+      "published": true,
+      "title": "Miradas del Lago",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. Miradas del Lago es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 77.000",
+      "maxGuests": 8,
+      "propertyType": "apartment_hotel",
+      "placeType": "entire",
+      "bedroomCount": 2,
+      "bathroomCount": 1,
+      "bedCount": 3,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es",
+        "lang_pt"
+      ],
+      "locationHighlights": [
+        "forest"
+      ],
+      "amenityIds": [
+        "heating_wood",
+        "heating_floor",
+        "linens",
+        "wifi_workspace"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "transfer",
+        "breakfast"
+      ],
+      "categories": [
+        "Hostería"
+      ],
+      "unavailableDates": [
+        "2027-02-03",
+        "2027-01-26",
+        "2027-01-08"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/04/piedra-pintada.webp",
+      "listingHref": "/prestadores/miradas-del-lago/",
+      "rankScore": 66.03069342386607
+    },
+    {
+      "legacyId": "nehemias",
+      "slug": "nehemias",
+      "rubro": "stay",
+      "published": true,
+      "title": "Nehemias",
+      "zone": "El Pedregoso",
+      "description": "Datos de prueba. Nehemias es un alojamiento de demostración en El Pedregoso, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 53.500",
+      "maxGuests": 4,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 3,
+      "bathroomCount": 1,
+      "bedCount": 4,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": true,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es",
+        "lang_en",
+        "lang_pt"
+      ],
+      "locationHighlights": [
+        "central",
+        "forest"
+      ],
+      "amenityIds": [
+        "dishes",
+        "wifi",
+        "step_free",
+        "full_kitchen",
+        "firepit",
+        "bath_bars",
+        "linens"
+      ],
+      "offeringIds": [
+        "transfer"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-02-02",
+        "2027-02-04",
+        "2027-02-01"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/05/DJI_0265.webp",
+      "listingHref": "/prestadores/nehemias/",
+      "rankScore": 48.45822965575012
+    },
+    {
+      "legacyId": "piuke",
+      "slug": "piuke",
+      "rubro": "stay",
+      "published": true,
+      "title": "Piuke",
+      "zone": "Casco Urbano (Barrio Alto)",
+      "description": "Datos de prueba. Piuke es un alojamiento de demostración en Casco Urbano (Barrio Alto), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 47.500",
+      "maxGuests": 7,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 1,
+      "bathroomCount": 2,
+      "bedCount": 2,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es",
+        "lang_pt"
+      ],
+      "locationHighlights": [
+        "great_views",
+        "waterfront"
+      ],
+      "amenityIds": [
+        "heating_floor",
+        "smart_tv",
+        "full_kitchen",
+        "jacuzzi",
+        "first_aid",
+        "heating_wood",
+        "pool"
+      ],
+      "offeringIds": [
+        "transfer",
+        "cleaning"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-01-23",
+        "2027-01-30"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/04/espera.jpeg",
+      "listingHref": "/prestadores/piuke/",
+      "rankScore": 63.05072559779114
+    },
+    {
+      "legacyId": "reserva-los-cauces",
+      "slug": "reserva-los-cauces",
+      "rubro": "stay",
+      "published": true,
+      "title": "Reserva los Cauces",
+      "zone": "",
+      "description": "Datos de prueba. Reserva los Cauces es un alojamiento de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 48.000",
+      "maxGuests": 5,
+      "propertyType": "cabin",
+      "placeType": "private_room",
+      "bedroomCount": 2,
+      "bathroomCount": 3,
+      "bedCount": 3,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": true,
+      "hostLanguages": [
+        "lang_es"
+      ],
+      "locationHighlights": [
+        "waterfront"
+      ],
+      "amenityIds": [
+        "jacuzzi",
+        "microwave",
+        "wifi_workspace",
+        "ac",
+        "wifi",
+        "smoke_detector",
+        "kettle"
+      ],
+      "offeringIds": [
+        "bikes_kayaks",
+        "breakfast"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-01-19",
+        "2027-01-05"
+      ],
+      "heroPhoto": "/wp-content/uploads/2024/04/espera.jpeg",
+      "listingHref": "/prestadores/reserva-los-cauces/",
+      "rankScore": 37.06394054344694
+    },
+    {
+      "legacyId": "runan-nativo",
+      "slug": "runan-nativo",
+      "rubro": "stay",
+      "published": true,
+      "title": "Runan Nativo",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. Runan Nativo es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 68.000",
+      "maxGuests": 7,
+      "propertyType": "cabin",
+      "placeType": "private_room",
+      "bedroomCount": 1,
+      "bathroomCount": 2,
+      "bedCount": 2,
+      "pets": false,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es",
+        "lang_en"
+      ],
+      "locationHighlights": [
+        "central"
+      ],
+      "amenityIds": [
+        "heating_floor",
+        "parking",
+        "microwave",
+        "smart_tv",
+        "bath_bars",
+        "heating_balanced",
+        "first_aid"
+      ],
+      "offeringIds": [
+        "bikes_kayaks"
+      ],
+      "categories": [
+        "Cabañas"
+      ],
+      "unavailableDates": [
+        "2027-01-05"
+      ],
+      "heroPhoto": "/wp-content/uploads/2026/06/oficnas-2.jpg",
+      "listingHref": "/prestadores/runan-nativo/",
+      "rankScore": 95.81585581523305
+    },
+    {
+      "legacyId": "valle-de-epuyen",
+      "slug": "valle-de-epuyen",
+      "rubro": "stay",
+      "published": true,
+      "title": "Valle de Epuyen",
+      "zone": "Zona Puente de Los Vecinos",
+      "description": "Datos de prueba. Valle de Epuyen es un alojamiento de demostración en Zona Puente de Los Vecinos, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 73.500",
+      "maxGuests": 8,
+      "propertyType": "cabin",
+      "placeType": "entire",
+      "bedroomCount": 3,
+      "bathroomCount": 1,
+      "bedCount": 4,
+      "pets": false,
+      "familyOk": false,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es",
+        "lang_pt"
+      ],
+      "locationHighlights": [
+        "central",
+        "forest"
+      ],
+      "amenityIds": [
+        "fridge",
+        "tv",
+        "dishes",
+        "full_kitchen",
+        "first_aid"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "bikes_kayaks"
+      ],
+      "categories": [
+        "Complejo",
+        "Cabañas"
+      ],
+      "unavailableDates": [],
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20231029_230102_141.webp",
+      "listingHref": "/prestadores/valle-de-epuyen/",
+      "rankScore": 67.2173922644578
+    },
+    {
+      "legacyId": "viento-sur-cabana",
+      "slug": "viento-sur-cabana",
+      "rubro": "stay",
+      "published": true,
+      "title": "Viento Sur Cabaña",
+      "zone": "Zona Lago",
+      "description": "Datos de prueba. Viento Sur Cabaña es un alojamiento de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 51.000",
+      "maxGuests": 8,
+      "propertyType": "cabin",
+      "placeType": "private_room",
+      "bedroomCount": 2,
+      "bathroomCount": 3,
+      "bedCount": 3,
+      "pets": true,
+      "familyOk": true,
+      "freeCancellation": false,
+      "selfCheckin": false,
+      "hostLanguages": [
+        "lang_es",
+        "lang_en"
+      ],
+      "locationHighlights": [
+        "waterfront"
+      ],
+      "amenityIds": [
+        "heating_wood",
+        "wide_doors",
+        "garden",
+        "full_kitchen",
+        "wifi_workspace",
+        "first_aid",
+        "fridge",
         "wifi"
       ],
       "offeringIds": [
@@ -34,972 +1453,9 @@
         "Cabañas"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/amaike/",
-      "rankScore": 7.5
-    },
-    {
-      "legacyId": "cabanas-paty",
-      "slug": "cabanas-paty",
-      "rubro": "stay",
-      "published": true,
-      "title": "Cabañas Paty",
-      "zone": "Zona Lago",
-      "description": "Cabañas Paty en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/cabanas-paty/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "cabanas-del-epuyen",
-      "slug": "cabanas-del-epuyen",
-      "rubro": "stay",
-      "published": true,
-      "title": "Cabañas del Epuyen",
-      "zone": "Riconada",
-      "description": "Cabañas del Epuyen en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/cabanas-del-epuyen/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "cabure",
-      "slug": "cabure",
-      "rubro": "stay",
-      "published": true,
-      "title": "Cabure",
-      "zone": "Zona Lago",
-      "description": "Cabure en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/cabure/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "candi",
-      "slug": "candi",
-      "rubro": "stay",
-      "published": true,
-      "title": "Candi",
-      "zone": "Casco Urbano",
-      "description": "Candi en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "house",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Casa"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/candi/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "carelhue",
-      "slug": "carelhue",
-      "rubro": "stay",
-      "published": true,
-      "title": "Carelhue",
-      "zone": "Zona Lago",
-      "description": "Carelhue en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "hostel",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Hostel"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/carelhue/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "casa-de-tato",
-      "slug": "casa-de-tato",
-      "rubro": "stay",
-      "published": true,
-      "title": "Casa de Tato",
-      "zone": "Cascco Urbano (Céntrico )",
-      "description": "Casa de Tato en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "house",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Casa"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/casa-de-tato/",
-      "rankScore": 2.5
-    },
-    {
-      "legacyId": "chacra-nadia",
-      "slug": "chacra-nadia",
-      "rubro": "stay",
-      "published": true,
-      "title": "Chacra Nadia",
-      "zone": "Zona Lago",
-      "description": "Chacra Nadia en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/chacra-nadia/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "chacra-pura-vida",
-      "slug": "chacra-pura-vida",
-      "rubro": "stay",
-      "published": true,
-      "title": "Chacra Pura Vida",
-      "zone": "Zona Vialidad",
-      "description": "Chacra Pura Vida en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "hostel",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Hostel"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/chacra-pura-vida/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "complejo-alojamiento-epuyen",
-      "slug": "complejo-alojamiento-epuyen",
-      "rubro": "stay",
-      "published": true,
-      "title": "Complejo Alojamiento Epuyen",
-      "zone": "Zona Lago",
-      "description": "Complejo Alojamiento Epuyen en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/complejo-alojamiento-epuyen/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "dulces-momentos",
-      "slug": "dulces-momentos",
-      "rubro": "stay",
-      "published": true,
-      "title": "Dulces Momentos",
-      "zone": "Casco Urbano",
-      "description": "Dulces Momentos en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "apartment_hotel",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Hostería"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
-      "listingHref": "/prestadores/dulces-momentos/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "el-arca-de-epuyen",
-      "slug": "el-arca-de-epuyen",
-      "rubro": "stay",
-      "published": true,
-      "title": "El Arca de Epuyen",
-      "zone": "Casco Urbano (Céntrico)",
-      "description": "El Arca de Epuyen en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/el-arca-de-epuyen/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "el-esquilador",
-      "slug": "el-esquilador",
-      "rubro": "stay",
-      "published": true,
-      "title": "El Esquilador",
-      "zone": "La Rinconada",
-      "description": "El Esquilador en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/el-esquilador/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "el-morenito",
-      "slug": "el-morenito",
-      "rubro": "stay",
-      "published": true,
-      "title": "El Morenito",
-      "zone": "Zona Lago",
-      "description": "El Morenito en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "camping",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Camping"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/05/lago-epuyen.jpg",
-      "listingHref": "/prestadores/el-morenito/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "el-refugio-de-la-abuela",
-      "slug": "el-refugio-de-la-abuela",
-      "rubro": "stay",
-      "published": true,
-      "title": "El Refugio de la Abuela",
-      "zone": "La Rinconada",
-      "description": "El Refugio de la Abuela en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "house",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Casa"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/el-refugio-de-la-abuela/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "el-refugio-del-lago",
-      "slug": "el-refugio-del-lago",
-      "rubro": "stay",
-      "published": true,
-      "title": "El Refugio del Lago",
-      "zone": "Zona Lago",
-      "description": "El Refugio del Lago en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas",
-        "Hostería",
-        "Dormis"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/el-refugio-del-lago/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "el-santy",
-      "slug": "el-santy",
-      "rubro": "stay",
-      "published": true,
-      "title": "El Santy",
-      "zone": "El Pedregoso",
-      "description": "El Santy en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "hostel",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Camping",
-        "Dormis"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/05/lago-epuyen.jpg",
-      "listingHref": "/prestadores/el-santy/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "el-vecino",
-      "slug": "el-vecino",
-      "rubro": "stay",
-      "published": true,
-      "title": "El Vecino",
-      "zone": "Casco Urbano (Céntrico)",
-      "description": "El Vecino en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "house",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Casa"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/el-vecino/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "kecheu",
-      "slug": "kecheu",
-      "rubro": "stay",
-      "published": true,
-      "title": "Kecheu",
-      "zone": "Zona Lago",
-      "description": "Kecheu en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/kecheu/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "la-cordillera",
-      "slug": "la-cordillera",
-      "rubro": "stay",
-      "published": true,
-      "title": "La Cordillera",
-      "zone": "Zona Lago",
-      "description": "La Cordillera en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas",
-        "Dormis",
-        "Camping"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/la-cordillera/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "la-montanesa",
-      "slug": "la-montanesa",
-      "rubro": "stay",
-      "published": true,
-      "title": "La Montañesa",
-      "zone": "Casco Urbano (Barrio Alto)",
-      "description": "La Montañesa en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/la-montanesa/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "la-playita",
-      "slug": "la-playita",
-      "rubro": "stay",
-      "published": true,
-      "title": "La Playita",
-      "zone": "Zona Lago",
-      "description": "La Playita en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "camping",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Camping"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/05/lago-epuyen.jpg",
-      "listingHref": "/prestadores/la-playita/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "la-plaza",
-      "slug": "la-plaza",
-      "rubro": "stay",
-      "published": true,
-      "title": "La Plaza",
-      "zone": "Casco Urbano (Céntrico)",
-      "description": "La Plaza en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "house",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Casa"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/la-plaza/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "miradas-del-lago",
-      "slug": "miradas-del-lago",
-      "rubro": "stay",
-      "published": true,
-      "title": "Miradas del Lago",
-      "zone": "Zona Lago",
-      "description": "Miradas del Lago en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "apartment_hotel",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Hostería"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
-      "listingHref": "/prestadores/miradas-del-lago/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "nehemias",
-      "slug": "nehemias",
-      "rubro": "stay",
-      "published": true,
-      "title": "Nehemias",
-      "zone": "El Pedregoso",
-      "description": "Nehemias en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/nehemias/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "piuke",
-      "slug": "piuke",
-      "rubro": "stay",
-      "published": true,
-      "title": "Piuke",
-      "zone": "Casco Urbano (Barrio Alto)",
-      "description": "Piuke en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/piuke/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "reserva-los-cauces",
-      "slug": "reserva-los-cauces",
-      "rubro": "stay",
-      "published": true,
-      "title": "Reserva los Cauces",
-      "zone": "",
-      "description": "Reserva los Cauces en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/reserva-los-cauces/",
-      "rankScore": 2.5
-    },
-    {
-      "legacyId": "runan-nativo",
-      "slug": "runan-nativo",
-      "rubro": "stay",
-      "published": true,
-      "title": "Runan Nativo",
-      "zone": "Zona Lago",
-      "description": "Runan Nativo en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/runan-nativo/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "valle-de-epuyen",
-      "slug": "valle-de-epuyen",
-      "rubro": "stay",
-      "published": true,
-      "title": "Valle de Epuyen",
-      "zone": "Zona Puente de Los Vecinos",
-      "description": "Valle de Epuyen en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Complejo",
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/valle-de-epuyen/",
-      "rankScore": 5
-    },
-    {
-      "legacyId": "viento-sur-cabana",
-      "slug": "viento-sur-cabana",
-      "rubro": "stay",
-      "published": true,
-      "title": "Viento Sur Cabaña",
-      "zone": "Zona Lago",
-      "description": "Viento Sur Cabaña en Epuyén.",
-      "price": "",
-      "maxGuests": 4,
-      "propertyType": "cabin",
-      "placeType": "entire",
-      "bedroomCount": 1,
-      "bathroomCount": 1,
-      "bedCount": 1,
-      "pets": false,
-      "familyOk": false,
-      "freeCancellation": false,
-      "selfCheckin": false,
-      "hostLanguages": [
-        "lang_es"
-      ],
-      "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
-      "categories": [
-        "Cabañas"
-      ],
-      "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2229.webp",
       "listingHref": "/prestadores/viento-sur-cabana/",
-      "rankScore": 5
+      "rankScore": 50.15006454436561
     },
     {
       "legacyId": "3-halcones",
@@ -1008,8 +1464,8 @@
       "published": true,
       "title": "3 Halcones",
       "zone": "Casco Urbano (Barrio Alto)",
-      "description": "3 Halcones en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. 3 Halcones es un propuesta gastronómica de demostración en Casco Urbano (Barrio Alto), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 17.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1024,16 +1480,24 @@
         "lang_es"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "step_free",
+        "wifi",
+        "parking"
+      ],
+      "offeringIds": [
+        "breakfast",
+        "transfer",
+        "cleaning"
+      ],
       "categories": [
         "Confitería",
         "Heladería"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20231021_175513.jpg",
       "listingHref": "/prestadores/3-halcones/",
-      "rankScore": 5
+      "rankScore": 94.41210344612955
     },
     {
       "legacyId": "alfajores-epuyen",
@@ -1042,8 +1506,8 @@
       "published": true,
       "title": "Alfajores Epuyen",
       "zone": "Casco Urbano (Céntrico)",
-      "description": "Alfajores Epuyen en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Alfajores Epuyen es un propuesta gastronómica de demostración en Casco Urbano (Céntrico), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 24.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1055,18 +1519,28 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "bath_bars",
+        "wifi",
+        "wide_doors",
+        "parking"
+      ],
+      "offeringIds": [
+        "transfer",
+        "breakfast",
+        "cleaning"
+      ],
       "categories": [
         "Fábrica"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20231021_175226.jpg",
       "listingHref": "/prestadores/alfajores-epuyen/",
-      "rankScore": 5
+      "rankScore": 43.2724390475635
     },
     {
       "legacyId": "alma-gaucha",
@@ -1075,8 +1549,8 @@
       "published": true,
       "title": "Alma Gaucha",
       "zone": "Zona Lago",
-      "description": "Alma Gaucha en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Alma Gaucha es un propuesta gastronómica de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 8.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1088,18 +1562,29 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "wide_doors",
+        "accessible_parking",
+        "step_free",
+        "parking",
+        "bath_bars"
+      ],
+      "offeringIds": [
+        "transfer",
+        "breakfast",
+        "bikes_kayaks"
+      ],
       "categories": [
         "Restobar"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2025/05/larga.webp",
       "listingHref": "/prestadores/alma-gaucha/",
-      "rankScore": 2.5
+      "rankScore": 29.387062571201078
     },
     {
       "legacyId": "antu-quillen",
@@ -1108,8 +1593,8 @@
       "published": true,
       "title": "Antu Quillen",
       "zone": "Zona Lago",
-      "description": "Antu Quillen en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Antu Quillen es un propuesta gastronómica de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 19.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1121,19 +1606,30 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en",
+        "lang_pt"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "step_free",
+        "bath_bars",
+        "parking",
+        "wifi",
+        "wide_doors",
+        "accessible_parking"
+      ],
+      "offeringIds": [
+        "transfer"
+      ],
       "categories": [
         "Regional",
         "Restaurante"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/05/conoderar-2.jpeg",
       "listingHref": "/prestadores/antu-quillen/",
-      "rankScore": 2.5
+      "rankScore": 37.3462750676022
     },
     {
       "legacyId": "dni-bebidas",
@@ -1142,8 +1638,8 @@
       "published": true,
       "title": "Dni Bebidas",
       "zone": "Ruta 40",
-      "description": "Dni Bebidas en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Dni Bebidas es un propuesta gastronómica de demostración en Ruta 40, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 14.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1158,15 +1654,22 @@
         "lang_es"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "wifi",
+        "bath_bars",
+        "accessible_parking",
+        "parking"
+      ],
+      "offeringIds": [
+        "breakfast"
+      ],
       "categories": [
         "Fábrica"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/05/DSC_0651.jpg",
       "listingHref": "/prestadores/dni-bebidas/",
-      "rankScore": 5
+      "rankScore": 84.77381129948625
     },
     {
       "legacyId": "dulces-momentos",
@@ -1175,8 +1678,8 @@
       "published": true,
       "title": "Dulces Momentos",
       "zone": "Casco Urbano",
-      "description": "Dulces Momentos en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Dulces Momentos es un propuesta gastronómica de demostración en Casco Urbano, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 17.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1188,20 +1691,29 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_pt"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "step_free",
+        "bath_bars",
+        "wifi",
+        "wide_doors",
+        "parking"
+      ],
+      "offeringIds": [
+        "breakfast"
+      ],
       "categories": [
         "Confitería",
         "Rotisería",
         "Pastelería"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20231029_230102_141.webp",
       "listingHref": "/prestadores/dulces-momentos-food/",
-      "rankScore": 5
+      "rankScore": 58.52181069275028
     },
     {
       "legacyId": "edu",
@@ -1210,8 +1722,8 @@
       "published": true,
       "title": "Edu",
       "zone": "Casco Urbano (Céntrico)",
-      "description": "Edu en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Edu es un propuesta gastronómica de demostración en Casco Urbano (Céntrico), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 16.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1226,15 +1738,25 @@
         "lang_es"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "step_free",
+        "accessible_parking",
+        "wide_doors",
+        "parking",
+        "bath_bars"
+      ],
+      "offeringIds": [
+        "bikes_kayaks",
+        "breakfast",
+        "cleaning"
+      ],
       "categories": [
         "Rotisería"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20230207_130743_060.webp",
       "listingHref": "/prestadores/edu/",
-      "rankScore": 5
+      "rankScore": 80.41012020698379
     },
     {
       "legacyId": "el-cafe-de-las-chicas",
@@ -1243,8 +1765,8 @@
       "published": true,
       "title": "El Café de las Chicas",
       "zone": "Casco Urbano (Céntrico)",
-      "description": "El Café de las Chicas en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. El Café de las Chicas es un propuesta gastronómica de demostración en Casco Urbano (Céntrico), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 23.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1256,18 +1778,28 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_pt"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "wide_doors",
+        "accessible_parking",
+        "parking",
+        "bath_bars",
+        "step_free",
+        "wifi"
+      ],
+      "offeringIds": [
+        "breakfast"
+      ],
       "categories": [
         "Cafetería"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_4263-1.webp",
       "listingHref": "/prestadores/el-cafe-de-las-chicas/",
-      "rankScore": 5
+      "rankScore": 38.97732083743389
     },
     {
       "legacyId": "el-montanes",
@@ -1276,8 +1808,8 @@
       "published": true,
       "title": "El Montañés",
       "zone": "Casco Urbano (Barrio Alto)",
-      "description": "El Montañés en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. El Montañés es un propuesta gastronómica de demostración en Casco Urbano (Barrio Alto), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 10.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1289,19 +1821,29 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en",
+        "lang_pt"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "accessible_parking",
+        "step_free",
+        "bath_bars"
+      ],
+      "offeringIds": [
+        "breakfast",
+        "bikes_kayaks",
+        "transfer"
+      ],
       "categories": [
         "Rotisería",
         "Vinoteca"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/04/maapa-cabezal.jpeg",
       "listingHref": "/prestadores/el-montanes/",
-      "rankScore": 5
+      "rankScore": 61.50915402340891
     },
     {
       "legacyId": "el-quincho-del-lago",
@@ -1310,8 +1852,8 @@
       "published": true,
       "title": "El Quincho del Lago",
       "zone": "Zona Lago",
-      "description": "El Quincho del Lago en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. El Quincho del Lago es un propuesta gastronómica de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 8.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1323,18 +1865,27 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_pt"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "parking",
+        "wifi",
+        "bath_bars"
+      ],
+      "offeringIds": [
+        "breakfast",
+        "cleaning",
+        "transfer"
+      ],
       "categories": [
         "Restaurante"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG-20231228-WA0022.jpg",
       "listingHref": "/prestadores/el-quincho-del-lago/",
-      "rankScore": 5
+      "rankScore": 35.96567576253935
     },
     {
       "legacyId": "hop",
@@ -1343,8 +1894,8 @@
       "published": true,
       "title": "Hop",
       "zone": "Zona Lago",
-      "description": "Hop en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Hop es un propuesta gastronómica de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 9.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1359,16 +1910,26 @@
         "lang_es"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "bath_bars",
+        "accessible_parking",
+        "wifi",
+        "wide_doors",
+        "step_free"
+      ],
+      "offeringIds": [
+        "transfer",
+        "breakfast",
+        "bikes_kayaks"
+      ],
       "categories": [
         "Restaurante",
         "Cervecería"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
+      "heroPhoto": "/wp-content/uploads/2024/12/Fachada.jpeg",
       "listingHref": "/prestadores/hop/",
-      "rankScore": 5
+      "rankScore": 90.68972290648753
     },
     {
       "legacyId": "la-posada-de-ankaris",
@@ -1377,8 +1938,8 @@
       "published": true,
       "title": "La Posada de Ankaris",
       "zone": "Casco Urbano (Ruta 40)",
-      "description": "La Posada de Ankaris en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. La Posada de Ankaris es un propuesta gastronómica de demostración en Casco Urbano (Ruta 40), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 11.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1390,18 +1951,28 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_pt",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "parking",
+        "accessible_parking",
+        "step_free",
+        "bath_bars"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "transfer"
+      ],
       "categories": [
         "Restaurante"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2142.webp",
       "listingHref": "/prestadores/la-posada-de-ankaris/",
-      "rankScore": 5
+      "rankScore": 88.1272980087196
     },
     {
       "legacyId": "la-roti-de-las-chicas",
@@ -1410,8 +1981,8 @@
       "published": true,
       "title": "La Roti de las Chicas",
       "zone": "Caco Urbano (Céntrico)",
-      "description": "La Roti de las Chicas en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. La Roti de las Chicas es un propuesta gastronómica de demostración en Caco Urbano (Céntrico), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 11.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1423,18 +1994,28 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en",
+        "lang_pt"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "wide_doors",
+        "accessible_parking",
+        "parking",
+        "bath_bars"
+      ],
+      "offeringIds": [
+        "bikes_kayaks",
+        "cleaning"
+      ],
       "categories": [
         "Rotisería"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/05/la-estupa-fue-construida-en-QVVM2VVCNVB4NHCRFLVJURBNKQ-copia.jpg",
       "listingHref": "/prestadores/la-roti-de-las-chicas/",
-      "rankScore": 5
+      "rankScore": 41.41436058764697
     },
     {
       "legacyId": "las-tranqueras",
@@ -1443,8 +2024,8 @@
       "published": true,
       "title": "Las Tranqueras",
       "zone": "Ruta 40",
-      "description": "Las Tranqueras en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Las Tranqueras es un propuesta gastronómica de demostración en Ruta 40, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 13.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1456,18 +2037,27 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en",
+        "lang_pt"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "accessible_parking",
+        "parking",
+        "step_free"
+      ],
+      "offeringIds": [
+        "transfer",
+        "breakfast"
+      ],
       "categories": [
         "Fábrica"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2094-1.webp",
       "listingHref": "/prestadores/las-tranqueras/",
-      "rankScore": 5
+      "rankScore": 57.71870841373393
     },
     {
       "legacyId": "miradas-del-lago",
@@ -1476,8 +2066,8 @@
       "published": true,
       "title": "Miradas del Lago",
       "zone": "Zona Lago",
-      "description": "Miradas del Lago en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Miradas del Lago es un propuesta gastronómica de demostración en Zona Lago, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 12.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1492,15 +2082,23 @@
         "lang_es"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "bath_bars",
+        "parking",
+        "step_free",
+        "wide_doors"
+      ],
+      "offeringIds": [
+        "breakfast",
+        "bikes_kayaks"
+      ],
       "categories": [
         "Restaurante"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2125.webp",
       "listingHref": "/prestadores/miradas-del-lago-food/",
-      "rankScore": 5
+      "rankScore": 39.92277687632516
     },
     {
       "legacyId": "motev",
@@ -1509,8 +2107,8 @@
       "published": true,
       "title": "Motev",
       "zone": "Casco Urbano",
-      "description": "Motev en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Motev es un propuesta gastronómica de demostración en Casco Urbano, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 8.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1522,18 +2120,28 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_pt"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "step_free",
+        "bath_bars",
+        "wide_doors",
+        "wifi",
+        "parking"
+      ],
+      "offeringIds": [
+        "transfer",
+        "breakfast"
+      ],
       "categories": [
         "Rotisería"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2142.webp",
       "listingHref": "/prestadores/motev/",
-      "rankScore": 2.5
+      "rankScore": 60.54347826086956
     },
     {
       "legacyId": "murrayana",
@@ -1542,8 +2150,8 @@
       "published": true,
       "title": "Murrayana",
       "zone": "Casco Urbano",
-      "description": "Murrayana en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Murrayana es un propuesta gastronómica de demostración en Casco Urbano, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 20.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1555,18 +2163,28 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "step_free",
+        "wifi",
+        "wide_doors",
+        "parking",
+        "accessible_parking",
+        "bath_bars"
+      ],
+      "offeringIds": [
+        "bikes_kayaks"
+      ],
       "categories": [
         "Cervecería"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2198.webp",
       "listingHref": "/prestadores/murrayana/",
-      "rankScore": 5
+      "rankScore": 64.1538680570288
     },
     {
       "legacyId": "passaparola",
@@ -1575,8 +2193,8 @@
       "published": true,
       "title": "Passaparola",
       "zone": "Casco Urbano",
-      "description": "Passaparola en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Passaparola es un propuesta gastronómica de demostración en Casco Urbano, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 15.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1588,18 +2206,27 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_pt",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "bath_bars",
+        "parking",
+        "wide_doors"
+      ],
+      "offeringIds": [
+        "bikes_kayaks",
+        "transfer"
+      ],
       "categories": [
         "Pizzería"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/04/La-Condorera.jpg",
       "listingHref": "/prestadores/passaparola/",
-      "rankScore": 5
+      "rankScore": 93.46750068426532
     },
     {
       "legacyId": "pilche",
@@ -1608,8 +2235,8 @@
       "published": true,
       "title": "Pilche",
       "zone": "Casco Urbano (Barrio Alto)",
-      "description": "Pilche en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Pilche es un propuesta gastronómica de demostración en Casco Urbano (Barrio Alto), cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 10.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1624,15 +2251,22 @@
         "lang_es"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "parking",
+        "accessible_parking",
+        "wifi"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "transfer"
+      ],
       "categories": [
         "Chocolatería"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/04/GUS00913-scaled.jpg",
       "listingHref": "/prestadores/pilche/",
-      "rankScore": 5
+      "rankScore": 66.72593434053374
     },
     {
       "legacyId": "chofer-pablo",
@@ -1641,8 +2275,8 @@
       "published": true,
       "title": "Chofer Pablo",
       "zone": "",
-      "description": "AUTO (TOYOTA ETIOS BLANCO)",
-      "price": "",
+      "description": "Datos de prueba. Chofer Pablo es un servicio de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 24.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1654,18 +2288,27 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "accessible_parking",
+        "wide_doors",
+        "step_free",
+        "wifi"
+      ],
+      "offeringIds": [
+        "transfer",
+        "cleaning"
+      ],
       "categories": [
         "Remís"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/maapa-cabezal.jpeg",
+      "heroPhoto": "/wp-content/uploads/2024/05/GOPR5186-2.webp",
       "listingHref": "/prestadores/chofer-pablo/",
-      "rankScore": 5
+      "rankScore": 69.71528193566996
     },
     {
       "legacyId": "clickar",
@@ -1674,8 +2317,8 @@
       "published": true,
       "title": "Clickar",
       "zone": "",
-      "description": "Clickar en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Clickar es un servicio de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 55.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1690,15 +2333,23 @@
         "lang_es"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "bath_bars",
+        "wifi",
+        "parking"
+      ],
+      "offeringIds": [
+        "transfer",
+        "breakfast",
+        "cleaning"
+      ],
       "categories": [
         "Remís"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/maapa-cabezal.jpeg",
+      "heroPhoto": "/wp-content/uploads/2024/05/CoeRNgpHTNRzmvo-800x450-noPad-1.jpg",
       "listingHref": "/prestadores/clickar/",
-      "rankScore": 5
+      "rankScore": 84.50895429343127
     },
     {
       "legacyId": "eputur-viajes-y-turismo",
@@ -1707,8 +2358,8 @@
       "published": true,
       "title": "Eputur Viajes y Turismo",
       "zone": "",
-      "description": "Eputur Viajes y Turismo en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Eputur Viajes y Turismo es un servicio de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 64.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1720,18 +2371,25 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "bath_bars",
+        "wifi",
+        "accessible_parking"
+      ],
+      "offeringIds": [
+        "transfer"
+      ],
       "categories": [
         "Agencia"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
+      "heroPhoto": "/wp-content/uploads/2025/05/TC-2132.webp",
       "listingHref": "/prestadores/eputur-viajes-y-turismo/",
-      "rankScore": 5
+      "rankScore": 69.71528193566996
     },
     {
       "legacyId": "puerto-bonito",
@@ -1740,8 +2398,8 @@
       "published": true,
       "title": "Puerto Bonito",
       "zone": "",
-      "description": "Puerto Bonito en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Puerto Bonito es un servicio de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 61.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1756,15 +2414,22 @@
         "lang_es"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "wide_doors",
+        "step_free",
+        "bath_bars",
+        "parking"
+      ],
+      "offeringIds": [
+        "transfer"
+      ],
       "categories": [
         "Kayak"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/05/lago-epuyen.jpg",
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20171212_145031-scaled.webp",
       "listingHref": "/prestadores/puerto-bonito/",
-      "rankScore": 5
+      "rankScore": 65.95665997590805
     },
     {
       "legacyId": "puerto-bonito-aventura",
@@ -1773,8 +2438,8 @@
       "published": true,
       "title": "Puerto Bonito Aventura",
       "zone": "",
-      "description": "Puerto Bonito Aventura en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Puerto Bonito Aventura es un servicio de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 46.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1786,18 +2451,31 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en",
+        "lang_pt"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "step_free",
+        "accessible_parking",
+        "bath_bars",
+        "wifi",
+        "wide_doors",
+        "parking"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "breakfast",
+        "transfer"
+      ],
       "categories": [
         "Guía"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
+      "heroPhoto": "/wp-content/uploads/2024/12/interior-1.jpg",
       "listingHref": "/prestadores/puerto-bonito-aventura/",
-      "rankScore": 5
+      "rankScore": 57.51721430281972
     },
     {
       "legacyId": "rossi-paola-andrea",
@@ -1806,8 +2484,8 @@
       "published": true,
       "title": "Rossi Paola Andrea",
       "zone": "",
-      "description": "Rossi Paola Andrea en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Rossi Paola Andrea es un servicio de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 18.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1819,18 +2497,28 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_pt",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "wifi",
+        "bath_bars",
+        "parking",
+        "wide_doors",
+        "accessible_parking"
+      ],
+      "offeringIds": [
+        "cleaning"
+      ],
       "categories": [
         "Guía"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20231021_192738.jpg",
       "listingHref": "/prestadores/rossi-paola-andrea/",
-      "rankScore": 5
+      "rankScore": 72.82608695652175
     },
     {
       "legacyId": "trekking-epuyen",
@@ -1839,8 +2527,8 @@
       "published": true,
       "title": "Trekking Epuyen",
       "zone": "",
-      "description": "Trekking Epuyen en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Trekking Epuyen es un servicio de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 26.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1852,18 +2540,27 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "parking",
+        "accessible_parking",
+        "wide_doors",
+        "step_free"
+      ],
+      "offeringIds": [
+        "cleaning",
+        "transfer"
+      ],
       "categories": [
         "Guía"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20231021_192738.jpg",
       "listingHref": "/prestadores/trekking-epuyen/",
-      "rankScore": 5
+      "rankScore": 36.44132144318973
     },
     {
       "legacyId": "verdasco-antonela",
@@ -1872,8 +2569,8 @@
       "published": true,
       "title": "Verdasco Antonela",
       "zone": "",
-      "description": "Verdasco Antonela en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Verdasco Antonela es un servicio de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 41.500",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1888,15 +2585,21 @@
         "lang_es"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "accessible_parking",
+        "wide_doors",
+        "wifi"
+      ],
+      "offeringIds": [
+        "transfer"
+      ],
       "categories": [
         "Guía"
       ],
       "unavailableDates": [],
-      "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
+      "heroPhoto": "/wp-content/uploads/2024/04/espera.jpeg",
       "listingHref": "/prestadores/verdasco-antonela/",
-      "rankScore": 5
+      "rankScore": 48.26342326093221
     },
     {
       "legacyId": "guia-puerto-bonito-aventura",
@@ -1905,8 +2608,8 @@
       "published": true,
       "title": "Puerto Bonito Aventura",
       "zone": "Epuyén",
-      "description": "Guía local en Puerto Bonito para recorrer el lago y armar salidas de aventura en Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Puerto Bonito Aventura es un salida guiada de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 14.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1921,15 +2624,24 @@
         "lang_es"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "wifi",
+        "wide_doors",
+        "accessible_parking",
+        "parking"
+      ],
+      "offeringIds": [
+        "transfer",
+        "breakfast",
+        "cleaning"
+      ],
       "categories": [
         "Guía"
       ],
       "unavailableDates": [],
-      "heroPhoto": "https://turismoepuyen.com.ar/wp-content/uploads/2024/05/lago-epuyen.jpg",
+      "heroPhoto": "/wp-content/uploads/2025/05/corporeas.webp",
       "listingHref": "/prestadores/guia-puerto-bonito-aventura/",
-      "rankScore": 5
+      "rankScore": 31.948567820001323
     },
     {
       "legacyId": "guia-rossi-paola-andrea",
@@ -1938,8 +2650,8 @@
       "published": true,
       "title": "Rossi Paola Andrea",
       "zone": "Epuyén",
-      "description": "Guía de turismo residente para conocer senderos, miradores y la historia de Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Rossi Paola Andrea es un salida guiada de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 42.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1951,18 +2663,27 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "accessible_parking",
+        "wide_doors",
+        "wifi",
+        "parking",
+        "step_free"
+      ],
+      "offeringIds": [
+        "breakfast"
+      ],
       "categories": [
         "Guía"
       ],
       "unavailableDates": [],
-      "heroPhoto": "https://turismoepuyen.com.ar/wp-content/uploads/2024/04/conocenos.webp",
+      "heroPhoto": "/wp-content/uploads/2024/04/las-playas.jpg",
       "listingHref": "/prestadores/guia-rossi-paola-andrea/",
-      "rankScore": 5
+      "rankScore": 58.376812554312885
     },
     {
       "legacyId": "guia-trekking-epuyen",
@@ -1971,8 +2692,8 @@
       "published": true,
       "title": "Trekking Epuyen",
       "zone": "Epuyén",
-      "description": "Trekking y caminatas guiadas por el Parque Municipal y los alrededores de Epuyén.",
-      "price": "",
+      "description": "Datos de prueba. Trekking Epuyen es un salida guiada de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 21.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -1984,18 +2705,29 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en",
+        "lang_pt"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "wifi",
+        "bath_bars",
+        "accessible_parking",
+        "step_free",
+        "parking"
+      ],
+      "offeringIds": [
+        "transfer",
+        "cleaning"
+      ],
       "categories": [
         "Guía"
       ],
       "unavailableDates": [],
-      "heroPhoto": "https://turismoepuyen.com.ar/wp-content/uploads/2024/04/actividades-1.jpeg",
+      "heroPhoto": "/wp-content/uploads/2024/12/Interiro2.jpg",
       "listingHref": "/prestadores/guia-trekking-epuyen/",
-      "rankScore": 5
+      "rankScore": 81.16354366541195
     },
     {
       "legacyId": "guia-verdasco-antonela",
@@ -2004,8 +2736,8 @@
       "published": true,
       "title": "Verdasco Antonela",
       "zone": "Epuyén",
-      "description": "Guía de turismo residente para acompañar visitas y recorridos por la Comarca.",
-      "price": "",
+      "description": "Datos de prueba. Verdasco Antonela es un salida guiada de demostración en Epuyén, cargado para revisar fotos, ficha y el orden por actividad.",
+      "price": "ARS 13.000",
       "maxGuests": null,
       "propertyType": null,
       "placeType": null,
@@ -2017,18 +2749,28 @@
       "freeCancellation": false,
       "selfCheckin": false,
       "hostLanguages": [
-        "lang_es"
+        "lang_es",
+        "lang_en"
       ],
       "locationHighlights": [],
-      "amenityIds": [],
-      "offeringIds": [],
+      "amenityIds": [
+        "wifi",
+        "bath_bars",
+        "wide_doors",
+        "accessible_parking",
+        "parking",
+        "step_free"
+      ],
+      "offeringIds": [
+        "cleaning"
+      ],
       "categories": [
         "Guía"
       ],
       "unavailableDates": [],
-      "heroPhoto": "https://turismoepuyen.com.ar/wp-content/uploads/2024/04/actividades-1.jpeg",
+      "heroPhoto": "/wp-content/uploads/2024/12/IMG_20240127_215556.jpg",
       "listingHref": "/prestadores/guia-verdasco-antonela/",
-      "rankScore": 5
+      "rankScore": 51.00241545893719
     }
   ]
 }

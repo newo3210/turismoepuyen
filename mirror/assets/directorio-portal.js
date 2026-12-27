@@ -114,25 +114,49 @@
     box.setAttribute("data-portal-filters", "1");
     box.className = "directorio__portal-filters";
     if (kind === "stay") {
+      // Stay filters - listing facts stay in a card; the rest opens in grouped sections.
       box.innerHTML =
-        '<label>Tipo <select data-filter-type><option value="">Todos</option><option value="cabin">Cabaña</option><option value="house">Casa</option><option value="apartment">Departamento</option><option value="hostel">Hostel</option><option value="camping">Camping / Glamping</option><option value="apartment_hotel">Apart hotel</option></select></label>' +
-        '<label>Lugar <select data-filter-place><option value="">Todos</option><option value="entire">Alojamiento entero</option><option value="private_room">Habitación privada</option></select></label>' +
-        '<label>Huéspedes <input data-filter-guests type="number" min="1" placeholder="Mín."></label>' +
-        '<label>Dorm. <input data-filter-bedrooms type="number" min="0" placeholder="Mín."></label>' +
-        '<label>Camas <input data-filter-beds type="number" min="0" placeholder="Mín."></label>' +
-        '<label>Baños <input data-filter-baths type="number" min="0" placeholder="Mín."></label>' +
-        '<label>Desde <input data-filter-in type="date"></label>' +
-        '<label>Hasta <input data-filter-out type="date"></label>' +
-        '<label>Precio máx. <input data-filter-price type="number" min="0" placeholder="ARS"></label>' +
-        '<label>Idioma <select data-filter-lang><option value="">Todos</option><option value="lang_es">Español</option><option value="lang_en">Inglés</option><option value="lang_pt">Portugués</option></select></label>' +
-        '<label>Destacado <select data-filter-highlight><option value="">Todos</option><option value="waterfront">Frente al lago/río</option><option value="great_views">Vistas increíbles</option><option value="forest">En el bosque/montaña</option><option value="central">Céntrico</option></select></label>' +
-        '<label><input data-filter-pets type="checkbox"> Acepta mascotas</label>' +
-        '<label><input data-filter-family type="checkbox"> Apto familias</label>' +
-        '<label><input data-filter-cancel type="checkbox"> Cancelación gratuita</label>' +
-        '<label><input data-filter-self type="checkbox"> Check-in autónomo</label>' +
-        '<label>Comodidades <select data-filter-amenities multiple size="6">' +
-        STAY_AMENITY_OPTIONS.map((row) => '<option value="' + row[0] + '">' + row[1] + "</option>").join("") +
-        "</select></label>";
+        '<div class="directorio__filter-card">' +
+        '<div class="directorio__stay-primary">' +
+        '<label><span>Huéspedes</span><input data-filter-guests type="number" min="1" placeholder="Cuántos"></label>' +
+        '<label><span>Llegada</span><input data-filter-in type="date"></label>' +
+        '<label><span>Salida</span><input data-filter-out type="date"></label>' +
+        '<details class="directorio__more">' +
+        '<summary>Filtros <span data-filter-count></span></summary>' +
+        '<div class="directorio__more-body">' +
+        '<section class="directorio__filter-group"><h3>Tipo de alojamiento</h3>' +
+        '<label><span>Tipo</span><select data-filter-type><option value="">Todos</option><option value="cabin">Cabaña</option><option value="house">Casa</option><option value="apartment">Departamento</option><option value="hostel">Hostel</option><option value="camping">Camping / Glamping</option><option value="apartment_hotel">Apart hotel</option></select></label>' +
+        '<label><span>Lugar</span><select data-filter-place><option value="">Todos</option><option value="entire">Alojamiento entero</option><option value="private_room">Habitación privada</option></select></label>' +
+        "</section>" +
+        '<section class="directorio__filter-group"><h3>Capacidad</h3>' +
+        '<label><span>Dormitorios</span><input data-filter-bedrooms type="number" min="0" placeholder="Mín."></label>' +
+        '<label><span>Camas</span><input data-filter-beds type="number" min="0" placeholder="Mín."></label>' +
+        '<label><span>Baños</span><input data-filter-baths type="number" min="0" placeholder="Mín."></label>' +
+        "</section>" +
+        '<section class="directorio__filter-group"><h3>Precio</h3>' +
+        '<label><span>Precio máx.</span><input data-filter-price type="number" min="0" placeholder="ARS"></label>' +
+        '<p class="directorio__filter-note" data-price-note hidden>No hay tarifas numéricas para filtrar. La mayoría de las fichas dice Consultar tarifa.</p>' +
+        "</section>" +
+        '<section class="directorio__filter-group"><h3>Estadía</h3>' +
+        '<label><span>Idioma</span><select data-filter-lang><option value="">Todos</option><option value="lang_es">Español</option><option value="lang_en">Inglés</option><option value="lang_pt">Portugués</option></select></label>' +
+        '<label><span>Destacado</span><select data-filter-highlight><option value="">Todos</option><option value="waterfront">Frente al lago/río</option><option value="great_views">Vistas increíbles</option><option value="forest">En el bosque/montaña</option><option value="central">Céntrico</option></select></label>' +
+        '<label class="directorio__rule"><input data-filter-pets type="checkbox"> Acepta mascotas</label>' +
+        '<label class="directorio__rule"><input data-filter-family type="checkbox"> Apto familias</label>' +
+        '<label class="directorio__rule"><input data-filter-cancel type="checkbox"> Cancelación gratuita</label>' +
+        '<label class="directorio__rule"><input data-filter-self type="checkbox"> Check-in autónomo</label>' +
+        "</section>" +
+        '<fieldset class="directorio__amenities"><legend>Comodidades</legend>' +
+        STAY_AMENITY_OPTIONS.map(
+          (row) =>
+            '<label><input type="checkbox" data-filter-amenity value="' +
+            row[0] +
+            '"> ' +
+            row[1] +
+            "</label>",
+        ).join("") +
+        "</fieldset>" +
+        '<button type="button" class="directorio__clear" data-filter-clear>Limpiar filtros</button>' +
+        "</div></details></div></div>";
     } else {
       box.innerHTML =
         '<label>Zona <input data-filter-zone type="search" placeholder="Zona"></label>' +
@@ -142,6 +166,13 @@
     toolbar.appendChild(box);
     box.addEventListener("input", () => wireCards(root, items, kind));
     box.addEventListener("change", () => wireCards(root, items, kind));
+    box.querySelector("[data-filter-clear]")?.addEventListener("click", () => {
+      box.querySelectorAll("input, select").forEach((field) => {
+        if (field.type === "checkbox") field.checked = false;
+        else field.value = "";
+      });
+      wireCards(root, items, kind);
+    });
   }
 
   function wireCards(root, items, kind) {
@@ -165,10 +196,17 @@
     const selfCheckin = root.querySelector("[data-filter-self]")?.checked;
     const wifi = root.querySelector("[data-filter-wifi]")?.checked;
     const parking = root.querySelector("[data-filter-parking]")?.checked;
-    const amenitySelect = root.querySelector("[data-filter-amenities]");
-    const selectedAmenities = amenitySelect
-      ? Array.from(amenitySelect.selectedOptions).map((option) => option.value)
-      : [];
+    const selectedAmenities = Array.from(root.querySelectorAll("[data-filter-amenity]:checked")).map(
+      (option) => option.value,
+    );
+    const priceInput = root.querySelector("[data-filter-price]");
+    const priceNote = root.querySelector("[data-price-note]");
+    const hasNumericPrice = items.some((item) => parsePrice(item.price) !== null);
+    if (priceInput) {
+      priceInput.disabled = !hasNumericPrice;
+      if (!hasNumericPrice) priceInput.value = "";
+    }
+    if (priceNote) priceNote.hidden = hasNumericPrice;
     const zone = (root.querySelector("[data-filter-zone]")?.value || "").toLowerCase();
     const checkIn = root.querySelector("[data-filter-in]")?.value || "";
     const checkOut = root.querySelector("[data-filter-out]")?.value || "";
@@ -197,7 +235,7 @@
       if (kind === "stay" && checkIn && checkOut && overlaps(checkIn, checkOut, meta.unavailableDates || [])) hide = true;
       if (maxPrice) {
         const price = parsePrice(meta.price);
-        if (price !== null && price > maxPrice) hide = true;
+        if (price === null || price > maxPrice) hide = true;
       }
       if (query) {
         const hay = [meta.title, meta.zone, meta.description, card.textContent].join(" ").toLowerCase();
@@ -228,12 +266,46 @@
         priceEl.textContent = meta.price ? meta.price : "";
       }
       card.classList.toggle("is-published", Boolean(meta.published && meta.listingHref));
-      if (meta.heroPhoto) {
-        const photo = card.querySelector(".directorio__card-photo");
-        if (photo) photo.style.backgroundImage = "url('" + meta.heroPhoto + "')";
+      const photo = card.querySelector(".directorio__card-photo");
+      if (photo && meta.heroPhoto) {
+        let img = photo.querySelector("img");
+        if (!img) {
+          img = document.createElement("img");
+          photo.appendChild(img);
+        }
+        img.src = meta.heroPhoto;
+        img.alt = meta.title || card.querySelector(".directorio__card-title")?.textContent || "";
       }
+      // Card access - keyboard and a single listing link for published stays.
+      card.tabIndex = 0;
+      card.setAttribute("role", meta.published && meta.listingHref ? "link" : "button");
+      card.setAttribute(
+        "aria-label",
+        (meta.published && meta.listingHref ? "Ver alojamiento " : "Abrir ficha de ") +
+          (meta.title || card.querySelector(".directorio__card-title")?.textContent || ""),
+      );
+      card.onkeydown = (event) => {
+        if (event.target !== card) return;
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        card.click();
+      };
       if (meta.published && meta.listingHref) {
+        card.setAttribute("data-listing-href", meta.listingHref);
         card.style.cursor = "pointer";
+        const actions = card.querySelector(".directorio__card-actions");
+        if (actions && !actions.querySelector("[data-listing-link]")) {
+          const link = document.createElement("a");
+          link.className = "directorio__btn directorio__btn--listing";
+          link.href = meta.listingHref;
+          link.setAttribute("data-listing-link", "1");
+          link.setAttribute("data-stop", "1");
+          link.textContent = "Ver alojamiento";
+          actions.insertBefore(link, actions.firstChild);
+        }
+        actions?.querySelectorAll("a").forEach((anchor) => {
+          if (anchor.textContent.trim() === "Ver ficha") anchor.remove();
+        });
         card.onclick = (event) => {
           if (event.target.closest("[data-stop]")) return;
           event.preventDefault();
@@ -241,9 +313,64 @@
           location.href = meta.listingHref;
         };
       } else {
+        card.removeAttribute("data-listing-href");
         card.onclick = null;
       }
     });
+    syncVisibleDirectory(root, kind);
+  }
+
+  // Visible set - keep the count, empty state, and map pins aligned with the cards.
+  function syncVisibleDirectory(root, kind) {
+    const list = root.querySelector("[data-list]");
+    if (!list) return;
+    const cards = Array.from(list.querySelectorAll(".directorio__card"));
+    const visible = cards.filter((card) => card.style.display !== "none");
+    let status = list.querySelector("[data-directory-status]");
+    if (!status) {
+      status = document.createElement("p");
+      status.setAttribute("data-directory-status", "1");
+      list.insertBefore(status, list.firstChild);
+    }
+    if (!cards.length) {
+      status.hidden = true;
+    } else if (!visible.length) {
+      status.hidden = false;
+      status.className = "directorio__empty";
+      status.textContent =
+        kind === "stay"
+          ? "Ningún alojamiento coincide con estos filtros. Probá limpiarlos o cambiar la búsqueda."
+          : "Ningún resultado coincide con estos filtros. Probá cambiar la búsqueda.";
+    } else {
+      status.hidden = false;
+      status.className = "directorio__count";
+      const noun = kind === "stay" ? (visible.length === 1 ? "alojamiento" : "alojamientos") : "resultados";
+      status.textContent = visible.length + " " + noun;
+    }
+    const count = root.querySelector("[data-filter-count]");
+    if (count) {
+      const active = countActiveFilters(root);
+      count.textContent = active ? "(" + active + ")" : "";
+    }
+    root.dispatchEvent(
+      new CustomEvent("directorio:visible", {
+        detail: { ids: visible.map((card) => card.getAttribute("data-id")) },
+      }),
+    );
+  }
+
+  // Active stay filters - badge the disclosure so hidden choices stay visible.
+  function countActiveFilters(root) {
+    let active = 0;
+    root.querySelectorAll(".directorio__more input, .directorio__more select").forEach((field) => {
+      if (field.disabled) return;
+      if (field.type === "checkbox") {
+        if (field.checked) active += 1;
+      } else if (String(field.value || "").trim()) {
+        active += 1;
+      }
+    });
+    return active;
   }
 
   function overlaps(checkIn, checkOut, blocked) {
