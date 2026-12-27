@@ -278,12 +278,13 @@
         img.src = meta.heroPhoto;
         img.alt = meta.title || card.querySelector(".directorio__card-title")?.textContent || "";
       }
-      // Card access - keyboard and a single listing link for published stays.
+      // Card access - keyboard and a single listing link for published fichas.
+      const listingLabel = kind === "stay" ? "Ver alojamiento" : "Ver ficha";
       card.tabIndex = 0;
       card.setAttribute("role", meta.published && meta.listingHref ? "link" : "button");
       card.setAttribute(
         "aria-label",
-        (meta.published && meta.listingHref ? "Ver alojamiento " : "Abrir ficha de ") +
+        (meta.published && meta.listingHref ? listingLabel + " " : "Abrir ficha de ") +
           (meta.title || card.querySelector(".directorio__card-title")?.textContent || ""),
       );
       card.onkeydown = (event) => {
@@ -302,11 +303,11 @@
           link.href = meta.listingHref;
           link.setAttribute("data-listing-link", "1");
           link.setAttribute("data-stop", "1");
-          link.textContent = "Ver alojamiento";
+          link.textContent = listingLabel;
           actions.insertBefore(link, actions.firstChild);
         }
         actions?.querySelectorAll("a").forEach((anchor) => {
-          if (anchor.textContent.trim() === "Ver ficha") anchor.remove();
+          if (kind === "stay" && anchor.textContent.trim() === "Ver ficha") anchor.remove();
         });
         card.onclick = (event) => {
           if (event.target.closest("[data-stop]")) return;

@@ -387,6 +387,7 @@ def main() -> None:
 
     os.chdir(ROOT)
     httpd = ThreadingHTTPServer((HOST, PORT), BackupHandler)
+    httpd.request_queue_size = 64
     url = f"http://{HOST}:{PORT}/"
     print(f"Backup local en {url}", flush=True)
     print("Ctrl+C para detener.", flush=True)
