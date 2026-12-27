@@ -3,7 +3,7 @@
 > **Idioma:** Español (pedagógico).  
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
-**Última actualización:** 2026-12-22  
+**Última actualización:** 2026-12-25  
 **Change relacionado:** `openspec/changes/provider-portal/` (implementación local v1; falta proyecto vivo de Supabase/Cloudflare)
 
 ---
@@ -18,7 +18,7 @@ Se implementó el portal de prestadores y las fichas públicas **en local**, sin
 Visitante
   → directorios en mirror/ (alojamientos, gastronomía, servicios, guías)
     → si la ficha está publicada, abre /prestadores/<slug>/
-      → plantilla única: hero, anfitrión, comodidades, recorrido, precio aprox., cupón, consulta
+      → plantilla única: mosaico de fotos, anfitrión, comodidades con icono, recorrido, mapa, precio aprox., cupón, consulta
 
 Prestador / Turismo
   → /portal/ o /admin/
@@ -74,3 +74,4 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-22 | enriquecimiento portal | Decisiones de roles, alta de cuentas, micrositio, publicación inmediata |
 | 2026-12-22 | provider-portal (plan) | Alcance cerrado |
 | 2026-12-22 | provider-portal (implementación local) | Portal, fichas, seed 61, tests, demo sin Supabase |
+| 2026-12-25 | fichas públicas | Las micrositios de prestadores pasan a una página tipo marketplace: mosaico, columna de consulta, comodidades con icono, mapa y anfitrión, con marca de Turismo Epuyén |

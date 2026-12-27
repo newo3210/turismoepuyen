@@ -17,6 +17,60 @@ async function main() {
     amaikeListing.approximatePriceText = "Consultar tarifa";
     amaikeListing.amenityIds = ["wifi"];
     amaikeListing.offeringIds = ["breakfast"];
+    const extraHeroes = [
+      "/wp-content/uploads/2024/12/frente.jpg",
+      "/wp-content/uploads/2024/12/living-1.jpg",
+      "/wp-content/uploads/2024/12/interior-1.jpg",
+      "/wp-content/uploads/2024/12/habitacion-con-bano-3.jpg",
+    ];
+    extraHeroes.forEach((path, index) => {
+      state.photos.push({
+        id: `pho_${amaikeListing.id}_hero_${index + 2}`,
+        listingId: amaikeListing.id,
+        path,
+        sort: index + 2,
+        kind: "hero",
+        heroRank: index + 2,
+        sectorId: null,
+        promoText: null,
+      });
+    });
+    const demoSectors = [
+      {
+        id: `sec_${amaikeListing.id}_living`,
+        sectorType: "living",
+        label: "Living",
+        bedNote: "Sofá y estar",
+        photo: "/wp-content/uploads/2024/12/living-1.jpg",
+      },
+      {
+        id: `sec_${amaikeListing.id}_bedroom`,
+        sectorType: "bedroom",
+        label: "Dormitorio",
+        bedNote: "1 cama matrimonial",
+        photo: "/wp-content/uploads/2024/12/habitacion-con-bano-3.jpg",
+      },
+    ];
+    demoSectors.forEach((sector, index) => {
+      state.sectors.push({
+        id: sector.id,
+        listingId: amaikeListing.id,
+        sectorType: sector.sectorType,
+        label: sector.label,
+        bedNote: sector.bedNote,
+        sort: index + 1,
+      });
+      state.photos.push({
+        id: `pho_${sector.id}`,
+        listingId: amaikeListing.id,
+        path: sector.photo,
+        sort: index + 1,
+        kind: "sector",
+        heroRank: null,
+        sectorId: sector.id,
+        promoText: null,
+      });
+    });
     state.coupons.push({
       id: "cpn_amaike_demo",
       providerId: amaike.id,

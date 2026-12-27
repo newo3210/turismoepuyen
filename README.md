@@ -58,6 +58,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-25 — Rediseñamos las fichas públicas de prestadores con mosaico de fotos, consulta fija, comodidades, mapa y anfitrión.
 - mariano: 2026-12-25 — Documentamos en `design.md` el diseño de los micrositios a partir de una ficha de alojamiento en Epuyén.
 - mariano: 2026-12-25 — Conectamos el portal al proyecto Supabase TurismoEpuyen, con padrón sembrado, login real y fichas compartidas entre navegadores.
 - mariano: 2026-12-22 — Cerramos set-password sin sesión admin, el bloqueo HTTP de cuentas deshabilitadas, la búsqueda por descripción viva, el canje admin y los filtros de comodidades.
