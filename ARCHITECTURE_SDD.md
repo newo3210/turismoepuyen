@@ -3,7 +3,7 @@
 > **Language:** English (technical contract).  
 > **Location:** repository root `ARCHITECTURE_SDD.md`.
 
-**Last updated:** 2026-12-25  
+**Last updated:** 2026-12-27  
 **Related OpenSpec change:** `openspec/changes/provider-activity-rank/` (local demo; live Supabase/Cloudflare not provisioned)
 
 ---
@@ -54,6 +54,8 @@ python serve.py
   → mirror/ for public pages
   → portal/public for /portal, /admin, /prestadores, /portal-data
 ```
+
+GitHub Pages preview (`scripts/prepare_pages.py`) copies `mirror/`, writes a static `prestadores/<slug>/index.html` for each listings-index slug, and ships `data/portal-seed.json` so listing pages can boot without `serve.py`.
 
 ## 4. API routes
 
@@ -114,4 +116,5 @@ Not applicable. No photo classification.
 | 2026-11-27 | Initial archaeology after SDD bootstrap | _(bootstrap)_ |
 | 2026-12-22 | Documented planned provider portal | `provider-portal` |
 | 2026-12-22 | Implemented local portal, listings, seed, SQL, and directory bridge | `provider-portal` |
+| 2026-12-27 | GitHub Pages preview serves static listing shells and a public seed copy | `provider-portal` |
 | 2026-12-25 | Ranked public directories by microsite activity, sign-in, and contacts | `provider-activity-rank` |

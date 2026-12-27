@@ -4,6 +4,21 @@
   const section = document.getElementById("guias-listado");
   if (!section) return;
 
+  // Pages base - project GitHub Pages serves this preview under /turismoepuyen.
+  function siteBase() {
+    const path = location.pathname || "/";
+    if (path === "/turismoepuyen" || path.indexOf("/turismoepuyen/") === 0) return "/turismoepuyen";
+    return "";
+  }
+
+  // Listing URL - keep an already prefixed Pages path from being doubled.
+  function listingHrefFor(slug) {
+    const href = ["/prestadores", slug, ""].join("/");
+    const base = siteBase();
+    if (!base || href.indexOf(base + "/") === 0) return href;
+    return base + href;
+  }
+
   const box = document.createElement("div");
   box.className = "directorio__portal-filters";
   box.innerHTML =
@@ -44,7 +59,7 @@
           description: listing.description || item.description,
           zone: listing.zone || item.zone,
           amenityIds: listing.amenityIds || item.amenityIds,
-          listingHref: published ? "/prestadores/" + provider.slug + "/" : null,
+          listingHref: published ? item.listingHref || listingHrefFor(provider.slug) : null,
         };
       });
     } catch {

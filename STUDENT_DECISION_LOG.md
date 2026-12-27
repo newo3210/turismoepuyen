@@ -3,7 +3,7 @@
 > **Idioma:** Español (pedagógico).  
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
-**Última actualización:** 2026-12-25  
+**Última actualización:** 2026-12-27  
 **Change relacionado:** `openspec/changes/provider-activity-rank/` (orden por actividad del micrositio; el portal local sigue sin Supabase vivo)
 
 ---
@@ -71,6 +71,7 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | Major (ops) | Dominio Cloudflare TBD | Hay `_redirects` y notas; falta DNS municipal |
 | Minor | Hash de demo local es SHA-256 | Suficiente para demo; Auth de Supabase reemplaza esto en prod |
 | Suggestion | GitHub Pages sigue publicando sobre todo `mirror/` | El merge Cloudflare debe copiar también `portal/public` |
+| Fixed | En Pages, pulsar un alojamiento iba a `/prestadores/<slug>/` y devolvía 404 | El preview ahora publica un HTML estático por slug y el seed público en `mirror/data/portal-seed.json` |
 
 ## 7. Historial de entradas
 
@@ -81,3 +82,4 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-22 | provider-portal (plan) | Alcance cerrado |
 | 2026-12-22 | provider-portal (implementación local) | Portal, fichas, seed 61, tests, demo sin Supabase |
 | 2026-12-25 | provider-activity-rank | Los directorios se ordenan por uso del micrositio, ingreso y contactos |
+| 2026-12-27 | preview GitHub Pages | Fichas estáticas `/prestadores/<slug>/` para que el directorio no dé 404 |

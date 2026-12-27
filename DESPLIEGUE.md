@@ -16,7 +16,7 @@ Plan v1:
 
 Hasta tener dominio y proyecto Pages, usar preview local con `python serve.py`.
 
-La carpeta histórica a publicar por FTP sigue siendo `mirror/` para el espejo. El portal agrega rutas nuevas; no alcanza con subir solo el HTML viejo si se quiere login y fichas.
+La carpeta histórica a publicar por FTP sigue siendo `mirror/` para el espejo. El portal agrega rutas nuevas; no alcanza con subir solo el HTML viejo si se quiere login y fichas. Las fichas públicas de preview viven en `mirror/prestadores/<slug>/` y el seed estático en `mirror/data/portal-seed.json`.
 
 ## Referencias
 

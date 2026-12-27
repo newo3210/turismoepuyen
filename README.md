@@ -55,6 +55,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-27 — Las fichas de alojamientos y demás prestadores abren en GitHub Pages, sin 404, y el preview ya no rompe el JavaScript del portal.
 - mariano: 2026-12-25 — Corregimos el orden de guías para que no use la ficha de servicio del mismo nombre, registramos los clics del panel de detalle y marcamos como actualización la confirmación de una estadía.
 - mariano: 2026-12-25 — Los directorios se ordenan por actividad del micrositio: actualización, último ingreso y contactos, incluidos clics de WhatsApp, teléfono y email.
 - mariano: 2026-12-25 — Aprobamos el plan de orden por actividad: los cuatro directorios, y los contactos suman consultas más clics de WhatsApp, teléfono y email.

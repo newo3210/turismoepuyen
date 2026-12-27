@@ -105,6 +105,7 @@ Business rules live in services + Postgres constraints/RPCs, not in HTML.
 ### 10. Hosting / domain
 - New domain TBD; DNS on Cloudflare
 - Paths: `/`, `/portal/`, `/admin/`, `/prestadores/<slug>/`
+- GitHub Pages preview has no SPA fallback: `prepare_pages.py` emits one static listing shell per slug and a public seed copy under the project base `/turismoepuyen`.
 
 ## Risks / Trade-offs
 

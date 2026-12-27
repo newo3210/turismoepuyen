@@ -19880,6 +19880,35 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }).sort((a, b) => b.rankScore - a.rankScore || a.title.localeCompare(b.title) || a.slug.localeCompare(b.slug));
   }
 
+  // src/presentation/site-path.ts
+  var PAGES_BASE = "/turismoepuyen";
+  function siteBase(pathname) {
+    if (pathname === PAGES_BASE || pathname.startsWith(PAGES_BASE + "/")) return PAGES_BASE;
+    return "";
+  }
+  function withBase(path, pathname) {
+    if (!path.startsWith("/") || path.startsWith("//")) return path;
+    const base = siteBase(pathname);
+    if (!base) return path;
+    if (path === base || path.startsWith(base + "/")) return path;
+    return base + path;
+  }
+  function seedJsonCandidates(pathname) {
+    return [withBase("/portal-data/seed.json", pathname), withBase("/data/portal-seed.json", pathname)];
+  }
+  function currentPathname() {
+    return typeof location === "undefined" ? "/" : location.pathname;
+  }
+
+  // src/presentation/seed-fetch.ts
+  async function fetchPublicSeed() {
+    for (const url2 of seedJsonCandidates(currentPathname())) {
+      const response = await fetch(url2);
+      if (response.ok) return await response.json();
+    }
+    throw new Error("No se pudo cargar el padr\xF3n local");
+  }
+
   // src/presentation/browser-store.ts
   var STORAGE_KEY = "turismo-epuyen-portal-state-v2";
 
@@ -19925,9 +19954,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     const cached2 = localStorage.getItem(STORAGE_KEY);
     if (cached2) return normalizePortalState(JSON.parse(cached2));
     try {
-      const response = await fetch("/portal-data/seed.json");
-      if (!response.ok) return null;
-      const state = normalizePortalState(await response.json());
+      const state = normalizePortalState(await fetchPublicSeed());
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       return state;
     } catch {
@@ -20009,7 +20036,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return scores;
   }
   async function bootDirectoryRank() {
-    const indexResponse = await fetch("/data/listings-index.json");
+    const indexResponse = await fetch(withBase("/data/listings-index.json", currentPathname()));
     const index = indexResponse.ok ? await indexResponse.json() : { items: [] };
     const items = index.items || [];
     let applying = false;

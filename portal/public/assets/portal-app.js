@@ -23328,6 +23328,41 @@ ${body}`;
     return value;
   }
 
+  // src/presentation/site-path.ts
+  var PAGES_BASE = "/turismoepuyen";
+  function siteBase(pathname) {
+    if (pathname === PAGES_BASE || pathname.startsWith(PAGES_BASE + "/")) return PAGES_BASE;
+    return "";
+  }
+  function withBase(path, pathname) {
+    if (!path.startsWith("/") || path.startsWith("//")) return path;
+    const base = siteBase(pathname);
+    if (!base) return path;
+    if (path === base || path.startsWith(base + "/")) return path;
+    return base + path;
+  }
+  function listingSlugFromPath(pathname) {
+    const parts = pathname.split("/").filter(Boolean);
+    const index = parts.indexOf("prestadores");
+    if (index < 0) return "";
+    return parts[index + 1] || "";
+  }
+  function seedJsonCandidates(pathname) {
+    return [withBase("/portal-data/seed.json", pathname), withBase("/data/portal-seed.json", pathname)];
+  }
+  function currentPathname() {
+    return typeof location === "undefined" ? "/" : location.pathname;
+  }
+
+  // src/presentation/seed-fetch.ts
+  async function fetchPublicSeed() {
+    for (const url2 of seedJsonCandidates(currentPathname())) {
+      const response = await fetch(url2);
+      if (response.ok) return await response.json();
+    }
+    throw new Error("No se pudo cargar el padr\xF3n local");
+  }
+
   // src/presentation/browser-store.ts
   var STORAGE_KEY = "turismo-epuyen-portal-state-v2";
   var SESSION_KEY = "turismo-epuyen-portal-session";
@@ -23339,9 +23374,7 @@ ${body}`;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(publicBrowserState(state2)));
       return new MemoryPortalRepository(state2);
     }
-    const response = await fetch("/portal-data/seed.json");
-    if (!response.ok) throw new Error("No se pudo cargar el padr\xF3n local");
-    const state = normalizePortalState(await response.json());
+    const state = normalizePortalState(await fetchPublicSeed());
     hydrateProfiles(state);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(publicBrowserState(state)));
     return new MemoryPortalRepository(state);
@@ -23693,10 +23726,11 @@ ${body}`;
   async function renderListing(app) {
     const root = document.getElementById("app");
     if (!root) return;
-    const slug = location.pathname.split("/").filter(Boolean)[1] || "";
+    const slug = listingSlugFromPath(location.pathname);
     const listing = await app.listings.getPublicBySlug(slug);
+    const homeHref = withBase("/", currentPathname());
     if (!listing) {
-      root.innerHTML = `<main class="listing"><p>Esta ficha no est\xE1 disponible.</p><p><a href="/">Volver</a></p></main>`;
+      root.innerHTML = `<main class="listing"><p>Esta ficha no est\xE1 disponible.</p><p><a href="${homeHref}">Volver</a></p></main>`;
       return;
     }
     const heroes = listing.photos.filter((photo) => photo.kind === "hero").sort((a, b) => (a.heroRank ?? 9) - (b.heroRank ?? 9));
@@ -23706,18 +23740,18 @@ ${body}`;
     const paint = (confirmation = "") => {
       root.innerHTML = `
       <article class="listing">
-        <p class="listing__kicker"><a href="/">Turismo Epuy\xE9n</a></p>
+        <p class="listing__kicker"><a href="${homeHref}">Turismo Epuy\xE9n</a></p>
         <h1>${escapeHtml(listing.title)}</h1>
         <p class="listing__meta">${escapeHtml(listing.zone)} ${listing.address ? "\xB7 " + escapeHtml(listing.address) : ""}</p>
         <div class="listing__hero">
           ${heroes.map(
-        (photo, index) => `<figure class="${index === 0 ? "is-primary" : ""}"><img src="${escapeHtml(photo.path)}" alt=""></figure>`
+        (photo, index) => `<figure class="${index === 0 ? "is-primary" : ""}"><img src="${escapeHtml(withBase(photo.path, currentPathname()))}" alt=""></figure>`
       ).join("")}
         </div>
         <div class="listing__grid">
           <div>
             <section class="listing__host">
-              <img class="listing__avatar" src="${escapeHtml(listing.hostAvatarUrl || listing.hostAvatarPath || heroes[0]?.path || "")}" alt="">
+              <img class="listing__avatar" src="${escapeHtml(withBase(listing.hostAvatarUrl || listing.hostAvatarPath || heroes[0]?.path || "", currentPathname()))}" alt="">
               <div><strong>${escapeHtml(listing.hostName)}</strong><p>Anfitri\xF3n en Epuy\xE9n</p></div>
             </section>
             ${isStay ? `<p>${listing.maxGuests ?? "-"} hu\xE9spedes \xB7 ${listing.bedroomCount ?? "-"} dorm. \xB7 ${bedsLabel(listing.beds)} \xB7 ${listing.bathroomCount ?? "-"} ba\xF1os \xB7 ${escapeHtml(labelOf(PROPERTY_TYPES, listing.propertyType))}</p>
@@ -23731,11 +23765,11 @@ ${body}`;
               ${listing.sectors.length ? listing.sectors.map(
         (sector) => `<div class="listing__tour"><h3>${escapeHtml(sector.label)}</h3>
                         ${sector.bedNote ? `<p>${escapeHtml(sector.bedNote)}</p>` : ""}
-                        <div class="listing__tour-photos">${sector.photos.map((photo) => `<img src="${escapeHtml(photo.path)}" alt="">`).join("")}</div></div>`
+                        <div class="listing__tour-photos">${sector.photos.map((photo) => `<img src="${escapeHtml(withBase(photo.path, currentPathname()))}" alt="">`).join("")}</div></div>`
       ).join("") : "<p>Todav\xEDa no hay fotos de ambientes.</p>"}
             </section>
             ${banners.map(
-        (banner) => `<aside class="listing__banner"><img src="${escapeHtml(banner.path)}" alt=""><p>${escapeHtml(banner.promoText || "Promoci\xF3n")}</p></aside>`
+        (banner) => `<aside class="listing__banner"><img src="${escapeHtml(withBase(banner.path, currentPathname()))}" alt=""><p>${escapeHtml(banner.promoText || "Promoci\xF3n")}</p></aside>`
       ).join("")}
             ${listing.lat && listing.lng ? `<p><a href="https://www.openstreetmap.org/?mlat=${listing.lat}&mlon=${listing.lng}" target="_blank" rel="noopener">Ver mapa</a></p>` : ""}
           </div>
@@ -23816,7 +23850,7 @@ ${body}`;
     const unpublishedNote = listing.publishStatus !== "published" ? `<p class="portal-hint">La ficha est\xE1 despublicada. Guardar no la vuelve a publicar; Turismo debe republicarla.</p>` : "";
     root.innerHTML = `
     <header class="portal-top"><h1>Editor de ficha</h1>
-      <a href="/prestadores/${escapeHtml(provider.slug)}/" target="_blank">Ver ficha</a>
+      <a href="${withBase(`/prestadores/${escapeHtml(provider.slug)}/`, currentPathname())}" target="_blank">Ver ficha</a>
       <button type="button" data-logout>Salir</button>
     </header>
     ${unpublishedNote}
