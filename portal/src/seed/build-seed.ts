@@ -51,6 +51,7 @@ export function buildSeedState(repoRoot: string): PortalState {
     mustChangePassword: false,
     displayName: "Dirección de Turismo",
     providerId: null,
+    lastConnectedAt: null,
   });
 
   stays.forEach((item) => addProvider(state, item, "stay"));
@@ -130,6 +131,7 @@ function addProvider(state: PortalState, item: DirectoryItem, rubro: Rubro) {
     mustChangePassword: true,
     displayName: item.name,
     providerId,
+    lastConnectedAt: null,
   });
   const provider: Provider = {
     id: providerId,

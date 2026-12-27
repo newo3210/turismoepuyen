@@ -1,5 +1,5 @@
 import type { PortalState } from "../contracts/types";
-import { emptyState, type PortalRepository } from "./portal-repository";
+import { emptyState, normalizePortalState, type PortalRepository } from "./portal-repository";
 
 // In-memory adapter - unit tests and browser demo clone this snapshot.
 export class MemoryPortalRepository implements PortalRepository {
@@ -7,14 +7,14 @@ export class MemoryPortalRepository implements PortalRepository {
   private state: PortalState;
 
   constructor(initial?: PortalState) {
-    this.state = structuredClone(initial ?? emptyState());
+    this.state = normalizePortalState(structuredClone(initial ?? emptyState()));
   }
 
   async load(): Promise<PortalState> {
-    return structuredClone(this.state);
+    return normalizePortalState(structuredClone(this.state));
   }
 
   async save(state: PortalState): Promise<void> {
-    this.state = structuredClone(state);
+    this.state = normalizePortalState(structuredClone(state));
   }
 }

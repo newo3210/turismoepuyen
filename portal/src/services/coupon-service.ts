@@ -3,6 +3,7 @@ import type { Coupon } from "../contracts/types";
 import { newCouponCode, newId } from "../lib/ids";
 import { couponQrPayload, couponQrSvg } from "../lib/qr";
 import type { PortalRepository } from "../repositories/portal-repository";
+import { stampContentUpdated } from "./ranking-service";
 import { requireOwner, requireReadyProfile } from "./session";
 
 // Coupon service - editor, clip without stock change, unique use, redeem.
@@ -26,6 +27,9 @@ export class CouponService {
     if (!listing) throw new Error("Listing not found");
     let coupon = parsed.id ? state.coupons.find((row) => row.id === parsed.id) : undefined;
     if (coupon && coupon.providerId !== providerId) throw new Error("Ownership forbidden");
+    const before = coupon
+      ? JSON.stringify({ title: coupon.title, conditions: coupon.conditions, expiresAt: coupon.expiresAt, stock: coupon.stock })
+      : null;
     if (!coupon) {
       coupon = {
         id: newId("cpn"),
@@ -43,6 +47,13 @@ export class CouponService {
       coupon.expiresAt = parsed.expiresAt;
       coupon.stock = parsed.stock;
     }
+    const after = JSON.stringify({
+      title: coupon.title,
+      conditions: coupon.conditions,
+      expiresAt: coupon.expiresAt,
+      stock: coupon.stock,
+    });
+    if (before !== after) stampContentUpdated(state, providerId);
     await this.repo.save(state);
     return coupon;
   }

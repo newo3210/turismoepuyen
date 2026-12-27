@@ -8,6 +8,7 @@ import { listingUpdateSchema, photoAddSchema, sectorSchema } from "../contracts/
 import type { Listing, ListingPhoto, PortalState, Rubro } from "../contracts/types";
 import { newId } from "../lib/ids";
 import type { PortalRepository } from "../repositories/portal-repository";
+import { stampContentUpdated } from "./ranking-service";
 import { requireOwner, requireReadyProfile } from "./session";
 
 // Listing service - editor saves, photo caps, public tour, immediate publish.
@@ -30,6 +31,7 @@ export class ListingService {
     this.assertCatalogIds(parsed.amenityIds ?? [], parsed.rubro);
     this.assertCatalogIds(parsed.offeringIds ?? [], parsed.rubro);
     const listing = this.mustListing(state, providerId);
+    const before = listingSnapshot(state, listing.id);
     listing.title = parsed.title;
     listing.description = parsed.description ?? listing.description;
     listing.hostName = parsed.hostName ?? listing.hostName;
@@ -80,6 +82,7 @@ export class ListingService {
         });
       }
     }
+    if (listingSnapshot(state, listing.id) !== before) stampContentUpdated(state, providerId);
     await this.repo.save(state);
     return listing;
   }
@@ -100,6 +103,7 @@ export class ListingService {
       sort: existing.length + 1,
     };
     state.sectors.push(sector);
+    stampContentUpdated(state, providerId);
     await this.repo.save(state);
     return sector;
   }
@@ -132,6 +136,7 @@ export class ListingService {
       promoText: parsed.promoText ?? null,
     };
     state.photos.push(photo);
+    stampContentUpdated(state, providerId);
     await this.repo.save(state);
     return photo;
   }
@@ -142,7 +147,10 @@ export class ListingService {
     const listing = this.mustListing(state, providerId);
     const photo = state.photos.find((row) => row.id === photoId && row.listingId === listing.id);
     if (!photo) throw new Error("Photo not found");
-    photo.path = path;
+    if (photo.path !== path) {
+      photo.path = path;
+      stampContentUpdated(state, providerId);
+    }
     await this.repo.save(state);
     return photo;
   }
@@ -153,7 +161,10 @@ export class ListingService {
     const listing = this.mustListing(state, providerId);
     const photo = state.photos.find((row) => row.id === photoId && row.listingId === listing.id);
     if (!photo) throw new Error("Photo not found");
-    photo.promoText = promoText;
+    if (photo.promoText !== promoText) {
+      photo.promoText = promoText;
+      stampContentUpdated(state, providerId);
+    }
     await this.repo.save(state);
     return photo;
   }
@@ -164,7 +175,10 @@ export class ListingService {
     const listing = this.mustListing(state, providerId);
     const sector = state.sectors.find((row) => row.id === sectorId && row.listingId === listing.id);
     if (!sector) throw new Error("Sector not found");
-    sector.bedNote = bedNote;
+    if (sector.bedNote !== bedNote) {
+      sector.bedNote = bedNote;
+      stampContentUpdated(state, providerId);
+    }
     await this.repo.save(state);
     return sector;
   }
@@ -177,6 +191,7 @@ export class ListingService {
     if (input.url && !input.url.startsWith("https://")) throw new Error("Avatar URL must be https");
     listing.hostAvatarPath = input.path ?? null;
     listing.hostAvatarUrl = input.url ?? null;
+    stampContentUpdated(state, providerId);
     await this.repo.save(state);
     return listing;
   }
@@ -242,6 +257,15 @@ export class ListingService {
       if (!item || !item.rubros.includes(rubro)) throw new Error(`Unknown catalog id: ${id}`);
     }
   }
+}
+
+// Listing snapshot - compare public content without the activity timestamp.
+function listingSnapshot(state: PortalState, listingId: string): string {
+  const listing = state.listings.find((row) => row.id === listingId);
+  const beds = state.beds
+    .filter((row) => row.listingId === listingId)
+    .map((row) => ({ bedType: row.bedType, quantity: row.quantity, sectorId: row.sectorId }));
+  return JSON.stringify({ listing: listing ? { ...listing, contentUpdatedAt: null } : null, beds });
 }
 
 // Coupon expiry - compare calendar dates so a same-day coupon stays visible.

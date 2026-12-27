@@ -229,6 +229,7 @@ export function blankListing(providerId: string, title: string, rubro: Rubro): L
     offeringExtras: [],
     categories: [],
     publishStatus: "unpublished",
+    contentUpdatedAt: null,
   };
 }
 

@@ -406,9 +406,9 @@ function railHtml(listing: ListingViewModel, state: ListingPaintState, isStay: b
       </form>
       <div data-confirm>${state.confirmation}</div>
       <p class="listing-rail__contact">
-        ${listing.whatsapp ? `<a href="https://wa.me/${escapeHtml(listing.whatsapp)}">WhatsApp</a>` : ""}
-        ${listing.contactPhone ? `<a href="tel:${escapeHtml(listing.contactPhone)}">Teléfono</a>` : ""}
-        ${listing.contactEmail ? `<a href="mailto:${escapeHtml(listing.contactEmail)}">Email</a>` : ""}
+        ${listing.whatsapp ? `<a href="https://wa.me/${escapeHtml(listing.whatsapp)}" data-contact-channel="whatsapp">WhatsApp</a>` : ""}
+        ${listing.contactPhone ? `<a href="tel:${escapeHtml(listing.contactPhone)}" data-contact-channel="phone">Teléfono</a>` : ""}
+        ${listing.contactEmail ? `<a href="mailto:${escapeHtml(listing.contactEmail)}" data-contact-channel="email">Email</a>` : ""}
       </p>
     </aside>`;
 }

@@ -319,6 +319,14 @@ function bindListingPage(
       btn.classList.add("is-clipped");
     });
   });
+  root.querySelectorAll("[data-contact-channel]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const channel = (link as HTMLElement).dataset.contactChannel;
+      const visitorKey = localStorage.getItem("turismo-epuyen-visitor-key") || `vis_${Math.random().toString(36).slice(2, 10)}`;
+      localStorage.setItem("turismo-epuyen-visitor-key", visitorKey);
+      void app.contacts.recordClick({ slug, channel, visitorKey });
+    });
+  });
   root.querySelector("[data-inquiry]")?.addEventListener("submit", async (event) => {
     event.preventDefault();
     const form = event.target as HTMLFormElement;
@@ -389,6 +397,7 @@ async function renderEditor(app: App, token: string, root: HTMLElement) {
       <button type="button" data-logout>Salir</button>
     </header>
     ${unpublishedNote}
+    <p class="portal-hint">El orden en el directorio público sube si actualizás la ficha, ingresás al portal y recibís consultas o clics de WhatsApp, teléfono o email.</p>
     <form class="portal-card" data-save>
       <label>Título <input name="title" value="${escapeHtml(listing.title)}" required></label>
       <label>Descripción <textarea name="description">${escapeHtml(listing.description)}</textarea></label>

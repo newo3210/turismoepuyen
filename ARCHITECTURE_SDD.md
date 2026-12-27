@@ -4,7 +4,7 @@
 > **Location:** repository root `ARCHITECTURE_SDD.md`.
 
 **Last updated:** 2026-12-25  
-**Related OpenSpec change:** `openspec/changes/provider-portal/` (implemented locally; live Supabase/Cloudflare not provisioned in this session)
+**Related OpenSpec changes:** `openspec/changes/provider-portal/`, `openspec/changes/provider-activity-rank/`
 
 ---
 
@@ -24,7 +24,7 @@ Payments, tourist login, outbound mail, and third-party scraping are out of scop
 | Conceptual layer | Paths in this repo | Notes |
 |---|---|---|
 | Presentation / HTTP thin | `portal/public/**`, `portal/src/presentation/**` (`listing-view.ts` paints `/prestadores/<slug>/`), `mirror/**/*.html`, `mirror/assets/directorio*.js`, `guias-portal.js` | Thin UI; `serve.py` is local preview |
-| Application / services | `portal/src/services/` | Auth, listing publish, search, inquiries, coupons, stays, admin |
+| Application / services | `portal/src/services/` | Auth, listing publish, search, inquiries, coupons, stays, admin, activity ranking, contact clicks |
 | Infrastructure / repositories | `portal/src/repositories/` | Memory, JSON file, Supabase stub reading env vars |
 | Contracts / schemas | `portal/src/contracts/` Zod + `portal/src/catalog/listing-taxonomy.ts` | First-party catalog; no scrape |
 
@@ -34,6 +34,9 @@ Payments, tourist login, outbound mail, and third-party scraping are out of scop
 Visitor
   → mirror directory pages
     → directorio.js + listings-index.json
+      → directory-rank.js reorders cards by activity score
+      → guide cards match the guide row, not a same-titled service
+      → WhatsApp, phone, and email clicks on cards and the detail sheet are stored for ranking
       → published card opens /prestadores/<slug>/
         → listing template reads portal state (local demo) or future Supabase
 
@@ -72,9 +75,13 @@ Local paths:
 
 ## 5. Data schemas & models
 
-Portal snapshot: `profiles`, `providers`, `listings`, `listing_photos`, `listing_sectors`, `listing_beds`, `stay_unavailable_dates`, `inquiries`, `coupons`, `coupon_claims`.
+Portal snapshot: `profiles`, `providers`, `listings`, `listing_photos`, `listing_sectors`, `listing_beds`, `stay_unavailable_dates`, `inquiries`, `coupons`, `coupon_claims`, `contactClicks`.
 
-SQL: `portal/supabase/migrations/001_init.sql`, `002_rls_rpc.sql`. Unique coupon claim: `(coupon_id, email)`.
+Activity fields: `profiles.lastConnectedAt`, `listings.contentUpdatedAt`. A stay confirm that blocks new nights stamps `contentUpdatedAt`. Public `listings-index.json` exposes `rankScore` only.
+
+Directory score: `50 * contentFreshness + 25 * loginFreshness + 15 * contactSignal + 10 * completeness`. Content stays fully fresh for 7 days and reaches zero at 30 days. Login stays fully fresh for 3 days and reaches zero at 21 days. Contacts are inquiries plus WhatsApp, phone, and email clicks from the last 90 days, deduped per visitor or email per UTC day.
+
+SQL: `portal/supabase/migrations/001_init.sql`, `002_rls_rpc.sql`, `003_service_role_grants.sql`, `004_activity_rank.sql`. Unique coupon claim: `(coupon_id, email)`.
 
 Seed: 30 stays, 19 food, 8 services, 4 guides from `mirror/data/*.json` and `mirror/guias/index.html`.
 
@@ -109,3 +116,4 @@ Not applicable. No photo classification.
 | 2026-12-22 | Documented planned provider portal | `provider-portal` |
 | 2026-12-22 | Implemented local portal, listings, seed, SQL, and directory bridge | `provider-portal` |
 | 2026-12-25 | Restyled public listing microsites as a marketplace page | `provider-portal` |
+| 2026-12-25 | Ranked public directories by microsite activity, sign-in, and contacts | `provider-activity-rank` |
