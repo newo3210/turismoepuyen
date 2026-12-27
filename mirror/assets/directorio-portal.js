@@ -48,7 +48,7 @@
 
   function overlayLocalState(items) {
     try {
-      const raw = localStorage.getItem("turismo-epuyen-portal-state-v2");
+      const raw = localStorage.getItem("turismo-epuyen-portal-state-v3");
       if (!raw) return items;
       const state = JSON.parse(raw);
       return items.map((item) => {

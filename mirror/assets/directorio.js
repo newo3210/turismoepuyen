@@ -97,7 +97,7 @@ function collectCategories(items) {
 // Live listing text - apply provider saves from localStorage before search runs.
 function overlayLiveDirectoryText(items, kind) {
   try {
-    const raw = localStorage.getItem("turismo-epuyen-portal-state-v2");
+    const raw = localStorage.getItem("turismo-epuyen-portal-state-v3");
     if (!raw) return;
     const state = JSON.parse(raw);
     items.forEach((item) => {

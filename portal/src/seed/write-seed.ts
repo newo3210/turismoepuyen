@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSeedState, hashSeedPasswords } from "./build-seed";
+import { fillDemoListings, listDemoPhotos } from "./fill-demo-listings";
 import { buildListingsIndex } from "./listings-index";
 import { credentialSidecar, publicSeedPayload } from "./public-seed";
 
@@ -11,66 +12,10 @@ const repoRoot = resolve(here, "../../..");
 // Write seed artifacts - public JSON without hashes, private credentials sidecar.
 async function main() {
   const state = await hashSeedPasswords(buildSeedState(repoRoot));
+  fillDemoListings(state, listDemoPhotos(repoRoot));
   const amaike = state.providers.find((row) => row.slug === "amaike");
   const amaikeListing = amaike ? state.listings.find((row) => row.providerId === amaike.id) : undefined;
-  if (amaike && amaikeListing) {
-    amaikeListing.approximatePriceText = "Consultar tarifa";
-    amaikeListing.amenityIds = ["wifi"];
-    amaikeListing.offeringIds = ["breakfast"];
-    const extraHeroes = [
-      "/wp-content/uploads/2024/12/frente.jpg",
-      "/wp-content/uploads/2024/12/living-1.jpg",
-      "/wp-content/uploads/2024/12/interior-1.jpg",
-      "/wp-content/uploads/2024/12/habitacion-con-bano-3.jpg",
-    ];
-    extraHeroes.forEach((path, index) => {
-      state.photos.push({
-        id: `pho_${amaikeListing.id}_hero_${index + 2}`,
-        listingId: amaikeListing.id,
-        path,
-        sort: index + 2,
-        kind: "hero",
-        heroRank: index + 2,
-        sectorId: null,
-        promoText: null,
-      });
-    });
-    const demoSectors = [
-      {
-        id: `sec_${amaikeListing.id}_living`,
-        sectorType: "living",
-        label: "Living",
-        bedNote: "Sofá y estar",
-        photo: "/wp-content/uploads/2024/12/living-1.jpg",
-      },
-      {
-        id: `sec_${amaikeListing.id}_bedroom`,
-        sectorType: "bedroom",
-        label: "Dormitorio",
-        bedNote: "1 cama matrimonial",
-        photo: "/wp-content/uploads/2024/12/habitacion-con-bano-3.jpg",
-      },
-    ];
-    demoSectors.forEach((sector, index) => {
-      state.sectors.push({
-        id: sector.id,
-        listingId: amaikeListing.id,
-        sectorType: sector.sectorType,
-        label: sector.label,
-        bedNote: sector.bedNote,
-        sort: index + 1,
-      });
-      state.photos.push({
-        id: `pho_${sector.id}`,
-        listingId: amaikeListing.id,
-        path: sector.photo,
-        sort: index + 1,
-        kind: "sector",
-        heroRank: null,
-        sectorId: sector.id,
-        promoText: null,
-      });
-    });
+  if (amaike && amaikeListing && !state.coupons.some((row) => row.id === "cpn_amaike_demo")) {
     state.coupons.push({
       id: "cpn_amaike_demo",
       providerId: amaike.id,
