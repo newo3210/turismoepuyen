@@ -332,7 +332,7 @@ class BackupHandler(SimpleHTTPRequestHandler):
         if request_path.startswith("/portal-data/"):
             candidate = PORTAL_PUBLIC / "data" / request_path.removeprefix("/portal-data/")
             return candidate if candidate.is_file() else None
-        if request_path in ("/assets/portal.css", "/assets/portal-app.js"):
+        if request_path in ("/assets/portal.css", "/assets/portal-app.js", "/assets/portal-config.js"):
             candidate = PORTAL_PUBLIC / "assets" / Path(request_path).name
             return candidate if candidate.is_file() else None
         matched = next((prefix for prefix in PORTAL_PREFIXES if request_path == prefix or request_path.startswith(prefix + "/")), None)

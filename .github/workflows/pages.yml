@@ -27,7 +27,18 @@ jobs:
         with:
           python-version: "3.12"
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Compilar el portal
+        working-directory: portal
+        run: npm ci && npm run build
+
       - name: Preparar el espejo para GitHub Pages
+        env:
+          PORTAL_SUPABASE_URL: ${{ secrets.PORTAL_SUPABASE_URL }}
+          PORTAL_SUPABASE_ANON_KEY: ${{ secrets.PORTAL_SUPABASE_ANON_KEY }}
         run: python scripts/prepare_pages.py --out _site --base /turismoepuyen
 
       - uses: actions/configure-pages@v5

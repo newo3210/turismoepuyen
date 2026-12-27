@@ -32,7 +32,9 @@ python serve.py
 
 Abrir http://127.0.0.1:8080/
 
-El espejo público sigue en http://127.0.0.1:8080/. El portal local (sin Supabase) se previsualiza así:
+El espejo público sigue en http://127.0.0.1:8080/. Sin `portal/.env` el portal usa la demo local. Con `SUPABASE_URL` y `SUPABASE_ANON_KEY` en `portal/public/assets/portal-config.js`, el mismo `serve.py` habla con el proyecto vivo.
+
+El portal local (demo, sin Supabase) se previsualiza así:
 
 ```powershell
 cd portal
@@ -47,7 +49,7 @@ python serve.py
 - Admin: http://127.0.0.1:8080/admin/
 - Ficha de ejemplo: http://127.0.0.1:8080/prestadores/amaike/
 
-Demo: `turismo@local` / `AdminDemo2026!`. Prestadores: email del padrón (o `slug@local`) / `CambioDemo2026!` (obliga a cambiar la clave).
+Con `portal-config.js` vacío, la demo local usa `turismo@local` / `AdminDemo2026!` y prestadores con `CambioDemo2026!`. Con el proyecto Supabase configurado, el login es el de Auth: admin `turismo@epuyen.local`, y cada prestador entra con el email del padrón. Las claves temporales no van en el repo.
 
 ## Destacados de la home
 
@@ -55,6 +57,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-25 — Conectamos el portal al proyecto Supabase TurismoEpuyen, con padrón sembrado, login real y fichas compartidas entre navegadores.
 - mariano: 2026-12-22 — Cerramos set-password sin sesión admin, el bloqueo HTTP de cuentas deshabilitadas, la búsqueda por descripción viva, el canje admin y los filtros de comodidades.
 - mariano: 2026-12-22 — Corregimos slugs duplicados, la despublicación, hashes públicos, fichas/filtros/cupones y el QR real del portal local.
 - mariano: 2026-12-22 — Implementamos el portal de prestadores y las fichas públicas en demo local, con seed del padrón y sin Supabase vivo.

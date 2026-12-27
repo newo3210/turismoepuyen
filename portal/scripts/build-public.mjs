@@ -12,4 +12,5 @@ await build({
 });
 await copyFile("public/assets/portal.css", "../mirror/assets/portal.css");
 await copyFile("public/assets/portal-app.js", "../mirror/assets/portal-app.js");
+await copyFile("public/assets/portal-config.js", "../mirror/assets/portal-config.js");
 console.log("Built portal/public/assets/portal-app.js");

@@ -27,6 +27,10 @@ export class StayService {
     const inquiry = state.inquiries.find((row) => row.id === inquiryId && row.providerId === providerId);
     if (!inquiry) throw new Error("Inquiry not found");
     inquiry.status = decision;
+    if (decision === "confirmed" && this.repo.confirmStay) {
+      await this.repo.confirmStay(inquiryId);
+      return inquiry;
+    }
     if (decision === "confirmed" && inquiry.checkIn && inquiry.checkOut) {
       const listing = state.listings.find((row) => row.providerId === providerId);
       if (listing) {
