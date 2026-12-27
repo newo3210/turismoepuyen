@@ -62,6 +62,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-27 — Sacamos el módulo Visite Piedra Pintada de las subpáginas; queda solo en el home.
 - mariano: 2026-12-27 — Integramos en una sola línea el portal con Supabase, las fichas, la guía, el orden por actividad, el directorio de alojamientos, la demo local y los documentos de marketing. El ranking vivo usa puntajes públicos y las fichas de gastronomía y servicios dicen Ver ficha.
 - mariano: 2026-12-26 — Documentamos la integración Meta con la web, el guion de reunión Visita Epuyén y el plan OpenSpec de marketing cruzado.
 - mariano: 2026-12-25 — Cargamos fichas, fotos y actividad de prueba en todos los prestadores para ver el directorio y el orden.
