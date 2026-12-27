@@ -3,8 +3,8 @@
 > **Idioma:** Español (pedagógico).  
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
-**Última actualización:** 2026-12-22  
-**Change relacionado:** `openspec/changes/provider-portal/` (implementación local v1; falta proyecto vivo de Supabase/Cloudflare)
+**Última actualización:** 2026-12-25  
+**Change relacionado:** `openspec/changes/provider-activity-rank/` (orden por actividad del micrositio; el portal local sigue sin Supabase vivo)
 
 ---
 
@@ -17,6 +17,8 @@ Se implementó el portal de prestadores y las fichas públicas **en local**, sin
 ```text
 Visitante
   → directorios en mirror/ (alojamientos, gastronomía, servicios, guías)
+    → el orden usa la actividad del micrositio, no el nombre
+    → un clic en WhatsApp, teléfono o email cuenta como contacto
     → si la ficha está publicada, abre /prestadores/<slug>/
       → plantilla única: hero, anfitrión, comodidades, recorrido, precio aprox., cupón, consulta
 
@@ -38,7 +40,7 @@ Antes, filtros y tarjetas vivían juntos en `directorio.js`. El portal no puede 
 - Repositorios: memoria, archivo JSON, stub Supabase
 - Contratos: Zod + catálogo propio en `listing-taxonomy.ts`
 
-Así se pueden testear dueño, topes de fotos, cupón único por email, solape de fechas y filtros de dos niveles **sin red**.
+Así se pueden testear dueño, topes de fotos, cupón único por email, solape de fechas, filtros de dos niveles y el orden por actividad **sin red**. La fórmula vive en `ranking-service`; las páginas públicas solo reordenan tarjetas y registran clics. En `/guias/` la tarjeta se asocia a la cuenta de guía, aunque el mismo nombre exista como servicio. El panel de detalle del directorio también registra el clic de contacto. Confirmar una estadía que ocupa noches cuenta como actualización de disponibilidad.
 
 ## 4. Control de salida (anti-alucinación)
 
@@ -46,6 +48,8 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 - El cupón se muestra en pantalla (código + QR); no hay mailer.
 - El precio es aproximado; no hay checkout.
 - El dominio de producción sigue TBD; no se usa `turismoepuyen.com.ar`.
+- El visitante no ve el puntaje, la última conexión ni la cantidad de contactos. El índice público solo lleva `rankScore` para ordenar.
+- No hay puntaje de reseñas. El orden usa datos que el sistema puede registrar: actualización de ficha, último ingreso y contactos.
 
 ## 5. Glosario técnico (contexto de este proyecto)
 
@@ -56,6 +60,8 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | Recorte de cupón | Estado de UI; no baja stock | ficha, al lado del precio |
 | Uso de cupón | Se consume al enviar consulta con email | inquiry + claim único |
 | Demo local | Sin Supabase; seed + localStorage | `python serve.py` |
+| Orden por actividad | Puntaje por actualización, ingreso y contactos | directorios públicos |
+| Contacto contado | Consulta o clic de WhatsApp, teléfono o email | ficha y tarjeta |
 
 ## 6. Auditoría de modularidad (implementación v1)
 
@@ -74,3 +80,4 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-22 | enriquecimiento portal | Decisiones de roles, alta de cuentas, micrositio, publicación inmediata |
 | 2026-12-22 | provider-portal (plan) | Alcance cerrado |
 | 2026-12-22 | provider-portal (implementación local) | Portal, fichas, seed 61, tests, demo sin Supabase |
+| 2026-12-25 | provider-activity-rank | Los directorios se ordenan por uso del micrositio, ingreso y contactos |

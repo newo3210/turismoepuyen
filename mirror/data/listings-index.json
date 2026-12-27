@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T14:36:22.444Z",
+  "generatedAt": "2026-12-25T20:15:21.775Z",
   "items": [
     {
       "legacyId": "amaike",
@@ -35,7 +35,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/amaike/"
+      "listingHref": "/prestadores/amaike/",
+      "rankScore": 7.5
     },
     {
       "legacyId": "cabanas-paty",
@@ -67,7 +68,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/cabanas-paty/"
+      "listingHref": "/prestadores/cabanas-paty/",
+      "rankScore": 5
     },
     {
       "legacyId": "cabanas-del-epuyen",
@@ -99,7 +101,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/cabanas-del-epuyen/"
+      "listingHref": "/prestadores/cabanas-del-epuyen/",
+      "rankScore": 5
     },
     {
       "legacyId": "cabure",
@@ -131,7 +134,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/cabure/"
+      "listingHref": "/prestadores/cabure/",
+      "rankScore": 5
     },
     {
       "legacyId": "candi",
@@ -163,7 +167,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/candi/"
+      "listingHref": "/prestadores/candi/",
+      "rankScore": 5
     },
     {
       "legacyId": "carelhue",
@@ -195,7 +200,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/carelhue/"
+      "listingHref": "/prestadores/carelhue/",
+      "rankScore": 5
     },
     {
       "legacyId": "casa-de-tato",
@@ -227,7 +233,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/casa-de-tato/"
+      "listingHref": "/prestadores/casa-de-tato/",
+      "rankScore": 2.5
     },
     {
       "legacyId": "chacra-nadia",
@@ -259,7 +266,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/chacra-nadia/"
+      "listingHref": "/prestadores/chacra-nadia/",
+      "rankScore": 5
     },
     {
       "legacyId": "chacra-pura-vida",
@@ -291,7 +299,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/chacra-pura-vida/"
+      "listingHref": "/prestadores/chacra-pura-vida/",
+      "rankScore": 5
     },
     {
       "legacyId": "complejo-alojamiento-epuyen",
@@ -323,7 +332,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/complejo-alojamiento-epuyen/"
+      "listingHref": "/prestadores/complejo-alojamiento-epuyen/",
+      "rankScore": 5
     },
     {
       "legacyId": "dulces-momentos",
@@ -355,7 +365,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
-      "listingHref": "/prestadores/dulces-momentos/"
+      "listingHref": "/prestadores/dulces-momentos/",
+      "rankScore": 5
     },
     {
       "legacyId": "el-arca-de-epuyen",
@@ -387,7 +398,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/el-arca-de-epuyen/"
+      "listingHref": "/prestadores/el-arca-de-epuyen/",
+      "rankScore": 5
     },
     {
       "legacyId": "el-esquilador",
@@ -419,7 +431,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/el-esquilador/"
+      "listingHref": "/prestadores/el-esquilador/",
+      "rankScore": 5
     },
     {
       "legacyId": "el-morenito",
@@ -451,7 +464,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/05/lago-epuyen.jpg",
-      "listingHref": "/prestadores/el-morenito/"
+      "listingHref": "/prestadores/el-morenito/",
+      "rankScore": 5
     },
     {
       "legacyId": "el-refugio-de-la-abuela",
@@ -483,7 +497,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/el-refugio-de-la-abuela/"
+      "listingHref": "/prestadores/el-refugio-de-la-abuela/",
+      "rankScore": 5
     },
     {
       "legacyId": "el-refugio-del-lago",
@@ -517,7 +532,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/el-refugio-del-lago/"
+      "listingHref": "/prestadores/el-refugio-del-lago/",
+      "rankScore": 5
     },
     {
       "legacyId": "el-santy",
@@ -550,7 +566,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/05/lago-epuyen.jpg",
-      "listingHref": "/prestadores/el-santy/"
+      "listingHref": "/prestadores/el-santy/",
+      "rankScore": 5
     },
     {
       "legacyId": "el-vecino",
@@ -582,7 +599,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/el-vecino/"
+      "listingHref": "/prestadores/el-vecino/",
+      "rankScore": 5
     },
     {
       "legacyId": "kecheu",
@@ -614,7 +632,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/kecheu/"
+      "listingHref": "/prestadores/kecheu/",
+      "rankScore": 5
     },
     {
       "legacyId": "la-cordillera",
@@ -648,7 +667,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/la-cordillera/"
+      "listingHref": "/prestadores/la-cordillera/",
+      "rankScore": 5
     },
     {
       "legacyId": "la-montanesa",
@@ -680,7 +700,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/la-montanesa/"
+      "listingHref": "/prestadores/la-montanesa/",
+      "rankScore": 5
     },
     {
       "legacyId": "la-playita",
@@ -712,7 +733,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/05/lago-epuyen.jpg",
-      "listingHref": "/prestadores/la-playita/"
+      "listingHref": "/prestadores/la-playita/",
+      "rankScore": 5
     },
     {
       "legacyId": "la-plaza",
@@ -744,7 +766,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/la-plaza/"
+      "listingHref": "/prestadores/la-plaza/",
+      "rankScore": 5
     },
     {
       "legacyId": "miradas-del-lago",
@@ -776,7 +799,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
-      "listingHref": "/prestadores/miradas-del-lago/"
+      "listingHref": "/prestadores/miradas-del-lago/",
+      "rankScore": 5
     },
     {
       "legacyId": "nehemias",
@@ -808,7 +832,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/nehemias/"
+      "listingHref": "/prestadores/nehemias/",
+      "rankScore": 5
     },
     {
       "legacyId": "piuke",
@@ -840,7 +865,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/piuke/"
+      "listingHref": "/prestadores/piuke/",
+      "rankScore": 5
     },
     {
       "legacyId": "reserva-los-cauces",
@@ -872,7 +898,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/reserva-los-cauces/"
+      "listingHref": "/prestadores/reserva-los-cauces/",
+      "rankScore": 2.5
     },
     {
       "legacyId": "runan-nativo",
@@ -904,7 +931,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/runan-nativo/"
+      "listingHref": "/prestadores/runan-nativo/",
+      "rankScore": 5
     },
     {
       "legacyId": "valle-de-epuyen",
@@ -937,7 +965,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/valle-de-epuyen/"
+      "listingHref": "/prestadores/valle-de-epuyen/",
+      "rankScore": 5
     },
     {
       "legacyId": "viento-sur-cabana",
@@ -969,7 +998,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/alojamientos.jpeg",
-      "listingHref": "/prestadores/viento-sur-cabana/"
+      "listingHref": "/prestadores/viento-sur-cabana/",
+      "rankScore": 5
     },
     {
       "legacyId": "3-halcones",
@@ -1002,7 +1032,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/3-halcones/"
+      "listingHref": "/prestadores/3-halcones/",
+      "rankScore": 5
     },
     {
       "legacyId": "alfajores-epuyen",
@@ -1034,7 +1065,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/alfajores-epuyen/"
+      "listingHref": "/prestadores/alfajores-epuyen/",
+      "rankScore": 5
     },
     {
       "legacyId": "alma-gaucha",
@@ -1066,7 +1098,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/alma-gaucha/"
+      "listingHref": "/prestadores/alma-gaucha/",
+      "rankScore": 2.5
     },
     {
       "legacyId": "antu-quillen",
@@ -1099,7 +1132,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/antu-quillen/"
+      "listingHref": "/prestadores/antu-quillen/",
+      "rankScore": 2.5
     },
     {
       "legacyId": "dni-bebidas",
@@ -1131,7 +1165,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/dni-bebidas/"
+      "listingHref": "/prestadores/dni-bebidas/",
+      "rankScore": 5
     },
     {
       "legacyId": "dulces-momentos",
@@ -1165,7 +1200,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/dulces-momentos-food/"
+      "listingHref": "/prestadores/dulces-momentos-food/",
+      "rankScore": 5
     },
     {
       "legacyId": "edu",
@@ -1197,7 +1233,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/edu/"
+      "listingHref": "/prestadores/edu/",
+      "rankScore": 5
     },
     {
       "legacyId": "el-cafe-de-las-chicas",
@@ -1229,7 +1266,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/el-cafe-de-las-chicas/"
+      "listingHref": "/prestadores/el-cafe-de-las-chicas/",
+      "rankScore": 5
     },
     {
       "legacyId": "el-montanes",
@@ -1262,7 +1300,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/el-montanes/"
+      "listingHref": "/prestadores/el-montanes/",
+      "rankScore": 5
     },
     {
       "legacyId": "el-quincho-del-lago",
@@ -1294,7 +1333,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
-      "listingHref": "/prestadores/el-quincho-del-lago/"
+      "listingHref": "/prestadores/el-quincho-del-lago/",
+      "rankScore": 5
     },
     {
       "legacyId": "hop",
@@ -1327,7 +1367,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
-      "listingHref": "/prestadores/hop/"
+      "listingHref": "/prestadores/hop/",
+      "rankScore": 5
     },
     {
       "legacyId": "la-posada-de-ankaris",
@@ -1359,7 +1400,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
-      "listingHref": "/prestadores/la-posada-de-ankaris/"
+      "listingHref": "/prestadores/la-posada-de-ankaris/",
+      "rankScore": 5
     },
     {
       "legacyId": "la-roti-de-las-chicas",
@@ -1391,7 +1433,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/la-roti-de-las-chicas/"
+      "listingHref": "/prestadores/la-roti-de-las-chicas/",
+      "rankScore": 5
     },
     {
       "legacyId": "las-tranqueras",
@@ -1423,7 +1466,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/las-tranqueras/"
+      "listingHref": "/prestadores/las-tranqueras/",
+      "rankScore": 5
     },
     {
       "legacyId": "miradas-del-lago",
@@ -1455,7 +1499,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/Hosteria-foto-principal.webp",
-      "listingHref": "/prestadores/miradas-del-lago-food/"
+      "listingHref": "/prestadores/miradas-del-lago-food/",
+      "rankScore": 5
     },
     {
       "legacyId": "motev",
@@ -1487,7 +1532,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/motev/"
+      "listingHref": "/prestadores/motev/",
+      "rankScore": 2.5
     },
     {
       "legacyId": "murrayana",
@@ -1519,7 +1565,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/murrayana/"
+      "listingHref": "/prestadores/murrayana/",
+      "rankScore": 5
     },
     {
       "legacyId": "passaparola",
@@ -1551,7 +1598,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/passaparola/"
+      "listingHref": "/prestadores/passaparola/",
+      "rankScore": 5
     },
     {
       "legacyId": "pilche",
@@ -1583,7 +1631,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/pilche/"
+      "listingHref": "/prestadores/pilche/",
+      "rankScore": 5
     },
     {
       "legacyId": "chofer-pablo",
@@ -1615,7 +1664,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/maapa-cabezal.jpeg",
-      "listingHref": "/prestadores/chofer-pablo/"
+      "listingHref": "/prestadores/chofer-pablo/",
+      "rankScore": 5
     },
     {
       "legacyId": "clickar",
@@ -1647,7 +1697,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/maapa-cabezal.jpeg",
-      "listingHref": "/prestadores/clickar/"
+      "listingHref": "/prestadores/clickar/",
+      "rankScore": 5
     },
     {
       "legacyId": "eputur-viajes-y-turismo",
@@ -1679,7 +1730,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/eputur-viajes-y-turismo/"
+      "listingHref": "/prestadores/eputur-viajes-y-turismo/",
+      "rankScore": 5
     },
     {
       "legacyId": "puerto-bonito",
@@ -1711,7 +1763,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/05/lago-epuyen.jpg",
-      "listingHref": "/prestadores/puerto-bonito/"
+      "listingHref": "/prestadores/puerto-bonito/",
+      "rankScore": 5
     },
     {
       "legacyId": "puerto-bonito-aventura",
@@ -1743,7 +1796,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/puerto-bonito-aventura/"
+      "listingHref": "/prestadores/puerto-bonito-aventura/",
+      "rankScore": 5
     },
     {
       "legacyId": "rossi-paola-andrea",
@@ -1775,7 +1829,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/rossi-paola-andrea/"
+      "listingHref": "/prestadores/rossi-paola-andrea/",
+      "rankScore": 5
     },
     {
       "legacyId": "trekking-epuyen",
@@ -1807,7 +1862,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/trekking-epuyen/"
+      "listingHref": "/prestadores/trekking-epuyen/",
+      "rankScore": 5
     },
     {
       "legacyId": "verdasco-antonela",
@@ -1839,7 +1895,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/verdasco-antonela/"
+      "listingHref": "/prestadores/verdasco-antonela/",
+      "rankScore": 5
     },
     {
       "legacyId": "guia-puerto-bonito-aventura",
@@ -1871,7 +1928,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "https://turismoepuyen.com.ar/wp-content/uploads/2024/05/lago-epuyen.jpg",
-      "listingHref": "/prestadores/guia-puerto-bonito-aventura/"
+      "listingHref": "/prestadores/guia-puerto-bonito-aventura/",
+      "rankScore": 5
     },
     {
       "legacyId": "guia-rossi-paola-andrea",
@@ -1903,7 +1961,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "https://turismoepuyen.com.ar/wp-content/uploads/2024/04/conocenos.webp",
-      "listingHref": "/prestadores/guia-rossi-paola-andrea/"
+      "listingHref": "/prestadores/guia-rossi-paola-andrea/",
+      "rankScore": 5
     },
     {
       "legacyId": "guia-trekking-epuyen",
@@ -1935,7 +1994,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "https://turismoepuyen.com.ar/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/guia-trekking-epuyen/"
+      "listingHref": "/prestadores/guia-trekking-epuyen/",
+      "rankScore": 5
     },
     {
       "legacyId": "guia-verdasco-antonela",
@@ -1967,7 +2027,8 @@
       ],
       "unavailableDates": [],
       "heroPhoto": "https://turismoepuyen.com.ar/wp-content/uploads/2024/04/actividades-1.jpeg",
-      "listingHref": "/prestadores/guia-verdasco-antonela/"
+      "listingHref": "/prestadores/guia-verdasco-antonela/",
+      "rankScore": 5
     }
   ]
 }
