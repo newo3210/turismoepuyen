@@ -22,6 +22,9 @@ Para pasarle la actualización a quien hostea (FTP / raíz web): ver **`DESPLIEG
 - `scripts/fetch_instagram.py` — trae los 2 últimos posts de @turismoepuyen
 - `urls.txt` / `failed-urls.txt` — sitemap y descargas fallidas
 - `PEDIDOS-DIRECCION.md` — pedidos de la Dirección de Turismo (Drive, mapas, artesanos, prestadores)
+- `INTEGRACION-META-WEB.md` — integración de Meta (píxel, catálogo, eventos) con la web y los micrositios
+- `REUNION-PRESTADORES-VISITA-EPUYEN.md` — guion simple para la reunión con prestadores sobre Visita Epuyén
+- `openspec/changes/visita-epuyen-marketing/` — plan OpenSpec de medición, catálogo y marketing cruzado
 - `portal/` — portal de prestadores, fichas públicas y demo local sin Supabase
 - `design.md` — diseño de los micrositios públicos
 - `GUIA-PRESTADORES.md` — guía en español para prestadores, también publicada en `/guia-prestadores/`
@@ -59,6 +62,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-26 — Documentamos la integración Meta con la web, el guion de reunión Visita Epuyén y el plan OpenSpec de marketing cruzado.
 - mariano: 2026-12-25 — Cargamos fichas, fotos y actividad de prueba en todos los prestadores para ver el directorio y el orden.
 - mariano: 2026-12-25 — El buscador de alojamientos queda del ancho del directorio, no de toda la página.
 - mariano: 2026-12-25 — Reordenamos los filtros de alojamientos en una ficha con huéspedes, fechas y grupos como en el micrositio.
