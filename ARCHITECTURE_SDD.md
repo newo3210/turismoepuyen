@@ -3,8 +3,8 @@
 > **Language:** English (technical contract).  
 > **Location:** repository root `ARCHITECTURE_SDD.md`.
 
-**Last updated:** 2026-12-25  
-**Related OpenSpec changes:** `openspec/changes/provider-portal/`, `openspec/changes/provider-activity-rank/`
+**Last updated:** 2026-12-27  
+**Related OpenSpec changes:** `openspec/changes/provider-portal/`, `openspec/changes/provider-activity-rank/`, `openspec/changes/visita-epuyen-marketing/`
 
 ---
 
@@ -15,7 +15,7 @@ Turismo Epuyén now has two cooperating surfaces:
 1. The static public mirror under `mirror/` (home, activities, directories).
 2. A provider portal and public listings under `portal/`, served on the same origin at `/portal/`, `/admin/`, and `/prestadores/<slug>/`.
 
-Local demo does **not** require Supabase. Domain rules run in the browser against a seeded JSON snapshot persisted in `localStorage`. Production intent remains Cloudflare Pages + Supabase Auth/Postgres/Storage, with the final domain still TBD.
+Local demo does **not** require Supabase. Domain rules run in the browser against a seeded JSON snapshot persisted in `localStorage`. When `portal-config.js` has the TurismoEpuyen URL and publishable key, the same pages read and write the live project. The final public domain is still TBD.
 
 Payments, tourist login, outbound mail, and third-party scraping are out of scope.
 
@@ -78,7 +78,7 @@ Local paths:
 
 Portal snapshot: `profiles`, `providers`, `listings`, `listing_photos`, `listing_sectors`, `listing_beds`, `stay_unavailable_dates`, `inquiries`, `coupons`, `coupon_claims`, `contactClicks`.
 
-Activity fields: `profiles.lastConnectedAt`, `listings.contentUpdatedAt`. A stay confirm that blocks new nights stamps `contentUpdatedAt`. Public `listings-index.json` exposes `rankScore` only.
+Activity fields: `profiles.lastConnectedAt`, `listings.contentUpdatedAt`. A stay confirm that blocks new nights stamps `contentUpdatedAt`. Public `listings-index.json` exposes `rankScore` only. Live directories read `directory_rank_scores()` and record clicks with `record_contact_click()`. Demo fill stays on the local seed writer; `build-production-seed.ts` does not invent prices or photos.
 
 Directory score: `50 * contentFreshness + 25 * loginFreshness + 15 * contactSignal + 10 * completeness`. Content stays fully fresh for 7 days and reaches zero at 30 days. Login stays fully fresh for 3 days and reaches zero at 21 days. Contacts are inquiries plus WhatsApp, phone, and email clicks from the last 90 days, deduped per visitor or email per UTC day.
 
@@ -118,3 +118,4 @@ Not applicable. No photo classification.
 | 2026-12-22 | Implemented local portal, listings, seed, SQL, and directory bridge | `provider-portal` |
 | 2026-12-25 | Restyled public listing microsites as a marketplace page | `provider-portal` |
 | 2026-12-25 | Ranked public directories by microsite activity, sign-in, and contacts | `provider-activity-rank` |
+| 2026-12-27 | Integrated open portal, ranking, directory, demo-fill, and marketing lines | integration |

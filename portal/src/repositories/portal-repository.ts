@@ -25,6 +25,8 @@ export type PortalRepository = {
   }): Promise<void>;
   resetProviderPassword?(providerId: string, temporaryPassword: string): Promise<void>;
   setProviderAccountStatus?(providerId: string, status: "active" | "disabled"): Promise<void>;
+  recordContactClick?(input: { slug: string; channel: "whatsapp" | "phone" | "email"; visitorKey: string }): Promise<{ counted: boolean }>;
+  markConnected?(): Promise<void>;
 };
 
 // Empty snapshot - used by tests and first boot.

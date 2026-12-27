@@ -23,6 +23,7 @@ export function mapProfile(row: Record<string, unknown>, providerId: string | nu
     mustChangePassword: Boolean(row.must_change_password),
     displayName: String(row.display_name ?? ""),
     providerId,
+    lastConnectedAt: typeof row.last_connected_at === "string" ? row.last_connected_at : null,
   };
 }
 
@@ -75,6 +76,7 @@ export function mapListing(row: Record<string, unknown>): Listing {
     offeringExtras: (row.offering_extras as string[]) ?? [],
     categories: (row.categories as string[]) ?? [],
     publishStatus: row.publish_status === "published" ? "published" : "unpublished",
+    contentUpdatedAt: typeof row.content_updated_at === "string" ? row.content_updated_at : null,
   };
 }
 
@@ -113,6 +115,7 @@ export function listingRow(listing: Listing) {
     offering_extras: listing.offeringExtras,
     categories: listing.categories,
     publish_status: listing.publishStatus,
+    content_updated_at: listing.contentUpdatedAt,
     updated_at: new Date().toISOString(),
   };
 }

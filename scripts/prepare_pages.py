@@ -80,7 +80,7 @@ def copy_portal(out_dir: Path) -> None:
             shutil.copytree(source, out_dir / name, dirs_exist_ok=True)
     assets = out_dir / "assets"
     assets.mkdir(exist_ok=True)
-    for name in ("portal-app.js", "portal.css", "portal-config.js", "listing.css"):
+    for name in ("portal-app.js", "portal.css", "portal-config.js", "listing.css", "directory-rank.js"):
         source = PORTAL_PUBLIC / "assets" / name
         if source.is_file():
             shutil.copy2(source, assets / name)

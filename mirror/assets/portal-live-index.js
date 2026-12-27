@@ -26,13 +26,24 @@
       const response = await fetch(basePath() + "/data/listings-index.json");
       return response.ok ? response.json() : { items: [] };
     }
-    const [providers, listings, photos, beds, dates] = await Promise.all([
+    const [providers, listings, photos, beds, dates, ranks] = await Promise.all([
       rest("providers", "select=id,slug,rubro,legacy_id,status,publish_status"),
       rest("listings", "select=*"),
       rest("listing_photos", "select=listing_id,path,kind,hero_rank"),
       rest("listing_beds", "select=listing_id,quantity"),
       rest("stay_unavailable_dates", "select=listing_id,date"),
+      fetch(cfg.supabaseUrl + "/rest/v1/rpc/directory_rank_scores", {
+        method: "POST",
+        headers: {
+          apikey: cfg.supabaseAnonKey,
+          Authorization: "Bearer " + cfg.supabaseAnonKey,
+          "Content-Type": "application/json",
+        },
+        body: "{}",
+      }).then(function (response) { return response.ok ? response.json() : []; }).catch(function () { return []; }),
     ]);
+    const rankBySlug = {};
+    (ranks || []).forEach(function (row) { rankBySlug[row.slug] = Number(row.rank_score) || 0; });
     const items = providers.map(function (provider) {
       const listing = listings.find(function (row) { return row.provider_id === provider.id; }) || {};
       const published = provider.publish_status === "published" && provider.status === "active" && listing.publish_status === "published";
@@ -69,6 +80,7 @@
         unavailableDates: dates.filter(function (row) { return row.listing_id === listing.id; }).map(function (row) { return row.date; }),
         heroPhoto: hero ? hero.path : null,
         listingHref: published ? basePath() + "/prestadores/" + provider.slug + "/" : null,
+        rankScore: rankBySlug[provider.slug] || 0,
       };
     });
     return { items: items, live: true };

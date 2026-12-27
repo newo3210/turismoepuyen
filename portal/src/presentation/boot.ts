@@ -726,6 +726,7 @@ function bindLogin(app: App, next: () => Promise<void>) {
           throw new Error(profile?.status === "disabled" ? "Account disabled" : "Invalid credentials");
         }
         session = { token: "supabase" };
+        if (profile.role === "provider") await liveRepo.markConnected();
       } else {
         const state = await app.repo.load();
         const profile = state.profiles.find((row) => row.email.toLowerCase() === email.toLowerCase());

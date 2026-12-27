@@ -72,6 +72,12 @@ export class SupabasePortalRepository implements PortalRepository {
     const me = state.profiles.find((row) => row.id === state.sessions[0]?.profileId);
     if (!me) return;
 
+    const previousMe = previous.profiles.find((row) => row.id === me.id);
+    if (me.lastConnectedAt && me.lastConnectedAt !== previousMe?.lastConnectedAt) {
+      const { error } = await this.client.from("profiles").update({ last_connected_at: me.lastConnectedAt }).eq("id", me.id);
+      if (error && !/last_connected_at/i.test(error.message)) throw new Error(error.message);
+    }
+
     if (me.role === "admin") {
       await this.saveAdmin(state, previous);
     }
@@ -133,6 +139,31 @@ export class SupabasePortalRepository implements PortalRepository {
 
   async setProviderAccountStatus(providerId: string, status: "active" | "disabled") {
     await this.invokeAdmin({ action: "status", providerId, status });
+  }
+
+  // Public contact click - anonymous visitors persist ranking clicks through the RPC.
+  async recordContactClick(input: { slug: string; channel: "whatsapp" | "phone" | "email"; visitorKey: string }) {
+    const { data, error } = await this.client.rpc("record_contact_click", {
+      p_slug: input.slug,
+      p_channel: input.channel,
+      p_visitor_key: input.visitorKey,
+    });
+    if (error) {
+      if (/record_contact_click|schema cache|Could not find the function/i.test(error.message)) return { counted: false };
+      throw new Error(error.message);
+    }
+    return { counted: Boolean(data) };
+  }
+
+  // Provider connection stamp - ranking uses last sign-in, not content edits.
+  async markConnected() {
+    const { data } = await this.client.auth.getUser();
+    if (!data.user) throw new Error("Not signed in");
+    const { error } = await this.client
+      .from("profiles")
+      .update({ last_connected_at: new Date().toISOString() })
+      .eq("id", data.user.id);
+    if (error && !/last_connected_at/i.test(error.message)) throw new Error(error.message);
   }
 
   async markPasswordChanged() {
@@ -202,7 +233,12 @@ export class SupabasePortalRepository implements PortalRepository {
       if (error) throw new Error(error.message);
     }
 
-    const { error: listingError } = await this.client.from("listings").upsert(listingRow(listing));
+    const row = listingRow(listing);
+    let { error: listingError } = await this.client.from("listings").upsert(row);
+    if (listingError && /content_updated_at/i.test(listingError.message)) {
+      const { content_updated_at: _ignored, ...withoutRank } = row;
+      ({ error: listingError } = await this.client.from("listings").upsert(withoutRank));
+    }
     if (listingError) throw new Error(listingError.message);
 
     await this.replaceChildren("listing_sectors", listing.id, state.sectors.filter((row) => row.listingId === listing.id).map((row) => ({

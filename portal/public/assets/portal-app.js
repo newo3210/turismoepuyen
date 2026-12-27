@@ -23530,6 +23530,9 @@ ${body}`;
     }
     async recordClick(input2) {
       const parsed = contactClickSchema.parse(input2);
+      if (this.repo.recordContactClick) {
+        return this.repo.recordContactClick(parsed);
+      }
       const state = await this.repo.load();
       const provider = state.providers.find((row) => row.slug === parsed.slug);
       if (!provider) throw new Error("Provider not found");
@@ -31103,7 +31106,8 @@ ${body}`;
       status: row.status === "disabled" ? "disabled" : "active",
       mustChangePassword: Boolean(row.must_change_password),
       displayName: String(row.display_name ?? ""),
-      providerId
+      providerId,
+      lastConnectedAt: typeof row.last_connected_at === "string" ? row.last_connected_at : null
     };
   }
   function mapProvider(row) {
@@ -31153,7 +31157,8 @@ ${body}`;
       amenityExtras: row.amenity_extras ?? [],
       offeringExtras: row.offering_extras ?? [],
       categories: row.categories ?? [],
-      publishStatus: row.publish_status === "published" ? "published" : "unpublished"
+      publishStatus: row.publish_status === "published" ? "published" : "unpublished",
+      contentUpdatedAt: typeof row.content_updated_at === "string" ? row.content_updated_at : null
     };
   }
   function listingRow(listing) {
@@ -31191,6 +31196,7 @@ ${body}`;
       offering_extras: listing.offeringExtras,
       categories: listing.categories,
       publish_status: listing.publishStatus,
+      content_updated_at: listing.contentUpdatedAt,
       updated_at: (/* @__PURE__ */ new Date()).toISOString()
     };
   }
@@ -31311,6 +31317,11 @@ ${body}`;
       const previous = this.snapshot;
       const me = state.profiles.find((row) => row.id === state.sessions[0]?.profileId);
       if (!me) return;
+      const previousMe = previous.profiles.find((row) => row.id === me.id);
+      if (me.lastConnectedAt && me.lastConnectedAt !== previousMe?.lastConnectedAt) {
+        const { error: error62 } = await this.client.from("profiles").update({ last_connected_at: me.lastConnectedAt }).eq("id", me.id);
+        if (error62 && !/last_connected_at/i.test(error62.message)) throw new Error(error62.message);
+      }
       if (me.role === "admin") {
         await this.saveAdmin(state, previous);
       }
@@ -31352,6 +31363,26 @@ ${body}`;
     async setProviderAccountStatus(providerId, status) {
       await this.invokeAdmin({ action: "status", providerId, status });
     }
+    // Public contact click - anonymous visitors persist ranking clicks through the RPC.
+    async recordContactClick(input2) {
+      const { data, error: error62 } = await this.client.rpc("record_contact_click", {
+        p_slug: input2.slug,
+        p_channel: input2.channel,
+        p_visitor_key: input2.visitorKey
+      });
+      if (error62) {
+        if (/record_contact_click|schema cache|Could not find the function/i.test(error62.message)) return { counted: false };
+        throw new Error(error62.message);
+      }
+      return { counted: Boolean(data) };
+    }
+    // Provider connection stamp - ranking uses last sign-in, not content edits.
+    async markConnected() {
+      const { data } = await this.client.auth.getUser();
+      if (!data.user) throw new Error("Not signed in");
+      const { error: error62 } = await this.client.from("profiles").update({ last_connected_at: (/* @__PURE__ */ new Date()).toISOString() }).eq("id", data.user.id);
+      if (error62 && !/last_connected_at/i.test(error62.message)) throw new Error(error62.message);
+    }
     async markPasswordChanged() {
       const { data } = await this.client.auth.getUser();
       if (!data.user) throw new Error("Not signed in");
@@ -31389,10 +31420,10 @@ ${body}`;
       }
     }
     async saveProviderGraph(state, previous, providerId) {
-      const provider = state.providers.find((row) => row.id === providerId);
-      const listing = state.listings.find((row) => row.providerId === providerId);
+      const provider = state.providers.find((row2) => row2.id === providerId);
+      const listing = state.listings.find((row2) => row2.providerId === providerId);
       if (!provider || !listing) return;
-      const beforeProvider = previous.providers.find((row) => row.id === providerId);
+      const beforeProvider = previous.providers.find((row2) => row2.id === providerId);
       if (beforeProvider && (beforeProvider.publishStatus !== provider.publishStatus || beforeProvider.adminUnpublished !== provider.adminUnpublished)) {
         const { error: error62 } = await this.client.from("providers").update({
           publish_status: provider.publishStatus,
@@ -31400,25 +31431,30 @@ ${body}`;
         }).eq("id", provider.id);
         if (error62) throw new Error(error62.message);
       }
-      const { error: listingError } = await this.client.from("listings").upsert(listingRow(listing));
+      const row = listingRow(listing);
+      let { error: listingError } = await this.client.from("listings").upsert(row);
+      if (listingError && /content_updated_at/i.test(listingError.message)) {
+        const { content_updated_at: _ignored, ...withoutRank } = row;
+        ({ error: listingError } = await this.client.from("listings").upsert(withoutRank));
+      }
       if (listingError) throw new Error(listingError.message);
-      await this.replaceChildren("listing_sectors", listing.id, state.sectors.filter((row) => row.listingId === listing.id).map((row) => ({
-        id: row.id,
-        listing_id: row.listingId,
-        sector_type: row.sectorType,
-        label: row.label,
-        bed_note: row.bedNote,
-        sort: row.sort
+      await this.replaceChildren("listing_sectors", listing.id, state.sectors.filter((row2) => row2.listingId === listing.id).map((row2) => ({
+        id: row2.id,
+        listing_id: row2.listingId,
+        sector_type: row2.sectorType,
+        label: row2.label,
+        bed_note: row2.bedNote,
+        sort: row2.sort
       })));
-      await this.replaceChildren("listing_beds", listing.id, state.beds.filter((row) => row.listingId === listing.id && row.quantity > 0).map((row) => ({
-        id: row.id,
-        listing_id: row.listingId,
-        bed_type: row.bedType,
-        quantity: row.quantity,
-        sector_id: row.sectorId
+      await this.replaceChildren("listing_beds", listing.id, state.beds.filter((row2) => row2.listingId === listing.id && row2.quantity > 0).map((row2) => ({
+        id: row2.id,
+        listing_id: row2.listingId,
+        bed_type: row2.bedType,
+        quantity: row2.quantity,
+        sector_id: row2.sectorId
       })));
       const photos = [];
-      for (const photo of state.photos.filter((row) => row.listingId === listing.id)) {
+      for (const photo of state.photos.filter((row2) => row2.listingId === listing.id)) {
         const path = photo.path.startsWith("data:image") ? await this.uploadDataUrl(providerId, photo.kind, photo.path) : photo.path;
         photo.path = path;
         photos.push({
@@ -31433,16 +31469,16 @@ ${body}`;
         });
       }
       await this.replaceChildren("listing_photos", listing.id, photos);
-      const dates = state.unavailableDates.filter((row) => row.listingId === listing.id);
+      const dates = state.unavailableDates.filter((row2) => row2.listingId === listing.id);
       const { error: deleteDates } = await this.client.from("stay_unavailable_dates").delete().eq("listing_id", listing.id);
       if (deleteDates) throw new Error(deleteDates.message);
       if (dates.length) {
         const { error: error62 } = await this.client.from("stay_unavailable_dates").insert(
-          dates.map((row) => ({ listing_id: row.listingId, date: row.date }))
+          dates.map((row2) => ({ listing_id: row2.listingId, date: row2.date }))
         );
         if (error62) throw new Error(error62.message);
       }
-      for (const coupon of state.coupons.filter((row) => row.providerId === providerId)) {
+      for (const coupon of state.coupons.filter((row2) => row2.providerId === providerId)) {
         const { error: error62 } = await this.client.from("coupons").upsert({
           id: coupon.id,
           provider_id: coupon.providerId,
@@ -31455,14 +31491,14 @@ ${body}`;
         if (error62) throw new Error(error62.message);
       }
       for (const claim2 of state.claims) {
-        const before = previous.claims.find((row) => row.id === claim2.id);
+        const before = previous.claims.find((row2) => row2.id === claim2.id);
         if (before && !before.redeemedAt && claim2.redeemedAt) {
           const { error: error62 } = await this.client.from("coupon_claims").update({ redeemed_at: claim2.redeemedAt }).eq("id", claim2.id);
           if (error62) throw new Error(error62.message);
         }
       }
-      for (const inquiry of state.inquiries.filter((row) => row.providerId === providerId)) {
-        const before = previous.inquiries.find((row) => row.id === inquiry.id);
+      for (const inquiry of state.inquiries.filter((row2) => row2.providerId === providerId)) {
+        const before = previous.inquiries.find((row2) => row2.id === inquiry.id);
         if (before && before.status !== inquiry.status && inquiry.status === "declined") {
           const { error: error62 } = await this.client.from("inquiries").update({ status: inquiry.status }).eq("id", inquiry.id);
           if (error62) throw new Error(error62.message);
@@ -32102,6 +32138,7 @@ ${body}`;
             throw new Error(profile?.status === "disabled" ? "Account disabled" : "Invalid credentials");
           }
           session = { token: "supabase" };
+          if (profile.role === "provider") await liveRepo.markConnected();
         } else {
           const state = await app.repo.load();
           const profile = state.profiles.find((row) => row.email.toLowerCase() === email3.toLowerCase());

@@ -3,8 +3,8 @@
 > **Idioma:** Español (pedagógico).  
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
-**Última actualización:** 2026-12-25  
-**Changes relacionados:** `openspec/changes/provider-portal/`, `openspec/changes/provider-activity-rank/`
+**Última actualización:** 2026-12-27  
+**Changes relacionados:** `openspec/changes/provider-portal/`, `openspec/changes/provider-activity-rank/`, `openspec/changes/visita-epuyen-marketing/`
 
 ---
 
@@ -83,3 +83,4 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-25 | fichas públicas | Las micrositios de prestadores pasan a una página tipo marketplace: mosaico, columna de consulta, comodidades con icono, mapa y anfitrión, con marca de Turismo Epuyén |
 | 2026-12-25 | guía de prestadores | Se publicó una guía en español, sin tecnicismos, que explica el sitio público y las herramientas del prestador. El texto está en `GUIA-PRESTADORES.md` y se lee en `/guia-prestadores/`. |
 | 2026-12-25 | provider-activity-rank | Los directorios se ordenan por uso del micrositio, ingreso y contactos |
+| 2026-12-27 | integración | Se unieron las ramas abiertas: portal Supabase, fichas, guía, ranking, directorio, demo local y docs de marketing |
