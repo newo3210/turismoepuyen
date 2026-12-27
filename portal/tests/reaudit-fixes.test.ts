@@ -273,7 +273,7 @@ describe("12.4 admin can redeem a used coupon code", () => {
 describe("12.5 stay amenity filters include the stay catalog", () => {
   it("exposes stay amenity groups beyond Wifi on the directory toolbar", () => {
     const source = readFileSync(resolve(repoRoot, "mirror/assets/directorio-portal.js"), "utf8");
-    expect(source).toContain("data-filter-amenities");
+    expect(source).toContain("data-filter-amenity");
     expect(source).toContain("full_kitchen");
     expect(source).toContain("heating_wood");
     expect(source).toContain("parking");

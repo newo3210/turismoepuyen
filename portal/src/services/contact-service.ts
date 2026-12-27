@@ -9,6 +9,9 @@ export class ContactService {
 
   async recordClick(input: unknown) {
     const parsed = contactClickSchema.parse(input);
+    if (this.repo.recordContactClick) {
+      return this.repo.recordContactClick(parsed);
+    }
     const state = await this.repo.load();
     const provider = state.providers.find((row) => row.slug === parsed.slug);
     if (!provider) throw new Error("Provider not found");

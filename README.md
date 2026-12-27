@@ -22,7 +22,12 @@ Para pasarle la actualización a quien hostea (FTP / raíz web): ver **`DESPLIEG
 - `scripts/fetch_instagram.py` — trae los 2 últimos posts de @turismoepuyen
 - `urls.txt` / `failed-urls.txt` — sitemap y descargas fallidas
 - `PEDIDOS-DIRECCION.md` — pedidos de la Dirección de Turismo (Drive, mapas, artesanos, prestadores)
+- `INTEGRACION-META-WEB.md` — integración de Meta (píxel, catálogo, eventos) con la web y los micrositios
+- `REUNION-PRESTADORES-VISITA-EPUYEN.md` — guion simple para la reunión con prestadores sobre Visita Epuyén
+- `openspec/changes/visita-epuyen-marketing/` — plan OpenSpec de medición, catálogo y marketing cruzado
 - `portal/` — portal de prestadores, fichas públicas y demo local sin Supabase
+- `design.md` — diseño de los micrositios públicos
+- `GUIA-PRESTADORES.md` — guía en español para prestadores, también publicada en `/guia-prestadores/`
 
 ## Vista local
 
@@ -32,7 +37,9 @@ python serve.py
 
 Abrir http://127.0.0.1:8080/
 
-El espejo público sigue en http://127.0.0.1:8080/. El portal local (sin Supabase) se previsualiza así:
+El espejo público sigue en http://127.0.0.1:8080/. Sin `portal/.env` el portal usa la demo local. Con `SUPABASE_URL` y `SUPABASE_ANON_KEY` en `portal/public/assets/portal-config.js`, el mismo `serve.py` habla con el proyecto vivo.
+
+El portal local (demo, sin Supabase) se previsualiza así:
 
 ```powershell
 cd portal
@@ -47,7 +54,7 @@ python serve.py
 - Admin: http://127.0.0.1:8080/admin/
 - Ficha de ejemplo: http://127.0.0.1:8080/prestadores/amaike/
 
-Demo: `turismo@local` / `AdminDemo2026!`. Prestadores: email del padrón (o `slug@local`) / `CambioDemo2026!` (obliga a cambiar la clave).
+Con `portal-config.js` vacío, la demo local usa `turismo@local` / `AdminDemo2026!` y prestadores con `CambioDemo2026!`. Con el proyecto Supabase configurado, el login es el de Auth: admin `turismo@epuyen.local`, y cada prestador entra con el email del padrón. Las claves temporales no van en el repo.
 
 ## Destacados de la home
 
@@ -55,6 +62,18 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-27 — Integramos en una sola línea el portal con Supabase, las fichas, la guía, el orden por actividad, el directorio de alojamientos, la demo local y los documentos de marketing. El ranking vivo usa puntajes públicos y las fichas de gastronomía y servicios dicen Ver ficha.
+- mariano: 2026-12-26 — Documentamos la integración Meta con la web, el guion de reunión Visita Epuyén y el plan OpenSpec de marketing cruzado.
+- mariano: 2026-12-25 — Cargamos fichas, fotos y actividad de prueba en todos los prestadores para ver el directorio y el orden.
+- mariano: 2026-12-25 — El buscador de alojamientos queda del ancho del directorio, no de toda la página.
+- mariano: 2026-12-25 — Reordenamos los filtros de alojamientos en una ficha con huéspedes, fechas y grupos como en el micrositio.
+- mariano: 2026-12-25 — El buscador de alojamientos queda grande, a todo el ancho y con ícono de lupa.
+- mariano: 2026-12-25 — Cortamos el desplazamiento horizontal de alojamientos que dejaba la ola decorativa de la portada.
+- mariano: 2026-12-25 — Mejoramos el directorio de alojamientos: filtros avanzados plegados, tarjetas más claras, mapa alineado con la lista y mejor contraste.
+- mariano: 2026-12-25 — Guía para prestadores con el funcionamiento del sitio y las herramientas de su ficha.
+- mariano: 2026-12-25 — Rediseñamos las fichas públicas de prestadores con mosaico de fotos, consulta fija, comodidades, mapa y anfitrión.
+- mariano: 2026-12-25 — Documentamos en `design.md` el diseño de los micrositios a partir de una ficha de alojamiento en Epuyén.
+- mariano: 2026-12-25 — Conectamos el portal al proyecto Supabase TurismoEpuyen, con padrón sembrado, login real y fichas compartidas entre navegadores.
 - mariano: 2026-12-25 — Corregimos el orden de guías para que no use la ficha de servicio del mismo nombre, registramos los clics del panel de detalle y marcamos como actualización la confirmación de una estadía.
 - mariano: 2026-12-25 — Los directorios se ordenan por actividad del micrositio: actualización, último ingreso y contactos, incluidos clics de WhatsApp, teléfono y email.
 - mariano: 2026-12-25 — Aprobamos el plan de orden por actividad: los cuatro directorios, y los contactos suman consultas más clics de WhatsApp, teléfono y email.

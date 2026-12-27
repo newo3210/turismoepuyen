@@ -59,7 +59,7 @@ Weights are fixed in code for this change so the competition stays explainable. 
 |---|---|
 | Presentation | `mirror/assets/directorio.js`, `mirror/assets/directorio-portal.js`, `mirror/assets/guias-portal.js`, `portal/src/presentation/boot.ts` — reorder and show the note only |
 | Application / services | `portal/src/services/ranking-service.ts`, plus timestamp writes in auth, listing, coupon, and stay services; `search-service.ts` returns ranked rows |
-| Infrastructure / repositories | `portal/src/repositories/*`, seed writers, `portal/supabase/migrations/003_activity_rank.sql` |
+| Infrastructure / repositories | `portal/src/repositories/*`, seed writers, `portal/supabase/migrations/004_activity_rank.sql` |
 | Contracts | `portal/src/contracts/types.ts`, `portal/src/contracts/ranking.ts` |
 
 The public index MAY include `rankScore` so static pages can sort without receiving login times or inquiry counts. The local demo MUST recompute `rankScore` from the in-browser portal state after overlay, using the same ranking module built into a public script. Directory pages must not reimplement the weights. Guide cards MUST match the guide row by guide slug or legacy id, and only then by title among `rubro === "guide"`. A same-titled service row MUST NOT supply the guide score. Directory contact clicks MUST resolve from the card or from the detail sheet opened for that card.

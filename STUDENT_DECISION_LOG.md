@@ -3,8 +3,8 @@
 > **Idioma:** Español (pedagógico).  
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
-**Última actualización:** 2026-12-25  
-**Change relacionado:** `openspec/changes/provider-activity-rank/` (orden por actividad del micrositio; el portal local sigue sin Supabase vivo)
+**Última actualización:** 2026-12-27  
+**Changes relacionados:** `openspec/changes/provider-portal/`, `openspec/changes/provider-activity-rank/`, `openspec/changes/visita-epuyen-marketing/`
 
 ---
 
@@ -20,7 +20,7 @@ Visitante
     → el orden usa la actividad del micrositio, no el nombre
     → un clic en WhatsApp, teléfono o email cuenta como contacto
     → si la ficha está publicada, abre /prestadores/<slug>/
-      → plantilla única: hero, anfitrión, comodidades, recorrido, precio aprox., cupón, consulta
+      → plantilla única: mosaico de fotos, anfitrión, comodidades con icono, recorrido, mapa, precio aprox., cupón, consulta
 
 Prestador / Turismo
   → /portal/ o /admin/
@@ -80,4 +80,7 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-22 | enriquecimiento portal | Decisiones de roles, alta de cuentas, micrositio, publicación inmediata |
 | 2026-12-22 | provider-portal (plan) | Alcance cerrado |
 | 2026-12-22 | provider-portal (implementación local) | Portal, fichas, seed 61, tests, demo sin Supabase |
+| 2026-12-25 | fichas públicas | Las micrositios de prestadores pasan a una página tipo marketplace: mosaico, columna de consulta, comodidades con icono, mapa y anfitrión, con marca de Turismo Epuyén |
+| 2026-12-25 | guía de prestadores | Se publicó una guía en español, sin tecnicismos, que explica el sitio público y las herramientas del prestador. El texto está en `GUIA-PRESTADORES.md` y se lee en `/guia-prestadores/`. |
 | 2026-12-25 | provider-activity-rank | Los directorios se ordenan por uso del micrositio, ingreso y contactos |
+| 2026-12-27 | integración | Se unieron las ramas abiertas: portal Supabase, fichas, guía, ranking, directorio, demo local y docs de marketing |

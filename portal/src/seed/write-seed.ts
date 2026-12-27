@@ -2,6 +2,7 @@ import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildSeedState, hashSeedPasswords } from "./build-seed";
+import { fillDemoListings, listDemoPhotos } from "./fill-demo-listings";
 import { buildListingsIndex } from "./listings-index";
 import { credentialSidecar, publicSeedPayload } from "./public-seed";
 
@@ -11,12 +12,10 @@ const repoRoot = resolve(here, "../../..");
 // Write seed artifacts - public JSON without hashes, private credentials sidecar.
 async function main() {
   const state = await hashSeedPasswords(buildSeedState(repoRoot));
+  fillDemoListings(state, listDemoPhotos(repoRoot));
   const amaike = state.providers.find((row) => row.slug === "amaike");
   const amaikeListing = amaike ? state.listings.find((row) => row.providerId === amaike.id) : undefined;
-  if (amaike && amaikeListing) {
-    amaikeListing.approximatePriceText = "Consultar tarifa";
-    amaikeListing.amenityIds = ["wifi"];
-    amaikeListing.offeringIds = ["breakfast"];
+  if (amaike && amaikeListing && !state.coupons.some((row) => row.id === "cpn_amaike_demo")) {
     state.coupons.push({
       id: "cpn_amaike_demo",
       providerId: amaike.id,

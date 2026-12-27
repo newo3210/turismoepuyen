@@ -19,8 +19,47 @@ function visitorKey(): string {
   return created;
 }
 
+// Live host config - Supabase pages must not rank from the local demo snapshot.
+function liveConfig(): { supabaseUrl: string; supabaseAnonKey: string; basePath: string } | null {
+  const raw = (globalThis as { __TURISMO_CONFIG__?: { supabaseUrl?: string; supabaseAnonKey?: string; basePath?: string } })
+    .__TURISMO_CONFIG__;
+  const supabaseUrl = raw?.supabaseUrl?.trim() || "";
+  const supabaseAnonKey = raw?.supabaseAnonKey?.trim() || "";
+  if (!supabaseUrl || !supabaseAnonKey) return null;
+  return { supabaseUrl, supabaseAnonKey, basePath: (raw?.basePath || "").replace(/\/$/, "") };
+}
+
+// Directory index - live loader when present, otherwise the static JSON file.
+async function loadIndexItems(): Promise<IndexItem[]> {
+  const liveLoader = (globalThis as { TURISMO_LOAD_INDEX?: () => Promise<{ items?: IndexItem[] }> }).TURISMO_LOAD_INDEX;
+  if (liveLoader) {
+    const index = await liveLoader();
+    return index.items || [];
+  }
+  const basePath = liveConfig()?.basePath || "";
+  const indexResponse = await fetch(`${basePath}/data/listings-index.json`);
+  const index = indexResponse.ok ? ((await indexResponse.json()) as { items?: IndexItem[] }) : { items: [] };
+  return index.items || [];
+}
+
+// Live click RPC - persist a public contact without exposing the click log.
+async function recordLiveClick(slug: string, channel: ContactChannel): Promise<void> {
+  const cfg = liveConfig();
+  if (!cfg) return;
+  await fetch(`${cfg.supabaseUrl}/rest/v1/rpc/record_contact_click`, {
+    method: "POST",
+    headers: {
+      apikey: cfg.supabaseAnonKey,
+      Authorization: `Bearer ${cfg.supabaseAnonKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ p_slug: slug, p_channel: channel, p_visitor_key: visitorKey() }),
+  });
+}
+
 // Local snapshot - reuse the portal demo state, or load the public seed.
 async function loadState(): Promise<PortalState | null> {
+  if (liveConfig()) return null;
   const cached = localStorage.getItem(STORAGE_KEY);
   if (cached) return normalizePortalState(JSON.parse(cached) as PortalState);
   try {
@@ -118,9 +157,7 @@ function scoresFrom(state: PortalState | null, items: IndexItem[]): Map<string, 
 
 // Public boot - rank directory cards and record contact clicks.
 async function bootDirectoryRank() {
-  const indexResponse = await fetch("/data/listings-index.json");
-  const index = indexResponse.ok ? ((await indexResponse.json()) as { items?: IndexItem[] }) : { items: [] };
-  const items = index.items || [];
+  const items = await loadIndexItems();
 
   let applying = false;
   const apply = async () => {
@@ -155,6 +192,10 @@ async function bootDirectoryRank() {
       sheetTitle: sheet?.querySelector("[data-sheet-title]")?.textContent?.trim(),
     });
     if (!match) return;
+    if (liveConfig()) {
+      void recordLiveClick(match.slug, channel).then(() => apply());
+      return;
+    }
     void loadState().then(async (state) => {
       if (!state) return;
       const repo = new MemoryPortalRepository(state);

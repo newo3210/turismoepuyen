@@ -19795,6 +19795,9 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     }
     async recordClick(input2) {
       const parsed = contactClickSchema.parse(input2);
+      if (this.repo.recordContactClick) {
+        return this.repo.recordContactClick(parsed);
+      }
       const state = await this.repo.load();
       const provider = state.providers.find((row) => row.slug === parsed.slug);
       if (!provider) throw new Error("Provider not found");
@@ -19881,7 +19884,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
   }
 
   // src/presentation/browser-store.ts
-  var STORAGE_KEY = "turismo-epuyen-portal-state-v2";
+  var STORAGE_KEY = "turismo-epuyen-portal-state-v3";
 
   // src/presentation/directory-rank-match.ts
   function matchGuideItem(items, card) {
@@ -19921,7 +19924,39 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     localStorage.setItem(VISITOR_KEY, created);
     return created;
   }
+  function liveConfig() {
+    const raw = globalThis.__TURISMO_CONFIG__;
+    const supabaseUrl = raw?.supabaseUrl?.trim() || "";
+    const supabaseAnonKey = raw?.supabaseAnonKey?.trim() || "";
+    if (!supabaseUrl || !supabaseAnonKey) return null;
+    return { supabaseUrl, supabaseAnonKey, basePath: (raw?.basePath || "").replace(/\/$/, "") };
+  }
+  async function loadIndexItems() {
+    const liveLoader = globalThis.TURISMO_LOAD_INDEX;
+    if (liveLoader) {
+      const index2 = await liveLoader();
+      return index2.items || [];
+    }
+    const basePath = liveConfig()?.basePath || "";
+    const indexResponse = await fetch(`${basePath}/data/listings-index.json`);
+    const index = indexResponse.ok ? await indexResponse.json() : { items: [] };
+    return index.items || [];
+  }
+  async function recordLiveClick(slug, channel) {
+    const cfg = liveConfig();
+    if (!cfg) return;
+    await fetch(`${cfg.supabaseUrl}/rest/v1/rpc/record_contact_click`, {
+      method: "POST",
+      headers: {
+        apikey: cfg.supabaseAnonKey,
+        Authorization: `Bearer ${cfg.supabaseAnonKey}`,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ p_slug: slug, p_channel: channel, p_visitor_key: visitorKey() })
+    });
+  }
   async function loadState() {
+    if (liveConfig()) return null;
     const cached2 = localStorage.getItem(STORAGE_KEY);
     if (cached2) return normalizePortalState(JSON.parse(cached2));
     try {
@@ -20009,9 +20044,7 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
     return scores;
   }
   async function bootDirectoryRank() {
-    const indexResponse = await fetch("/data/listings-index.json");
-    const index = indexResponse.ok ? await indexResponse.json() : { items: [] };
-    const items = index.items || [];
+    const items = await loadIndexItems();
     let applying = false;
     const apply = async () => {
       if (applying) return;
@@ -20044,6 +20077,10 @@ Set the \`cycles\` parameter to \`"ref"\` to resolve cyclical schemas with defs.
         sheetTitle: sheet?.querySelector("[data-sheet-title]")?.textContent?.trim()
       });
       if (!match) return;
+      if (liveConfig()) {
+        void recordLiveClick(match.slug, channel).then(() => apply());
+        return;
+      }
       void loadState().then(async (state) => {
         if (!state) return;
         const repo = new MemoryPortalRepository(state);
