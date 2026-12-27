@@ -31642,6 +31642,7 @@ ${body}`;
     root.innerHTML = `
     <header class="portal-top"><h1>Editor de ficha</h1>
       <a href="${appHref(`/prestadores/${provider.slug}/`)}" target="_blank">Ver ficha</a>
+      <a href="${appHref("/guia-prestadores/")}" target="_blank">Gu\xEDa</a>
       <button type="button" data-logout>Salir</button>
     </header>
     ${unpublishedNote}
@@ -31884,6 +31885,7 @@ ${body}`;
       <button type="submit">Ingresar</button>
     </form>
     ${hint}
+    <p class="portal-hint"><a href="${appHref("/guia-prestadores/")}">Gu\xEDa para prestadores</a></p>
     <p class="portal-error" data-error></p></main>`;
   }
   async function signOutLive() {

@@ -75,3 +75,4 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-22 | provider-portal (plan) | Alcance cerrado |
 | 2026-12-22 | provider-portal (implementación local) | Portal, fichas, seed 61, tests, demo sin Supabase |
 | 2026-12-25 | fichas públicas | Las micrositios de prestadores pasan a una página tipo marketplace: mosaico, columna de consulta, comodidades con icono, mapa y anfitrión, con marca de Turismo Epuyén |
+| 2026-12-25 | guía de prestadores | Se publicó una guía en español, sin tecnicismos, que explica el sitio público y las herramientas del prestador. El texto está en `GUIA-PRESTADORES.md` y se lee en `/guia-prestadores/`. |

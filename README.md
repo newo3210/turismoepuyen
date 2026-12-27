@@ -24,6 +24,7 @@ Para pasarle la actualización a quien hostea (FTP / raíz web): ver **`DESPLIEG
 - `PEDIDOS-DIRECCION.md` — pedidos de la Dirección de Turismo (Drive, mapas, artesanos, prestadores)
 - `portal/` — portal de prestadores, fichas públicas y demo local sin Supabase
 - `design.md` — diseño de los micrositios públicos
+- `GUIA-PRESTADORES.md` — guía en español para prestadores, también publicada en `/guia-prestadores/`
 
 ## Vista local
 
@@ -58,6 +59,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-25 — Guía para prestadores con el funcionamiento del sitio y las herramientas de su ficha.
 - mariano: 2026-12-25 — Rediseñamos las fichas públicas de prestadores con mosaico de fotos, consulta fija, comodidades, mapa y anfitrión.
 - mariano: 2026-12-25 — Documentamos en `design.md` el diseño de los micrositios a partir de una ficha de alojamiento en Epuyén.
 - mariano: 2026-12-25 — Conectamos el portal al proyecto Supabase TurismoEpuyen, con padrón sembrado, login real y fichas compartidas entre navegadores.
