@@ -15,6 +15,7 @@ describe("v2 catalog", () => {
     expect(homeSearchHref({ rubro: "activity", query: "pesca" })).toBe("/actividades/?q=pesca");
     expect(homeSearchHref({ rubro: "guide", query: "trekking" })).toBe("/guias/?q=trekking");
     expect(homeSearchHref({ rubro: "service", query: "remis" })).toBe("/servicios/?q=remis");
+    expect(homeSearchHref({ rubro: "stay", lat: -42.23, lng: -71.37 })).toBe("/alojamientos/?lat=-42.23&lng=-71.37");
   });
 
   it("keeps only active published coupons and caps the home grid", () => {

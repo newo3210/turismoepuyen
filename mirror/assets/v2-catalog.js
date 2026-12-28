@@ -39,8 +39,14 @@
 
   function homeSearchHref(input) {
     const path = SEARCH_PATHS[input.rubro] || SEARCH_PATHS.stay;
+    const params = [];
     const query = String(input.query || "").trim();
-    return withBase(query ? path + "?q=" + encodeURIComponent(query) : path);
+    if (query) params.push("q=" + encodeURIComponent(query));
+    if (Number.isFinite(input.lat) && Number.isFinite(input.lng)) {
+      params.push("lat=" + encodeURIComponent(String(input.lat)));
+      params.push("lng=" + encodeURIComponent(String(input.lng)));
+    }
+    return withBase(params.length ? path + "?" + params.join("&") : path);
   }
 
   function selectHomeCoupons(coupons, listings, providers, today, limit) {

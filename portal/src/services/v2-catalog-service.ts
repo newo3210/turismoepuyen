@@ -55,12 +55,19 @@ export type HomeCouponCard = CouponRow & {
 
 export type HomeListingCard = CatalogListing;
 
-// Home search href - directory path plus an optional encoded query.
+// Home search href - directory path plus an optional query and nearby coordinates.
 export function homeSearchHref(input: HomeSearchInput): string {
   const parsed = homeSearchSchema.parse(input);
   const path = SEARCH_PATHS[parsed.rubro];
+  const params = new URLSearchParams();
   const query = (parsed.query || "").trim();
-  return query ? `${path}?q=${encodeURIComponent(query)}` : path;
+  if (query) params.set("q", query);
+  if (typeof parsed.lat === "number" && typeof parsed.lng === "number") {
+    params.set("lat", String(parsed.lat));
+    params.set("lng", String(parsed.lng));
+  }
+  const search = params.toString();
+  return search ? `${path}?${search}` : path;
 }
 
 // Home coupons - published listing, active provider, stock, and expiry.

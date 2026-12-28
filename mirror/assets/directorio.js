@@ -119,6 +119,34 @@ function overlayLiveDirectoryText(items, kind) {
   }
 }
 
+// Nearby order - keep geolocated rows closest to the visitor first.
+function sortByNear(items, near) {
+  if (!near) return items;
+  return items
+    .map((item, index) => ({ item, index, distance: distanceKm(near, item) }))
+    .sort((left, right) => {
+      if (left.distance === right.distance) return left.index - right.index;
+      if (left.distance === null) return 1;
+      if (right.distance === null) return -1;
+      return left.distance - right.distance;
+    })
+    .map((row) => row.item);
+}
+
+// Distance in km - skip rows that have no usable coordinates.
+function distanceKm(near, item) {
+  if (typeof item.lat !== "number" || typeof item.lng !== "number") return null;
+  const toRad = (value) => (value * Math.PI) / 180;
+  const dLat = toRad(item.lat - near.lat);
+  const dLng = toRad(item.lng - near.lng);
+  const lat1 = toRad(near.lat);
+  const lat2 = toRad(item.lat);
+  const hav =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 6371 * 2 * Math.atan2(Math.sqrt(hav), Math.sqrt(1 - hav));
+}
+
 // Visible rows - category chip plus free-text search over name, zone, and address.
 function filterItems(items, category, query) {
   const needle = query.trim().toLowerCase();
@@ -202,11 +230,13 @@ function actionButtons(item, extraClass) {
 }
 
 // Card markup - photo, category tags, zone, and booking actions.
-function cardHtml(item) {
+function cardHtml(item, near) {
   const cats = (item.categories || [])
     .map((cat) => '<span class="directorio__tag">' + escapeHtml(cat) + "</span>")
     .join("");
-  const meta = [item.zone, item.address].filter(Boolean).join(" · ");
+  const km = near ? distanceKm(near, item) : null;
+  const nearLabel = km === null ? "" : "A " + km.toFixed(1).replace(".", ",") + " km";
+  const meta = [nearLabel, item.zone, item.address].filter(Boolean).join(" · ");
   const photo = item.image
     ? '<img src="' +
       escapeHtml(item.image) +
@@ -282,15 +312,34 @@ function renderDirectory(root, payload) {
   const mapEl = root.querySelector("[data-map]");
   const sheet = root.querySelector("[data-sheet]");
   const closeBtn = root.querySelector("[data-sheet-close]");
-  const state = { category: "Todos", query: "", selected: null };
+  const params = new URLSearchParams(location.search);
+  const latParam = params.get("lat");
+  const lngParam = params.get("lng");
+  const nearLat = latParam === null || latParam === "" ? NaN : Number(latParam);
+  const nearLng = lngParam === null || lngParam === "" ? NaN : Number(lngParam);
+  const state = {
+    category: "Todos",
+    query: "",
+    selected: null,
+    near: Number.isFinite(nearLat) && Number.isFinite(nearLng) ? { lat: nearLat, lng: nearLng } : null,
+  };
   const markersById = {};
   let map;
   let markerLayer;
 
+  // Home category shortcut - honor ?categoria= when that chip exists.
+  const requestedCategory = params.get("categoria") || "";
+  if (requestedCategory) {
+    const match = collectCategories(items).find(
+      (cat) => cat.toLowerCase() === requestedCategory.toLowerCase(),
+    );
+    if (match) state.category = match;
+  }
+
   if (filtersEl) {
     filtersEl.innerHTML = collectCategories(items)
       .map((cat) => {
-        const active = cat === "Todos" ? " is-active" : "";
+        const active = cat === state.category ? " is-active" : "";
         return (
           '<button type="button" class="directorio__chip' +
           active +
@@ -311,7 +360,7 @@ function renderDirectory(root, payload) {
         '<p class="directorio__empty">No hay resultados con ese filtro. Probá otra categoría o borrá la búsqueda.</p>';
       return;
     }
-    listEl.innerHTML = visible.map(cardHtml).join("");
+    listEl.innerHTML = visible.map((item) => cardHtml(item, state.near)).join("");
     listEl.querySelectorAll(".directorio__card").forEach((card) => {
       card.classList.toggle("is-active", card.getAttribute("data-id") === state.selected);
     });
@@ -349,7 +398,7 @@ function renderDirectory(root, payload) {
   }
 
   function refresh() {
-    const visible = filterItems(items, state.category, state.query);
+    const visible = sortByNear(filterItems(items, state.category, state.query), state.near);
     paintList(visible);
     paintMap(visible);
   }

@@ -31,12 +31,26 @@ class HomeV2CatalogTurnTest(unittest.TestCase):
 
     def test_catalog_order_after_video(self):
         search = HOME.find("data-v2-search")
+        favorites = HOME.find("Especificá tus prestaciones favoritas")
+        services = HOME.find("Servicios por categoría")
         mapped = HOME.find("data-v2-home-map")
         catalog = HOME.find("data-v2-catalog")
         itineraries = HOME.find("Itinerarios Editoriales")
         agenda = HOME.find("Agenda en Serie y Comarcal")
         footer = HOME.find("Registrá tu servicio")
-        self.assertTrue(0 < search < mapped < catalog < itineraries < agenda < footer)
+        self.assertTrue(0 < search < favorites < services < mapped < catalog < itineraries < agenda < footer)
+
+    def test_discovery_shortcuts_and_nearby_search(self):
+        self.assertIn("Zona, nombre o lugar", HOME)
+        self.assertIn("Mi lugar", HOME)
+        self.assertIn('href="/alojamientos/?amenity=pool"', HOME)
+        self.assertIn('href="/servicios/?categoria=Rem%C3%ADs"', HOME)
+        home_js = (ROOT / "mirror" / "assets" / "v2-home.js").read_text(encoding="utf-8")
+        self.assertIn("v2-coupon", home_js)
+        self.assertIn("v2-coupon__expiry", home_js)
+        self.assertNotIn("Ver ficha y recortar", home_js)
+        self.assertIn("getCurrentPosition", home_js)
+        self.assertIn("Cargando el catálogo", home_js)
 
     def test_footer_uses_real_social_and_contact(self):
         self.assertIn("https://www.instagram.com/turismoepuyen/", HOME)
