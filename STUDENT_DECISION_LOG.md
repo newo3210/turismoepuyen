@@ -4,7 +4,7 @@
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
 **Última actualización:** 2026-12-27  
-**Change relacionado:** `openspec/changes/provider-activity-rank/` (orden por actividad del micrositio; el portal local sigue sin Supabase vivo)
+**Change relacionado:** `openspec/changes/turismo-v2-design/` (V2 pública: catálogo en grilla, buscador grande, cupones en home y “Registrá tu alojamiento”)
 
 ---
 
@@ -12,10 +12,13 @@
 
 Se implementó el portal de prestadores y las fichas públicas **en local**, sin inventar un backend pago. El espejo `mirror/` sigue siendo el sitio público. El portal vive en `portal/` con capas separadas. Como no hay proyecto Supabase ni cuenta Cloudflare en esta sesión, la demo usa JSON sembrado + `localStorage`, y el adaptador Supabase queda como stub que lee variables de entorno.
 
+En V2 el home conserva el video y el parallax de llegada. Debajo, el sitio se lee como catálogo: buscador grande, tarjetas en grilla con aire entre textos, mapa de vista previa, cupones en el home, y el llamado público “Registrá tu alojamiento” en lugar de “Portal Prestadores”.
+
 ## 2. Mapa de flujo de datos
 
 ```text
 Visitante
+  → home: video y parallax, después buscador, cupones y grilla de fichas
   → directorios en mirror/ (alojamientos, gastronomía, servicios, guías)
     → el orden usa la actividad del micrositio, no el nombre
     → un clic en WhatsApp, teléfono o email cuenta como contacto
@@ -35,10 +38,10 @@ El guardado publica al instante. Un admin puede despublicar o deshabilitar. Una 
 
 Antes, filtros y tarjetas vivían juntos en `directorio.js`. El portal no puede mezclar reglas de dueño, cupones y calendario en el HTML:
 
-- Presentación: `portal/src/presentation` y páginas públicas
-- Servicios: `portal/src/services`
+- Presentación: `portal/src/presentation`, páginas públicas, `v2-home.js` y `site-chrome.js`
+- Servicios: `portal/src/services`, incluido `v2-catalog-service`
 - Repositorios: memoria, archivo JSON, stub Supabase
-- Contratos: Zod + catálogo propio en `listing-taxonomy.ts`
+- Contratos: Zod + catálogo propio en `listing-taxonomy.ts` y `v2-catalog.ts`
 
 Así se pueden testear dueño, topes de fotos, cupón único por email, solape de fechas, filtros de dos niveles y el orden por actividad **sin red**. La fórmula vive en `ranking-service`; las páginas públicas solo reordenan tarjetas y registran clics. En `/guias/` la tarjeta se asocia a la cuenta de guía, aunque el mismo nombre exista como servicio. El panel de detalle del directorio también registra el clic de contacto. Confirmar una estadía que ocupa noches cuenta como actualización de disponibilidad.
 
@@ -62,6 +65,8 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | Demo local | Sin Supabase; seed + localStorage | `python serve.py` |
 | Orden por actividad | Puntaje por actualización, ingreso y contactos | directorios públicos |
 | Contacto contado | Consulta o clic de WhatsApp, teléfono o email | ficha y tarjeta |
+| Registrá tu alojamiento | Invitación pública al portal del prestador | header de las páginas principales |
+| Grilla V2 | Tarjetas del mismo tamaño, con foto y metadata | home y directorios |
 
 ## 6. Auditoría de modularidad (implementación v1)
 
@@ -83,3 +88,4 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-22 | provider-portal (implementación local) | Portal, fichas, seed 61, tests, demo sin Supabase |
 | 2026-12-25 | provider-activity-rank | Los directorios se ordenan por uso del micrositio, ingreso y contactos |
 | 2026-12-27 | preview GitHub Pages | Fichas estáticas `/prestadores/<slug>/` para que el directorio no dé 404 |
+| 2026-12-27 | turismo-v2-design | Criterio V2 cerrado e implementado el primer corte: buscador, grilla, cupones y registro |

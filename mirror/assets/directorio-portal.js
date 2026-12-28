@@ -160,7 +160,7 @@
         '<label class="directorio__rule"><input data-filter-cancel type="checkbox"> Cancelación gratuita</label>' +
         '<label class="directorio__rule"><input data-filter-self type="checkbox"> Check-in autónomo</label>' +
         "</section>" +
-        '<fieldset class="directorio__amenities"><legend>Comodidades</legend>' +
+        '<fieldset class="directorio__amenities" data-filter-amenities><legend>Comodidades</legend>' +
         STAY_AMENITY_OPTIONS.map(
           (row) =>
             '<label><input type="checkbox" data-filter-amenity value="' +
@@ -296,7 +296,7 @@
       card.setAttribute("role", meta.published && meta.listingHref ? "link" : "button");
       card.setAttribute(
         "aria-label",
-        (meta.published && meta.listingHref ? "Ver alojamiento " : "Abrir ficha de ") +
+        (meta.published && meta.listingHref ? "Ver ficha de " : "Abrir ficha de ") +
           (meta.title || card.querySelector(".directorio__card-title")?.textContent || ""),
       );
       card.onkeydown = (event) => {
@@ -315,11 +315,13 @@
           link.href = meta.listingHref;
           link.setAttribute("data-listing-link", "1");
           link.setAttribute("data-stop", "1");
-          link.textContent = "Ver alojamiento";
+          link.textContent = "Ver ficha";
           actions.insertBefore(link, actions.firstChild);
         }
         actions?.querySelectorAll("a").forEach((anchor) => {
-          if (anchor.textContent.trim() === "Ver ficha") anchor.remove();
+          if (anchor.textContent.trim() === "Ver ficha" && !anchor.hasAttribute("data-listing-link")) {
+            anchor.remove();
+          }
         });
         card.onclick = (event) => {
           if (event.target.closest("[data-stop]")) return;

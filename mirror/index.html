@@ -64,8 +64,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="stylesheet" href="/assets/explora-map.css?v=10">
 <link rel="stylesheet" href="/assets/artesanos-32.css?v=gap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
-<link rel="stylesheet" href="/assets/directorio.css?v=stay1">
+<link rel="stylesheet" href="/assets/directorio.css?v=v2grid4">
 <link rel="stylesheet" href="/assets/home-parallax.css?v=53">
+<link rel="stylesheet" href="/assets/v2-home.css?v=2">
+<link rel="stylesheet" href="/assets/site-chrome.css?v=4">
 <link rel='stylesheet' id='elementor-post-330-css' href='https://turismoepuyen.com.ar/wp-content/uploads/elementor/css/post-330.css?ver=1792108800' media='all' />
 <link rel='stylesheet' id='astra-addon-css-css' href='https://turismoepuyen.com.ar/wp-content/uploads/astra-addon/astra-addon-6a1608cdce99c7-77735908.css?ver=4.13.2' media='all' />
 <style id="astra-addon-css-inline-css">
@@ -248,6 +250,28 @@ class="post-5 page type-page status-publish ast-article-single" id="post-5" item
 		</div>
 					</div>
 		</section>
+<section class="v2-search" data-v2-search aria-label="Buscar en Epuyén">
+  <div class="v2-search__inner">
+    <h2 class="v2-search__title">Armá tu visita</h2>
+    <p class="v2-search__lead">Buscá dónde dormir, dónde comer o qué hacer. El video de llegada sigue arriba; desde acá el sitio funciona como catálogo.</p>
+    <form class="v2-search__bar" data-v2-search-form>
+      <label>
+        <span>Qué buscás</span>
+        <select data-v2-rubro>
+          <option value="stay">Dónde dormir</option>
+          <option value="food">Dónde comer</option>
+          <option value="activity">Qué hacer</option>
+          <option value="guide">Guías</option>
+        </select>
+      </label>
+      <label>
+        <span>Zona o nombre</span>
+        <input data-v2-query type="search" placeholder="Ej. lago, cabaña, pesca">
+      </label>
+      <button type="submit">Buscar</button>
+    </form>
+  </div>
+</section>
 				<!-- home-highlights:start -->
 <section class="ig-feed home-module home-module--cover" id="destacados-epuyen" aria-label="Destacados de Epuyén" data-home-story data-beats="3" data-hold="1.25" data-pace="1.2">
   <div class="home-cover-stage" data-home-story-pin>
@@ -347,6 +371,9 @@ class="post-5 page type-page status-publish ast-article-single" id="post-5" item
   </div>
 </section>
 <!-- home-map:end -->
+<section class="v2-catalog" data-v2-catalog aria-label="Catálogo Visita Epuyén">
+  <div class="v2-catalog__inner"></div>
+</section>
 <!-- home-stay:start -->
 <section class="home-stay home-module" id="donde-alojarse" aria-label="Alojamientos" data-home-story data-beats="2" data-hold="1.25" data-pace="1.15">
   <div class="home-stay__inner" data-home-story-pin>
@@ -954,7 +981,10 @@ var wpforms_settings = {"val_required":"Este campo es obligatorio.","val_email":
 /* ]]> */
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-<script src="/assets/directorio.js?v=stay1"></script>
+<script src="/assets/directorio.js?v=v2grid"></script>
+<script src="/assets/v2-catalog.js?v=1"></script>
+<script src="/assets/v2-home.js?v=1"></script>
+<script src="/assets/site-chrome.js?v=2"></script>
 <script src="/assets/home-parallax.js?v=53"></script>
 	</body>
 </html>

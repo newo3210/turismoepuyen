@@ -55,6 +55,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-27 — Arrancamos la V2: criterio unificado, buscador grande, tarjetas en grilla, cupones en el home y “Registrá tu alojamiento”.
 - mariano: 2026-12-27 — Las fichas de alojamientos y demás prestadores abren en GitHub Pages, sin 404, y el preview ya no rompe el JavaScript del portal.
 - mariano: 2026-12-25 — Cargamos fichas, fotos y actividad de prueba en todos los prestadores para ver el directorio y el orden.
 - mariano: 2026-12-25 — El buscador de alojamientos queda del ancho del directorio, no de toda la página.

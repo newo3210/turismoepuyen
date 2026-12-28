@@ -92,6 +92,26 @@
   max-height: 8.5rem;
 }
 
+.directorio__portal-filters input[type="search"],
+.directorio__portal-filters input[type="text"] {
+  border: 1px solid var(--dir-line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--dir-paper);
+}
+
+.directorio__portal-filters label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.directorio__portal-filters input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--dir-green);
+}
+
 .directorio__search {
   flex: 1 1 220px;
   max-width: 320px;
@@ -109,20 +129,20 @@
 
 .directorio__layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+  grid-template-columns: 1fr;
   gap: 24px;
   align-items: start;
 }
 
 .directorio__map-wrap {
-  position: sticky;
-  top: 88px;
+  position: relative;
+  top: auto;
 }
 
 .directorio__map {
   width: 100%;
-  height: min(68vh, 620px);
-  min-height: 360px;
+  height: min(42vh, 380px);
+  min-height: 240px;
   border-radius: 8px;
   overflow: hidden;
   background: #e8e4ee;
@@ -137,7 +157,13 @@
 
 .directorio__list {
   display: grid;
-  gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
+.directorio__list > .directorio__count,
+.directorio__list > .directorio__empty {
+  grid-column: 1 / -1;
 }
 
 /* Cards-only directory - full-width grid, no map column. */
@@ -177,9 +203,9 @@
 }
 
 .directorio__card {
-  display: grid;
-  grid-template-columns: 112px minmax(0, 1fr);
-  gap: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: var(--dir-paper);
   border: 1px solid var(--dir-line);
   border-radius: 12px;
@@ -200,7 +226,8 @@
 }
 
 .directorio__card-photo {
-  min-height: 100%;
+  min-height: 180px;
+  aspect-ratio: 16 / 10;
   background: #d9d3e2 center / cover no-repeat;
 }
 
@@ -213,7 +240,10 @@
 }
 
 .directorio__card-body {
-  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 20px;
 }
 
 .directorio__card-cats {
@@ -237,15 +267,16 @@
 }
 
 .directorio__card-title {
-  margin: 0 0 4px;
+  margin: 0;
   font-family: "Playfair Display", serif;
   font-size: 1.2rem;
-  line-height: 1.25;
+  line-height: 1.3;
 }
 
 .directorio__card-meta {
   margin: 0;
   font-size: 0.92rem;
+  line-height: 1.45;
   color: var(--dir-muted);
 }
 
@@ -253,7 +284,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px;
+  margin-top: 8px;
 }
 
 .directorio__btn {
@@ -432,19 +463,23 @@
 }
 
 @media (max-width: 560px) {
-  .directorio__card {
-    grid-template-columns: 1fr;
-  }
-
   .directorio__card-photo {
-    min-height: 140px;
+    min-height: 160px;
   }
 }
 
 /* Stay page overflow - the cover wave is wider than the viewport and must not scroll the page. */
 
-html:has([data-kind="stay"]) {
+html:has([data-kind="stay"]),
+html:has([data-kind="food"]),
+html:has([data-kind="service"]) {
   overflow-x: clip;
+}
+
+.directorio__map,
+.directorio__map.leaflet-container {
+  max-width: 100%;
+  overflow: hidden;
 }
 
 /* Stay directory - photo-forward cards, quieter filters, and visible focus. */
@@ -730,12 +765,34 @@ html:has([data-kind="stay"]) {
   color: var(--dir-muted);
 }
 
+[data-kind="stay"] .directorio__layout {
+  grid-template-columns: 1fr;
+}
+
+[data-kind="stay"] .directorio__map-wrap {
+  position: relative;
+  top: auto;
+}
+
+[data-kind="stay"] .directorio__map {
+  height: min(42vh, 380px);
+  min-height: 240px;
+}
+
+[data-kind="stay"] .directorio__list {
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+
 [data-kind="stay"] .directorio__card {
-  grid-template-columns: minmax(148px, 38%) minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 [data-kind="stay"] .directorio__card-photo {
-  min-height: 168px;
+  min-height: 180px;
+  aspect-ratio: 16 / 10;
 }
 
 [data-kind="stay"] .directorio__card-title {
@@ -757,6 +814,12 @@ html:has([data-kind="stay"]) {
 [data-kind="stay"] .directorio__btn--listing:hover {
   background: #0f3d04;
   color: #fff;
+}
+
+/* Home map canvas - keep the arrival map tall; directory preview stays shorter. */
+.home-map .home-map__directorio[data-kind="stay"] .directorio__map {
+  height: calc(100vh - 180px);
+  min-height: 520px;
 }
 
 .directorio__chip:focus-visible,
