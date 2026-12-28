@@ -1,4 +1,4 @@
-// V2 home catalog - large search, coupon grid, and listing cards after the map.
+// V2 home catalog - search, provider grids, and coupons after the map.
 (function () {
   if (!document.body.classList.contains("home")) return;
   const catalogApi = window.TURISMO_V2_CATALOG;
@@ -18,6 +18,7 @@
       inner.innerHTML = '<p class="v2-empty">No se pudo cargar el catálogo. Probá de nuevo más tarde.</p>';
     });
 
+  // Search submit - send the visitor to the matching directory with an optional query.
   function bindSearch(root) {
     const form = root.querySelector("[data-v2-search-form]");
     form?.addEventListener("submit", (event) => {
@@ -28,6 +29,7 @@
     });
   }
 
+  // Catalog renderer - provider grids first, then the coupon grid.
   function renderCatalog(root, items, seed) {
     const today = new Date().toISOString().slice(0, 10);
     const coupons = catalogApi.selectHomeCoupons(
@@ -39,12 +41,14 @@
     );
     const inner = root.querySelector(".v2-catalog__inner") || root;
     inner.innerHTML =
-      couponBlock(coupons) +
-      cardBlock("Dónde dormir", "Alojamientos publicados, con zona, capacidad y ficha.", catalogApi.selectHomeCards(items, "stay", 6)) +
+      cardBlock("Dónde dormir", "Cabañas y alojamientos publicados, con zona, capacidad y ficha.", catalogApi.selectHomeCards(items, "stay", 6)) +
       cardBlock("Dónde comer", "Gastronomía publicada, lista para abrir la ficha.", catalogApi.selectHomeCards(items, "food", 6)) +
-      cardBlock("Qué hacer", "Guías y experiencias publicadas.", catalogApi.selectHomeCards(items, "guide", 6));
+      cardBlock("Qué hacer", "Guías y experiencias publicadas.", catalogApi.selectHomeCards(items, "guide", 6)) +
+      cardBlock("Servicios", "Servicios publicados para completar la visita.", catalogApi.selectHomeCards(items, "service", 6)) +
+      couponBlock(coupons);
   }
 
+  // Coupon grid - active published offers that still open the listing sheet.
   function couponBlock(coupons) {
     const cards = coupons
       .map((coupon) => {
@@ -79,6 +83,7 @@
     );
   }
 
+  // Listing cards - one grid size, with photo and spaced metadata.
   function cardBlock(title, lead, cards) {
     const html = cards
       .map((item) => {

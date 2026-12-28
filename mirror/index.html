@@ -66,8 +66,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 <link rel="stylesheet" href="/assets/directorio.css?v=v2grid4">
 <link rel="stylesheet" href="/assets/home-parallax.css?v=53">
-<link rel="stylesheet" href="/assets/v2-home.css?v=2">
-<link rel="stylesheet" href="/assets/site-chrome.css?v=4">
+<link rel="stylesheet" href="/assets/v2-home.css?v=5">
+<link rel="stylesheet" href="/assets/site-chrome.css?v=6">
 <link rel='stylesheet' id='elementor-post-330-css' href='https://turismoepuyen.com.ar/wp-content/uploads/elementor/css/post-330.css?ver=1792108800' media='all' />
 <link rel='stylesheet' id='astra-addon-css-css' href='https://turismoepuyen.com.ar/wp-content/uploads/astra-addon/astra-addon-6a1608cdce99c7-77735908.css?ver=4.13.2' media='all' />
 <style id="astra-addon-css-inline-css">
@@ -253,7 +253,7 @@ class="post-5 page type-page status-publish ast-article-single" id="post-5" item
 <section class="v2-search" data-v2-search aria-label="Buscar en Epuyén">
   <div class="v2-search__inner">
     <h2 class="v2-search__title">Armá tu visita</h2>
-    <p class="v2-search__lead">Buscá dónde dormir, dónde comer o qué hacer. El video de llegada sigue arriba; desde acá el sitio funciona como catálogo.</p>
+    <p class="v2-search__lead">Buscá dónde dormir, dónde comer, qué hacer o un servicio. El video de llegada sigue arriba; desde acá el sitio funciona como catálogo.</p>
     <form class="v2-search__bar" data-v2-search-form>
       <label>
         <span>Qué buscás</span>
@@ -262,6 +262,7 @@ class="post-5 page type-page status-publish ast-article-single" id="post-5" item
           <option value="food">Dónde comer</option>
           <option value="activity">Qué hacer</option>
           <option value="guide">Guías</option>
+          <option value="service">Servicios</option>
         </select>
       </label>
       <label>
@@ -272,373 +273,96 @@ class="post-5 page type-page status-publish ast-article-single" id="post-5" item
     </form>
   </div>
 </section>
-				<!-- home-highlights:start -->
-<section class="ig-feed home-module home-module--cover" id="destacados-epuyen" aria-label="Destacados de Epuyén" data-home-story data-beats="3" data-hold="1.25" data-pace="1.2">
-  <div class="home-cover-stage" data-home-story-pin>
-    <div class="home-cover-wave" aria-hidden="true">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none">
-        <path class="home-cover-wave__fill home-cover-wave__fill--soft" d="M473,67.3c-203.9,88.3-263.1-34-320.3,0C66,119.1,0,59.7,0,59.7V0h1000v59.7 c0,0-62.1,26.1-94.9,29.3c-32.8,3.3-62.8-12.3-75.8-22.1C806,49.6,745.3,8.7,694.9,4.7S492.4,59,473,67.3z"/>
-        <path class="home-cover-wave__fill home-cover-wave__fill--mid" d="M734,67.3c-45.5,0-77.2-23.2-129.1-39.1c-28.6-8.7-150.3-10.1-254,39.1 s-91.7-34.4-149.2,0C115.7,118.3,0,39.8,0,39.8V0h1000v36.5c0,0-28.2-18.5-92.1-18.5C810.2,18.1,775.7,67.3,734,67.3z"/>
-        <path class="home-cover-wave__fill" d="M766.1,28.9c-200-57.5-266,65.5-395.1,19.5C242,1.8,242,5.4,184.8,20.6C128,35.8,132.3,44.9,89.9,52.5C28.6,63.7,0,0,0,0 h1000c0,0-9.9,40.9-83.6,48.1S829.6,47,766.1,28.9z"/>
-      </svg>
-    </div>
-    <div class="home-cover-panel">
-      <div class="ig-feed__inner">
-        <div class="ig-feed__grid">
-          <article class="ig-feed__card ig-feed__card--teal">
-            <div class="ig-feed__photo" data-story-beat="0"><img src="/media/instagram/demo-lago.jpg" alt="Lago Epuyén" loading="lazy" decoding="async"></div>
-            <div class="ig-feed__body">
-              <h3 class="ig-feed__title" data-story-beat="1">Lago Epuyén</h3>
-              <p class="ig-feed__excerpt" data-story-beat="1">Paisajes de la cordillera, para planear la próxima visita.</p>
-              <a class="ig-feed__more" data-story-beat="2" href="/actividades/">Conocer más</a>
-            </div>
-          </article>
-          <article class="ig-feed__card ig-feed__card--green">
-            <div class="ig-feed__photo" data-story-beat="0"><img src="/media/instagram/demo-playas.jpg" alt="Las playas del lago" loading="lazy" decoding="async"></div>
-            <div class="ig-feed__body">
-              <h3 class="ig-feed__title" data-story-beat="1">Las playas del lago</h3>
-              <p class="ig-feed__excerpt" data-story-beat="1">Agua cristalina y montaña, en el corazón de la Patagonia.</p>
-              <a class="ig-feed__more" data-story-beat="2" href="/actividades/">Conocer más</a>
-            </div>
-          </article>
-        </div>
-      </div>
-    </div>
+<section class="v2-map" aria-label="Mapa de prestadores en Epuyén">
+  <div class="v2-map__inner">
+    <h2 class="v2-catalog__heading">Prestadores en el mapa</h2>
+    <p class="v2-catalog__lead">Mirá alojamientos, gastronomía y servicios. Después recorré las grillas y abrí cada ficha.</p>
+    <div class="v2-map__canvas" data-v2-home-map></div>
+    <p class="v2-map__note">Los pines usan la geolocalización del padrón de Turismo. Si falta el dato, el prestador sigue en la grilla.</p>
   </div>
 </section>
-<!-- home-highlights:end -->
-<!-- home-map:start -->
-<section class="home-map home-module" id="mapa-epuyen" aria-label="Mapa de alojamientos en Epuyén" data-home-story data-beats="3" data-dwell="0.55" data-pace="1.45" data-hold="1.5">
-  <div class="home-map__stage" data-home-story-pin>
-    <div class="directorio home-map__directorio" data-story-beat="0" data-directorio data-src="/data/alojamientos.json" data-kind="stay" data-map-only>
-      <div class="directorio__map" data-map></div>
-      <dialog class="directorio__sheet" data-sheet>
-        <button type="button" class="directorio__sheet-close" data-sheet-close aria-label="Cerrar">×</button>
-        <div class="directorio__sheet-photo" data-sheet-photo></div>
-        <div class="directorio__sheet-body">
-          <h3 data-sheet-title></h3>
-          <p data-sheet-meta></p>
-          <p data-sheet-note></p>
-          <div class="directorio__sheet-actions" data-sheet-actions></div>
-        </div>
-      </dialog>
-    </div>
-    <ul class="home-distances" data-story-beat="1" aria-label="Distancias desde Epuyén">
-      <li>
-        <a class="home-distances__item" href="https://www.google.com/maps/dir/?api=1&amp;origin=Epuy%C3%A9n%2C+Chubut%2C+Argentina&amp;destination=El+Bols%C3%B3n%2C+R%C3%ADo+Negro%2C+Argentina&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" title="Se abre Google Maps con la ruta desde Epuyén a El Bolsón.">
-          <span class="home-distances__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M5.5 11 7 6.4A2 2 0 0 1 8.9 5h6.2A2 2 0 0 1 17 6.4L18.5 11H19a2 2 0 0 1 2 2v4h-1.5a2 2 0 0 1-4 0h-7a2 2 0 0 1-4 0H3v-4a2 2 0 0 1 2-2h.5ZM8.9 7 7.6 11h8.8L15.1 7H8.9ZM7 16.5A1.5 1.5 0 1 0 7 19a1.5 1.5 0 0 0 0-2.5Zm10 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
-          </span>
-          <p class="home-distances__text"><strong>41 km</strong> de El Bolsón</p>
-        </a>
-      </li>
-      <li>
-        <a class="home-distances__item" href="https://www.google.com/maps/dir/?api=1&amp;origin=Epuy%C3%A9n%2C+Chubut%2C+Argentina&amp;destination=Aeropuerto+Internacional+de+Bariloche%2C+R%C3%ADo+Negro%2C+Argentina&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" title="Se abre Google Maps con la ruta desde Epuyén al Aeropuerto Internacional de Bariloche.">
-          <span class="home-distances__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M21 15.5v-1.8l-8.2-5.1V4.6A1.6 1.6 0 0 0 11.2 3 1.6 1.6 0 0 0 9.6 4.6v4l-8.2 5.1v1.8l8.2-2.5v4.3L7.3 19v1.4l4.3-1.2 4.3 1.2V19l-2.3-1.7v-4.3l8.2 2.5Z"/></svg>
-          </span>
-          <p class="home-distances__text"><strong>177 km</strong> del Aeropuerto Internacional de Bariloche</p>
-        </a>
-      </li>
-      <li>
-        <a class="home-distances__item" href="https://www.google.com/maps/dir/?api=1&amp;origin=Epuy%C3%A9n%2C+Chubut%2C+Argentina&amp;destination=Esquel%2C+Chubut%2C+Argentina&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" title="Se abre Google Maps con la ruta desde Epuyén a Esquel.">
-          <span class="home-distances__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M5.5 11 7 6.4A2 2 0 0 1 8.9 5h6.2A2 2 0 0 1 17 6.4L18.5 11H19a2 2 0 0 1 2 2v4h-1.5a2 2 0 0 1-4 0h-7a2 2 0 0 1-4 0H3v-4a2 2 0 0 1 2-2h.5ZM8.9 7 7.6 11h8.8L15.1 7H8.9ZM7 16.5A1.5 1.5 0 1 0 7 19a1.5 1.5 0 0 0 0-2.5Zm10 0a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg>
-          </span>
-          <p class="home-distances__text"><strong>124 km</strong> de Esquel</p>
-        </a>
-      </li>
-      <li>
-        <a class="home-distances__item" href="https://www.google.com/maps/dir/?api=1&amp;origin=Epuy%C3%A9n%2C+Chubut%2C+Argentina&amp;destination=Aeropuerto+Nacional+de+Esquel%2C+Chubut%2C+Argentina&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" title="Se abre Google Maps con la ruta desde Epuyén al Aeropuerto Nacional de Esquel.">
-          <span class="home-distances__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M21 15.5v-1.8l-8.2-5.1V4.6A1.6 1.6 0 0 0 11.2 3 1.6 1.6 0 0 0 9.6 4.6v4l-8.2 5.1v1.8l8.2-2.5v4.3L7.3 19v1.4l4.3-1.2 4.3 1.2V19l-2.3-1.7v-4.3l8.2 2.5Z"/></svg>
-          </span>
-          <p class="home-distances__text"><strong>106 km</strong> del Aeropuerto Nacional de Esquel</p>
-        </a>
-      </li>
-      <li>
-        <a class="home-distances__item" href="https://www.google.com/maps/dir/?api=1&amp;origin=Epuy%C3%A9n%2C+Chubut%2C+Argentina&amp;destination=Parque+Nacional+Los+Alerces%2C+Chubut%2C+Argentina&amp;travelmode=driving" target="_blank" rel="noopener noreferrer" title="Se abre Google Maps con la ruta desde Epuyén al Parque Nacional Los Alerces.">
-          <span class="home-distances__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M12 2 16.5 11h-2.2L19 20H5l4.7-9H7.5L12 2Zm-1 16.2h2V22h-2v-3.8Z"/></svg>
-          </span>
-          <p class="home-distances__text"><strong>159 km</strong> del Parque Nacional Los Alerces</p>
-        </a>
-      </li>
-    </ul>
-    <div class="home-map__actions" data-story-beat="2">
-      <a class="home-map__save" href="https://www.google.com/maps/search/?api=1&amp;query=Lago+Epuy%C3%A9n%2C+Chubut%2C+Argentina" target="_blank" rel="noopener noreferrer" title="Se abre Google Maps. Si estás con tu cuenta, podés guardarlo en Favoritos o listas.">Agregá Epuyén a tu ruta</a>
-    </div>
-  </div>
-</section>
-<!-- home-map:end -->
 <section class="v2-catalog" data-v2-catalog aria-label="Catálogo Visita Epuyén">
   <div class="v2-catalog__inner"></div>
 </section>
-<!-- home-stay:start -->
-<section class="home-stay home-module" id="donde-alojarse" aria-label="Alojamientos" data-home-story data-beats="2" data-hold="1.25" data-pace="1.15">
-  <div class="home-stay__inner" data-home-story-pin>
-    <figure class="home-stay__photo" data-story-beat="0">
-      <img src="/wp-content/uploads/2024/04/alojamientos.jpeg" alt="Alojamientos en Epuyén" width="1600" height="900" loading="lazy" decoding="async">
-    </figure>
-    <div class="home-stay__copy" data-story-beat="1">
-      <h2 class="home-stay__heading">Alojamientos</h2>
-      <p class="home-stay__text">Accede al listado de alojamiento en Epuyén, podes encontrar gran variedad y el lugar que se acomodo mejor a su presupuesto. En caso de ser necesario escribinos desde la zona de contacto</p>
-      <a class="home-stay__more" href="/alojamientos/">Más Información</a>
+<section class="v2-itineraries" aria-labelledby="v2-itinerarios">
+  <div class="v2-itineraries__inner">
+    <p class="v2-itineraries__kicker">Experiencias combinadas</p>
+    <h2 class="v2-catalog__heading" id="v2-itinerarios">Itinerarios Editoriales</h2>
+    <p class="v2-catalog__lead">Guías curadas que articulan dónde dormir, dónde comer y qué hacer en una jornada o un fin de semana.</p>
+    <div class="v2-grid v2-grid--itineraries">
+      <article class="v2-itinerary">
+        <img src="/media/instagram/demo-lago.jpg" alt="Lago Epuyén">
+        <div class="v2-itinerary__body">
+          <p class="v2-itinerary__tag">2 días · Relax y agua</p>
+          <h3 class="v2-card__title">Fin de semana en el lago</h3>
+          <p class="v2-card__meta">Travesía en kayak al amanecer en Puerto Patriada, almuerzo de trucha en la costa y noche en cabaña con vista al cordón.</p>
+          <a class="v2-card__action" href="/alojamientos/">Ver ruta sugerida</a>
+        </div>
+      </article>
+      <article class="v2-itinerary">
+        <img src="/media/artesanos/escenario-noche.jpg" alt="Encuentro de artesanos en Epuyén">
+        <div class="v2-itinerary__body">
+          <p class="v2-itinerary__tag">1 día · Gastronomía</p>
+          <h3 class="v2-card__title">Cultura y sabores</h3>
+          <p class="v2-card__meta">Productores, feria de artesanos, casa de té y cierre en una propuesta gastronómica local.</p>
+          <a class="v2-card__action" href="/gastronomia/">Ver ruta sugerida</a>
+        </div>
+      </article>
+      <article class="v2-itinerary">
+        <img src="/media/instagram/demo-playas.jpg" alt="Playas del lago Epuyén">
+        <div class="v2-itinerary__body">
+          <p class="v2-itinerary__tag">1 día · Aventura</p>
+          <h3 class="v2-card__title">Día de sendero y mesa</h3>
+          <p class="v2-card__meta">Ascenso a un mirador, descenso al atardecer y cena regional para cerrar la jornada.</p>
+          <a class="v2-card__action" href="/actividades/">Ver ruta sugerida</a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
-<!-- home-stay:end -->
-<!-- home-cultura:start -->
-<section class="home-cultura home-module home-module--video" id="video-cultura" aria-label="Video de Epuyén" data-home-story data-beats="1" data-hold="1.6">
-  <div class="home-cultura__pin" data-home-story-pin data-story-beat="0">
-    <div class="home-cultura__inner">
-      <video class="home-cultura__video" autoplay muted playsinline loop preload="metadata" poster="/wp-content/uploads/2024/04/epuyen-cultura_opti-poster.jpg" src="/wp-content/uploads/2024/04/epuyen-cultura_opti.mp4"></video>
+<section class="v2-agenda" id="agenda" aria-labelledby="v2-agenda">
+  <div class="v2-agenda__inner">
+    <p class="v2-agenda__kicker">Eslabones de una cadena · Sin superposición</p>
+    <h2 class="v2-catalog__heading" id="v2-agenda">Agenda en Serie y Comarcal</h2>
+    <p class="v2-catalog__lead">Cada día ofrece una experiencia distinta. La idea es quedarse en Epuyén y viajar hasta el evento.</p>
+    <div class="v2-agenda__list">
+      <article class="v2-agenda__item">
+        <div class="v2-agenda__date"><span>Enero</span><strong>10</strong></div>
+        <div>
+          <p class="v2-card__kicker">Local · Epuyén · 18:00 hs</p>
+          <h3 class="v2-card__title">Feria de Artesanos y Encuentro de Cerveceros</h3>
+          <p class="v2-card__meta">Predio Municipal · Música en vivo y gastronomía de montaña.</p>
+        </div>
+        <a class="v2-agenda__action" href="/alojamientos/">Me quedo en Epuyén</a>
+      </article>
+      <article class="v2-agenda__item">
+        <div class="v2-agenda__date"><span>Enero</span><strong>12</strong></div>
+        <div>
+          <p class="v2-card__kicker">Comarcal · El Hoyo · 19:30 hs</p>
+          <h3 class="v2-card__title">Fiesta Nacional de la Fruta Fina</h3>
+          <p class="v2-card__meta">Dormí en Epuyén y viajá al evento de la comarca.</p>
+        </div>
+        <a class="v2-agenda__action" href="/alojamientos/">Ver hospedajes</a>
+      </article>
+      <article class="v2-agenda__item">
+        <div class="v2-agenda__date"><span>Enero</span><strong>15</strong></div>
+        <div>
+          <p class="v2-card__kicker">Local · Puerto Patriada · 09:00 hs</p>
+          <h3 class="v2-card__title">Regata y Travesía en Kayak</h3>
+          <p class="v2-card__meta">Evento deportivo con inscripción junto a guías locales.</p>
+        </div>
+        <a class="v2-agenda__action" href="/guias/">Ver guías</a>
+      </article>
     </div>
   </div>
 </section>
-<!-- home-cultura:end -->
-<section class="home-module elementor-section elementor-top-section elementor-element elementor-element-b46e728 elementor-section-boxed elementor-section-height-default elementor-section-height-default" id="conoce-epuyen" data-home-story data-beats="2" data-hold="1.1" data-pace="1.5" data-id="b46e728" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;,&quot;shape_divider_top&quot;:&quot;zigzag&quot;}">
-					<div class="elementor-shape elementor-shape-top" aria-hidden="true" data-negative="false">
-			<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 5.8" preserveAspectRatio="none">
-  <path class="elementor-shape-fill" d="M5.4.4l5.4 5.3L16.5.4l5.4 5.3L27.5.4 33 5.7 38.6.4l5.5 5.4h.1L49.9.4l5.4 5.3L60.9.4l5.5 5.3L72 .4l5.5 5.3L83.1.4l5.4 5.3L94.1.4l5.5 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.4 5.3L161 .4l5.4 5.3L172 .4l5.5 5.3 5.6-5.3 5.4 5.3 5.7-5.3 5.4 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.5 5.3L261 .4l5.4 5.3L272 .4l5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1l5.7-5.4 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.7-5.3 5.4 5.4h.2l5.6-5.4 5.5 5.3L361 .4l5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1l5.7-5.4 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1l5.6-5.4 5.5 5.3L461 .4l5.5 5.3 5.6-5.3 5.4 5.3 5.7-5.3 5.4 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1L550 .4l5.4 5.3L561 .4l5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.4 5.3 5.7-5.3 5.4 5.3 5.6-5.3 5.5 5.4h.2L650 .4l5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.4h.2L750 .4l5.5 5.3 5.6-5.3 5.4 5.3 5.7-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1l5.7-5.4 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.4h.2L850 .4l5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.4 5.3 5.7-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1l5.7-5.4 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.4 5.3 5.7-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1l5.7-5.4 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1l5.7-5.4 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.7-5.3 5.4 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1l5.6-5.4 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.7-5.3 5.4 5.4h.2l5.6-5.4 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1l5.7-5.4 5.4 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.5 5.4h.1l5.6-5.4 5.5 5.3 5.6-5.3 5.5 5.3 5.6-5.3 5.4 5.3 5.7-5.3 5.4 5.3 5.6-5.3 5.5 5.4V0H-.2v5.8z"/>
-</svg>
-		</div>
-					<div class="elementor-container elementor-column-gap-no" data-home-story-pin>
-					<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-8f48cb7" data-id="8f48cb7" data-element_type="column" data-e-type="column" data-story-beat="1">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-10f95e5 elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="10f95e5" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
-				<div class="elementor-widget-container">
-							<div class="elementor-divider">
-			<span class="elementor-divider-separator">
-						</span>
-		</div>
-						</div>
-				</div>
-				<div class="elementor-element elementor-element-1f60cd0 elementor-widget elementor-widget-heading" data-id="1f60cd0" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-									</div>
-				</div>
-				<div class="elementor-element elementor-element-c6b0479 elementor-widget elementor-widget-text-editor" data-id="c6b0479" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
-				<div class="elementor-widget-container">
-									<p>Enmarcada por un paisaje sereno de laderas de montaña, bosques nativos y el curso cristalino de sus aguas —escenario ideal para la práctica de la pesca deportiva y el descanso a orillas del lago o sus ríos. La localidad invita tanto a la aventura como al encuentro con la historia local. Quienes la visitan pueden adentrarse en la naturaleza a través de desafiantes rutas de senderismo del Parque Municipal Puerto Bonito, explorar en su riqueza cultural al descubrir tradiciones vivas, como el histórico Molino Harinero, visitar el monumento budista Stupa de Samantabhadra ó el Centro Cultural Antú Quillén.</p>								</div>
-				</div>
-				<div class="conoce-epuyen__video">
-					<iframe src="https://www.youtube-nocookie.com/embed/Zef22Nb4ZCY?si=e-eRTXcSHUZvH9nm" title="Video de Epuyén" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
-				</div>
-				<div class="explora-actions">
-				<div class="elementor-element elementor-element-5d8ae24 elementor-widget elementor-widget-button" data-id="5d8ae24" data-element_type="widget" data-e-type="widget" data-widget_type="button.default">
-				<div class="elementor-widget-container">
-									<div class="elementor-button-wrapper">
-					<a class="elementor-button elementor-button-link elementor-size-sm" href="https://turismoepuyen.com.ar/epuyen/">
-						<span class="elementor-button-content-wrapper">
-									<span class="elementor-button-text">Conocé Más de Epuyén</span>
-					</span>
-					</a>
-				</div>
-								</div>
-				</div>
-				</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-50 elementor-top-column elementor-element elementor-element-fb59338" data-id="fb59338" data-element_type="column" data-e-type="column" data-story-beat="0">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-029fbd1 elementor-widget elementor-widget-image" data-id="029fbd1" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
-				<div class="elementor-widget-container">
-															<img loading="lazy" decoding="async" width="534" height="800" src="https://turismoepuyen.com.ar/wp-content/uploads/2024/04/conocenos.webp" class="attachment-full size-full wp-image-1405" alt="Explora Epuyén" srcset="https://turismoepuyen.com.ar/wp-content/uploads/2024/04/conocenos.webp 534w, https://turismoepuyen.com.ar/wp-content/uploads/2024/04/conocenos-200x300.webp 200w" sizes="(max-width: 534px) 100vw, 534px" />															</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				
-<!-- home-piedra:start -->
-<section class="home-stay home-module" id="piedra-pintada" aria-label="Piedra Pintada" data-home-story data-beats="2" data-hold="1.4" data-pace="1.25">
-  <div class="home-stay__inner" data-home-story-pin>
-    <figure class="home-stay__photo" data-story-beat="0">
-      <img src="/actividades/piedrapintada.jpg" alt="Piedra Pintada, sitio arqueológico del lago Epuyén" width="2752" height="1536" loading="lazy" decoding="async">
-    </figure>
-    <div class="home-stay__copy" data-story-beat="1">
-      <h2 class="home-stay__heading">Piedra Pintada</h2>
-      <p class="home-stay__text">El sitio arqueológico lago Epuyén, conocido también como Piedra Pintada, se sitúa dentro del parque municipal Puerto Bonito, sobre la ladera del cerro Pilche o Epuyén.</p>
-      <a class="home-stay__more" href="/senderismo/#piedrapintada">Más Información</a>
-    </div>
-  </div>
-</section>
-<!-- home-piedra:end -->
-<section class="home-module elementor-section elementor-top-section elementor-element elementor-element-a94eba1 elementor-section-boxed elementor-section-height-default elementor-section-height-default" id="encuentro-artesanos-mod" data-home-story data-beats="1" data-hold="2.4" data-id="a94eba1" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;gradient&quot;}">
-							<div class="elementor-background-overlay"></div>
-							<div class="elementor-container elementor-column-gap-no" data-home-story-pin data-story-beat="0">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-6cbbaf6" data-id="6cbbaf6" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-9479c8f elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="9479c8f" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
-				<div class="elementor-widget-container">
-							<div class="elementor-divider">
-			<span class="elementor-divider-separator">
-						</span>
-		</div>
-						</div>
-				</div>
-								<div class="elementor-element elementor-element-495bf95 elementor-widget elementor-widget-heading" data-id="495bf95" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<section class="artesanos-32" id="encuentro-artesanos" aria-label="Encuentro Provincial de Artesanos">
-						<div class="artesanos-32__layout">
-							<div class="artesanos-32__media">
-								<figure class="artesanos-32__hero">
-									<img src="/wp-content/uploads/2024/04/encurntro-de-artesanos.jpg" alt="Encuentro Provincial de Artesanos" width="960" height="980">
-								</figure>
-								<div class="artesanos-32__grid">
-									<figure>
-										<img src="/media/artesanos/christian-herrera.jpg" alt="Christian Herrera en el escenario de Epuyén" width="800" height="600">
-										<figcaption>Christian Herrera</figcaption>
-									</figure>
-									<figure>
-										<img src="/media/artesanos/super-rancheros.jpg" alt="Los Súper Rancheros de Pucón en el escenario" width="800" height="600">
-										<figcaption>Los Súper Rancheros de Pucón</figcaption>
-									</figure>
-									<figure>
-										<img src="/media/artesanos/premio-mejor-obra.jpg" alt="Premio a la Mejor Obra Artesanal de la Dirección de Cultura" width="800" height="600">
-										<figcaption>Premio a la Mejor Obra Artesanal</figcaption>
-									</figure>
-								</div>
-							</div>
-							<div class="artesanos-32__copy">
-								<p class="artesanos-32__eyebrow">32° edición</p>
-								
-								<p class="artesanos-32__lead">La Comarca Andina volvió a vestirse de fiesta para rendir homenaje al arte, la tradición y la cultura chubutense. Con espectáculos en vivo, paseo gastronómico y maestros artesanos, la 32ª edición reafirmó la identidad cultural de la provincia. El festival dividió sus sedes entre Rawson, Epuyén y Rada Tilly, conectando cordillera, meseta y mar.</p>
-								<div class="artesanos-32__video">
-									<iframe src="https://www.youtube-nocookie.com/embed/7KE-2Aw87fc" title="Video del 32° Encuentro Provincial de Artesanos" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-								</div>
-								<p>En Epuyén, el Predio de Artesanos reunió tejido en telar, platería, orfebrería, cerámica, cestería, macramé y atrapasueños, con talleres abiertos al público. Las noches tuvieron folclore, cumbia, rock local y danza, con Christian Herrera y el show internacional de Los Súper Rancheros de Pucón (Chile).</p>
-								<ul class="artesanos-32__awards">
-									<li><strong>Mejor Obra Artesanal:</strong> Fernando Iphar (madera), por “Bandeja tipo peces”.</li>
-									<li><strong>Mejor Puesto:</strong> Jennifer Castello (cerámica).</li>
-									<li><strong>Mención Especial Municipal:</strong> Martín Parede, David Valentini y Víctor Chiavola.</li>
-								</ul>
-								<div class="artesanos-32__actions">
-									<a class="artesanos-32__btn" href="https://youtu.be/7KE-2Aw87fc" target="_blank" rel="noopener noreferrer">Ver video</a>
-									<a class="artesanos-32__btn artesanos-32__btn--ghost" href="/media/artesanos/resumen-32.pdf" target="_blank" rel="noopener noreferrer">Descargar resumen</a>
-								</div>
-							</div>
-						</div>
-					</section>
-				</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				<section class="home-module elementor-section elementor-top-section elementor-element elementor-element-47c4bbc elementor-section-boxed elementor-section-height-default elementor-section-height-default" id="porque-epuyen" data-home-story data-beats="4" data-dwell="1.35" data-pace="1.25" data-hold="1" data-id="47c4bbc" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-						<div class="elementor-container elementor-column-gap-no" data-home-story-pin>
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-aad72bb" data-id="aad72bb" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-b3b354e elementor-widget-divider--view-line elementor-widget elementor-widget-divider" data-id="b3b354e" data-element_type="widget" data-e-type="widget" data-widget_type="divider.default">
-				<div class="elementor-widget-container">
-							<div class="elementor-divider">
-			<span class="elementor-divider-separator">
-						</span>
-		</div>
-						</div>
-				</div>
-				<div class="elementor-element elementor-element-3f8f0b8 elementor-widget elementor-widget-heading" data-id="3f8f0b8" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-									</div>
-				</div>
-				<section class="elementor-section elementor-inner-section elementor-element elementor-element-42d8d26 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="42d8d26" data-element_type="section" data-e-type="section">
-						<div class="elementor-container elementor-column-gap-no">
-					<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-81da6bf" data-id="81da6bf" data-element_type="column" data-e-type="column" data-story-beat="0">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-8b36515 elementor-widget elementor-widget-heading" data-id="8b36515" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h6 class="elementor-heading-title elementor-size-default">01.</h6>				</div>
-				</div>
-				<div class="elementor-element elementor-element-94b0325 elementor-widget elementor-widget-heading" data-id="94b0325" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h4 class="elementor-heading-title elementor-size-default">Belleza Natural</h4>				</div>
-				</div>
-				<div class="elementor-element elementor-element-7b035fb elementor-widget elementor-widget-text-editor" data-id="7b035fb" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
-				<div class="elementor-widget-container">
-									<div class="page" title="Page 10"><div class="layoutArea"><div class="column"><p>Epuyén es conocido por su impresionante paisaje natural, con impresionantes vistas de la Cordillera de los Andes, lagos cristalinos y frondosos bosques.</p></div></div></div>								</div>
-				</div>
-					</div>
-		</div>
-				<figure class="porque-epuyen__photo" data-story-beat="0" data-story-exit="1">
-					<img src="/media/antu.jpg" alt="Paisaje de Epuyén junto al lago" width="1200" height="1200" loading="lazy" decoding="async">
-				</figure>
-				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-0d36aa2" data-id="0d36aa2" data-element_type="column" data-e-type="column" data-story-beat="1">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-6a66d40 elementor-widget elementor-widget-heading" data-id="6a66d40" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h6 class="elementor-heading-title elementor-size-default">02.</h6>				</div>
-				</div>
-				<div class="elementor-element elementor-element-bcf903b elementor-widget elementor-widget-heading" data-id="bcf903b" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h4 class="elementor-heading-title elementor-size-default">Aventura Al Aire Libre</h4>				</div>
-				</div>
-				<div class="elementor-element elementor-element-6263156 elementor-widget elementor-widget-text-editor" data-id="6263156" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
-				<div class="elementor-widget-container">
-									<div class="page" title="Page 11"><div class="layoutArea"><div class="column"><p>Con una amplia gama de actividades como senderos, pesca, ciclismo, y escalada en paisajes únicos, nunca te vas a quedar sin opciones de aventura.</p></div></div></div>								</div>
-				</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-2f857c9" data-id="2f857c9" data-element_type="column" data-e-type="column" data-story-beat="2">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-bde9fa6 elementor-widget elementor-widget-heading" data-id="bde9fa6" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h6 class="elementor-heading-title elementor-size-default">03.</h6>				</div>
-				</div>
-				<div class="elementor-element elementor-element-0ff727e elementor-widget elementor-widget-heading" data-id="0ff727e" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h4 class="elementor-heading-title elementor-size-default">Cultura e Historia</h4>				</div>
-				</div>
-				<div class="elementor-element elementor-element-daa538d elementor-widget elementor-widget-text-editor" data-id="daa538d" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
-				<div class="elementor-widget-container">
-									<div class="page" title="Page 11"><div class="layoutArea"><div class="column"><p>Epuyén tiene una rica historia y cultura que puede vivirse en festivales y eventos culturales.</p></div></div></div>								</div>
-				</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-211e374" data-id="211e374" data-element_type="column" data-e-type="column" data-story-beat="3">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-7c48a57 elementor-widget elementor-widget-heading" data-id="7c48a57" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h6 class="elementor-heading-title elementor-size-default">04.</h6>				</div>
-				</div>
-				<div class="elementor-element elementor-element-81ac1bb elementor-widget elementor-widget-heading" data-id="81ac1bb" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h4 class="elementor-heading-title elementor-size-default">Hospitalidad Local</h4>				</div>
-				</div>
-				<div class="elementor-element elementor-element-9f564cc elementor-widget elementor-widget-text-editor" data-id="9f564cc" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
-				<div class="elementor-widget-container">
-									<div class="page" title="Page 11"><div class="layoutArea"><div class="column"><p>Los habitantes de Epuyén se caracterizan por su cálida hospitalidad y por hospedajes que ofrecen actividades rodeados de ruralidad. Granjas y chacras ofrecen estadía para que despiertes y experimentes el día a día en conexion con la naturaleza.</p></div></div></div>								</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-					</div>
-		</div>
-					</div>
-		</section>
-				
-				
-				</div>
-		
-	
-	
 </div><!-- .entry-content .clear -->
-
-	
-	
 </article><!-- #post-## -->
-
 			</main><!-- #main -->
-			
-		
 	</div><!-- #primary -->
-
-
 	</div> <!-- ast-container -->
 	</div><!-- #content -->
-		<div id="ast-mobile-popup-wrapper">
+<div id="ast-mobile-popup-wrapper">
 			<div id="ast-mobile-popup" class="ast-mobile-popup-drawer content-align-flex-start ast-mobile-popup-right">
 			<div class="ast-mobile-popup-overlay"></div>
 			<div class="ast-mobile-popup-inner">
@@ -670,206 +394,37 @@ class="post-5 page type-page status-publish ast-article-single" id="post-5" item
 		</div>
 		</div>
 
-				<footer itemtype="https://schema.org/WPFooter" itemscope="itemscope" id="colophon" role="contentinfo">
-			<div class='footer-width-fixer'><style>.elementor-330 .elementor-element.elementor-element-ba56f64:not(.elementor-motion-effects-element-type-background), .elementor-330 .elementor-element.elementor-element-ba56f64 > .elementor-motion-effects-container > .elementor-motion-effects-layer{background-color:var( --e-global-color-astglobalcolor5 );}.elementor-330 .elementor-element.elementor-element-ba56f64{transition:background 0.3s, border 0.3s, border-radius 0.3s, box-shadow 0.3s;padding:104px 40px 40px 40px;}.elementor-330 .elementor-element.elementor-element-ba56f64 > .elementor-background-overlay{transition:background 0.3s, border-radius 0.3s, opacity 0.3s;}.elementor-330 .elementor-element.elementor-element-0a326a0{margin-top:0px;margin-bottom:64px;}.elementor-330 .elementor-element.elementor-element-b7ad61e > .elementor-element-populated{padding:0px 80px 0px 0px;}.elementor-330 .elementor-element.elementor-element-f1fb57c .elementor-heading-title{text-transform:uppercase;letter-spacing:2px;}.elementor-330 .elementor-element.elementor-element-4f2f730{--divider-border-style:solid;--divider-color:var( --e-global-color-astglobalcolor2 );--divider-border-width:4px;}.elementor-330 .elementor-element.elementor-element-4f2f730 > .elementor-widget-container{padding:0px 0px 12px 0px;}.elementor-330 .elementor-element.elementor-element-4f2f730 .elementor-divider-separator{width:72px;}.elementor-330 .elementor-element.elementor-element-4f2f730 .elementor-divider{padding-block-start:0px;padding-block-end:0px;}.elementor-330 .elementor-element.elementor-element-6acb56b > .elementor-widget-container{margin:0px 0px -32px 0px;}.elementor-330 .elementor-element.elementor-element-a44d258{font-size:14px;}.elementor-330 .elementor-element.elementor-element-b14a015{border-style:solid;border-width:4px 0px 0px 0px;border-color:var( --e-global-color-f43c8ba );margin-top:0px;margin-bottom:80px;padding:80px 0px 0px 0px;}.elementor-330 .elementor-element.elementor-element-1ab0027 > .elementor-element-populated{padding:0px 128px 0px 0px;}.elementor-330 .elementor-element.elementor-element-068f478 .hfe-site-logo-container, .elementor-330 .elementor-element.elementor-element-068f478 .hfe-caption-width figcaption{text-align:left;}.elementor-330 .elementor-element.elementor-element-068f478 .widget-image-caption{margin-top:0px;margin-bottom:0px;}.elementor-330 .elementor-element.elementor-element-068f478 .hfe-site-logo-container .hfe-site-logo-img{border-style:none;}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:last-child){padding-block-end:calc(12px/2);}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:first-child){margin-block-start:calc(12px/2);}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item{margin-inline:calc(12px/2);}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-items.elementor-inline-items{margin-inline:calc(-12px/2);}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item:after{inset-inline-end:calc(-12px/2);}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-icon i{transition:color 0.3s;}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-icon svg{transition:fill 0.3s;}.elementor-330 .elementor-element.elementor-element-6c7a2c2{--e-icon-list-icon-size:14px;--icon-vertical-offset:0px;}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-icon{padding-inline-end:16px;}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-item > .elementor-icon-list-text, .elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-item > a{font-size:15px;line-height:1.4em;}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-text{transition:color 0.3s;}.elementor-330 .elementor-element.elementor-element-940fbbf .elementor-heading-title{color:var( --e-global-color-f43c8ba );}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:last-child){padding-block-end:calc(6px/2);}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:first-child){margin-block-start:calc(6px/2);}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item{margin-inline:calc(6px/2);}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-items.elementor-inline-items{margin-inline:calc(-6px/2);}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item:after{inset-inline-end:calc(-6px/2);}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-icon i{transition:color 0.3s;}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-icon svg{transition:fill 0.3s;}.elementor-330 .elementor-element.elementor-element-e50d0d7{--e-icon-list-icon-size:14px;--icon-vertical-offset:0px;}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-item > .elementor-icon-list-text, .elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-item > a{font-size:15px;}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-text{color:var( --e-global-color-f43c8ba );transition:color 0.3s;}.elementor-330 .elementor-element.elementor-element-e252823 .elementor-heading-title{color:var( --e-global-color-f43c8ba );}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:last-child){padding-block-end:calc(6px/2);}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:first-child){margin-block-start:calc(6px/2);}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item{margin-inline:calc(6px/2);}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-items.elementor-inline-items{margin-inline:calc(-6px/2);}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item:after{inset-inline-end:calc(-6px/2);}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-icon i{transition:color 0.3s;}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-icon svg{transition:fill 0.3s;}.elementor-330 .elementor-element.elementor-element-af70792{--e-icon-list-icon-size:14px;--icon-vertical-offset:0px;}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-item > .elementor-icon-list-text, .elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-item > a{font-size:15px;}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-text{color:var( --e-global-color-f43c8ba );transition:color 0.3s;}.elementor-330 .elementor-element.elementor-element-b1c3a75 .elementor-heading-title{color:var( --e-global-color-f43c8ba );}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:last-child){padding-block-end:calc(18px/2);}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:first-child){margin-block-start:calc(18px/2);}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item{margin-inline:calc(18px/2);}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-items.elementor-inline-items{margin-inline:calc(-18px/2);}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item:after{inset-inline-end:calc(-18px/2);}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-icon i{color:var( --e-global-color-f43c8ba );transition:color 0.3s;}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-icon svg{fill:var( --e-global-color-f43c8ba );transition:fill 0.3s;}.elementor-330 .elementor-element.elementor-element-bb9b032{--e-icon-list-icon-size:16px;--icon-vertical-offset:0px;}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-icon{padding-inline-end:10px;}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-item > .elementor-icon-list-text, .elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-item > a{font-size:15px;line-height:1.1em;}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-text{color:var( --e-global-color-f43c8ba );transition:color 0.3s;}.elementor-330 .elementor-element.elementor-element-ce9192e > .elementor-container > .elementor-column > .elementor-widget-wrap{align-content:center;align-items:center;}.elementor-330 .elementor-element.elementor-element-8584584 .hfe-copyright-wrapper, .elementor-330 .elementor-element.elementor-element-8584584 .hfe-copyright-wrapper a{font-size:14px;}.elementor-330 .elementor-element.elementor-element-9a13224 .hfe-copyright-wrapper{text-align:right;}.elementor-330 .elementor-element.elementor-element-9a13224 .hfe-copyright-wrapper, .elementor-330 .elementor-element.elementor-element-9a13224 .hfe-copyright-wrapper a{font-size:14px;}@media(max-width:1024px){.elementor-330 .elementor-element.elementor-element-ba56f64{padding:80px 40px 40px 40px;}.elementor-330 .elementor-element.elementor-element-b7ad61e > .elementor-element-populated{padding:0px 24px 0px 0px;}.elementor-330 .elementor-element.elementor-element-b14a015{padding:64px 0px 0px 0px;}.elementor-330 .elementor-element.elementor-element-1ab0027 > .elementor-element-populated{padding:0px 24px 0px 0px;}.elementor-330 .elementor-element.elementor-element-068f478 .hfe-site-logo .hfe-site-logo-container img{width:96px;}.elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-item > .elementor-icon-list-text, .elementor-330 .elementor-element.elementor-element-6c7a2c2 .elementor-icon-list-item > a{font-size:14px;}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:last-child){padding-block-end:calc(7px/2);}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:first-child){margin-block-start:calc(7px/2);}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item{margin-inline:calc(7px/2);}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-items.elementor-inline-items{margin-inline:calc(-7px/2);}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item:after{inset-inline-end:calc(-7px/2);}.elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-item > .elementor-icon-list-text, .elementor-330 .elementor-element.elementor-element-e50d0d7 .elementor-icon-list-item > a{font-size:14px;}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:last-child){padding-block-end:calc(7px/2);}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-items:not(.elementor-inline-items) .elementor-icon-list-item:not(:first-child){margin-block-start:calc(7px/2);}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item{margin-inline:calc(7px/2);}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-items.elementor-inline-items{margin-inline:calc(-7px/2);}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-items.elementor-inline-items .elementor-icon-list-item:after{inset-inline-end:calc(-7px/2);}.elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-item > .elementor-icon-list-text, .elementor-330 .elementor-element.elementor-element-af70792 .elementor-icon-list-item > a{font-size:14px;}.elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-item > .elementor-icon-list-text, .elementor-330 .elementor-element.elementor-element-bb9b032 .elementor-icon-list-item > a{font-size:14px;}}@media(max-width:767px){.elementor-330 .elementor-element.elementor-element-ba56f64{padding:64px 24px 24px 24px;}.elementor-330 .elementor-element.elementor-element-b7ad61e > .elementor-element-populated{padding:0px 0px 32px 0px;}.elementor-330 .elementor-element.elementor-element-f1fb57c > .elementor-widget-container{padding:0px 0px 0px 0px;}.elementor-330 .elementor-element.elementor-element-1ab0027 > .elementor-element-populated{padding:0px 0px 56px 0px;}.elementor-330 .elementor-element.elementor-element-85689cd{width:50%;}.elementor-330 .elementor-element.elementor-element-1b69843{width:50%;}.elementor-330 .elementor-element.elementor-element-28ef736 > .elementor-element-populated{padding:56px 0px 0px 0px;}.elementor-330 .elementor-element.elementor-element-8584584 .hfe-copyright-wrapper{text-align:center;}.elementor-330 .elementor-element.elementor-element-9a13224 .hfe-copyright-wrapper{text-align:center;}}@media(min-width:768px){.elementor-330 .elementor-element.elementor-element-1ab0027{width:40%;}.elementor-330 .elementor-element.elementor-element-85689cd{width:20%;}.elementor-330 .elementor-element.elementor-element-1b69843{width:20%;}.elementor-330 .elementor-element.elementor-element-28ef736{width:20%;}}@media(max-width:1024px) and (min-width:768px){.elementor-330 .elementor-element.elementor-element-1ab0027{width:36%;}.elementor-330 .elementor-element.elementor-element-85689cd{width:20%;}.elementor-330 .elementor-element.elementor-element-1b69843{width:22%;}.elementor-330 .elementor-element.elementor-element-28ef736{width:22%;}}</style>		<div data-elementor-type="wp-post" data-elementor-id="330" class="elementor elementor-330" data-elementor-post-type="elementor-hf">
-						<section class="elementor-section elementor-top-section elementor-element elementor-element-ba56f64 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="ba56f64" data-element_type="section" data-e-type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}">
-						<div class="elementor-container elementor-column-gap-no">
-					<div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-e3a803e" data-id="e3a803e" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						
-				<section class="elementor-section elementor-inner-section elementor-element elementor-element-b14a015 elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="b14a015" data-element_type="section" data-e-type="section">
-						<div class="elementor-container elementor-column-gap-no">
-					<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-1ab0027" data-id="1ab0027" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-068f478 elementor-widget elementor-widget-site-logo" data-id="068f478" data-element_type="widget" data-e-type="widget" data-settings="{&quot;align&quot;:&quot;left&quot;,&quot;width_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;96&quot;,&quot;sizes&quot;:[]},&quot;width&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;width_mobile&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;space&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;space_tablet&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;space_mobile&quot;:{&quot;unit&quot;:&quot;%&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;image_border_radius&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;top&quot;:&quot;&quot;,&quot;right&quot;:&quot;&quot;,&quot;bottom&quot;:&quot;&quot;,&quot;left&quot;:&quot;&quot;,&quot;isLinked&quot;:true},&quot;image_border_radius_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;top&quot;:&quot;&quot;,&quot;right&quot;:&quot;&quot;,&quot;bottom&quot;:&quot;&quot;,&quot;left&quot;:&quot;&quot;,&quot;isLinked&quot;:true},&quot;image_border_radius_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;top&quot;:&quot;&quot;,&quot;right&quot;:&quot;&quot;,&quot;bottom&quot;:&quot;&quot;,&quot;left&quot;:&quot;&quot;,&quot;isLinked&quot;:true},&quot;caption_padding&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;top&quot;:&quot;&quot;,&quot;right&quot;:&quot;&quot;,&quot;bottom&quot;:&quot;&quot;,&quot;left&quot;:&quot;&quot;,&quot;isLinked&quot;:true},&quot;caption_padding_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;top&quot;:&quot;&quot;,&quot;right&quot;:&quot;&quot;,&quot;bottom&quot;:&quot;&quot;,&quot;left&quot;:&quot;&quot;,&quot;isLinked&quot;:true},&quot;caption_padding_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;top&quot;:&quot;&quot;,&quot;right&quot;:&quot;&quot;,&quot;bottom&quot;:&quot;&quot;,&quot;left&quot;:&quot;&quot;,&quot;isLinked&quot;:true},&quot;caption_space&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:0,&quot;sizes&quot;:[]},&quot;caption_space_tablet&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]},&quot;caption_space_mobile&quot;:{&quot;unit&quot;:&quot;px&quot;,&quot;size&quot;:&quot;&quot;,&quot;sizes&quot;:[]}}" data-widget_type="site-logo.default">
-				<div class="elementor-widget-container">
-							<div class="hfe-site-logo">
-													<a data-elementor-open-lightbox=""  class='elementor-clickable' href="https://turismoepuyen.com.ar/">
-							<div class="hfe-site-logo-set">           
-				<div class="hfe-site-logo-container">
-									<img class="hfe-site-logo-img elementor-animation-"  src="https://turismoepuyen.com.ar/wp-content/uploads/2024/04/cropped-LOGO-negro-TURISMO.png" alt="default-logo"/>
-				</div>
-			</div>
-							</a>
-						</div>  
-							</div>
-				</div>
-				<div class="elementor-element elementor-element-6c7a2c2 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="6c7a2c2" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
-				<div class="elementor-widget-container">
-							<ul class="elementor-icon-list-items">
-							<li class="elementor-icon-list-item">
-											<span class="elementor-icon-list-icon">
-							<svg aria-hidden="true" class="e-font-icon-svg e-fas-map-marker-alt" viewBox="0 0 384 512" xmlns="http://www.w3.org/2000/svg"><path d="M172.268 501.67C26.97 291.031 0 269.413 0 192 0 85.961 85.961 0 192 0s192 85.961 192 192c0 77.413-26.97 99.031-172.268 309.67-9.535 13.774-29.93 13.773-39.464 0zM192 272c44.183 0 80-35.817 80-80s-35.817-80-80-80-80 35.817-80 80 35.817 80 80 80z"></path></svg>						</span>
-										<span class="elementor-icon-list-text">Oficina de Turismo , Oficina de Turismo , Av. Los Halcones y Ruta 40 - Acceso a Epuyén, Chubut</span>
-									</li>
-								<li class="elementor-icon-list-item">
-											<span class="elementor-icon-list-icon">
-							<svg aria-hidden="true" class="e-font-icon-svg e-fas-phone" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M493.4 24.6l-104-24c-11.3-2.6-22.9 3.3-27.5 13.9l-48 112c-4.2 9.8-1.4 21.3 6.9 28l60.6 49.6c-36 76.7-98.9 140.5-177.2 177.2l-49.6-60.6c-6.8-8.3-18.2-11.1-28-6.9l-112 48C3.9 366.5-2 378.1.6 389.4l24 104C27.1 504.2 36.7 512 48 512c256.1 0 464-207.5 464-464 0-11.2-7.7-20.9-18.6-23.4z"></path></svg>						</span>
-										<span class="elementor-icon-list-text">+54 2945 59-3910</span>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="mailto:info@turismoepuyen.com.ar">
-
-												<span class="elementor-icon-list-icon">
-							<svg aria-hidden="true" class="e-font-icon-svg e-fas-envelope" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"></path></svg>						</span>
-										<span class="elementor-icon-list-text">info@turismoepuyen.com.ar</span>
-											</a>
-									</li>
-						</ul>
-						</div>
-				</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-85689cd" data-id="85689cd" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-940fbbf elementor-widget elementor-widget-heading" data-id="940fbbf" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h4 class="elementor-heading-title elementor-size-default">Mapas</h4>				</div>
-				</div>
-				<div class="elementor-element elementor-element-e50d0d7 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="e50d0d7" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
-				<div class="elementor-widget-container">
-							<ul class="elementor-icon-list-items">
-							<li class="elementor-icon-list-item">
-											<a href="https://turismoepuyen.com.ar/mapas/">
-
-											<span class="elementor-icon-list-text">Ciudad</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="https://turismoepuyen.com.ar/mapas/">
-
-											<span class="elementor-icon-list-text">Senderos</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="https://turismoepuyen.com.ar/mapas/">
-
-											<span class="elementor-icon-list-text">Comarca Andina</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="https://turismoepuyen.com.ar/mapas/">
-
-											<span class="elementor-icon-list-text">Epuyén</span>
-											</a>
-									</li>
-						</ul>
-						</div>
-				</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-1b69843" data-id="1b69843" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-e252823 elementor-widget elementor-widget-heading" data-id="e252823" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h4 class="elementor-heading-title elementor-size-default">Actividades</h4>				</div>
-				</div>
-				<div class="elementor-element elementor-element-af70792 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="af70792" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
-				<div class="elementor-widget-container">
-							<ul class="elementor-icon-list-items">
-							<li class="elementor-icon-list-item">
-											<a href="https://turismoepuyen.com.ar/senderismo/">
-
-											<span class="elementor-icon-list-text">Senderismo</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="https://turismoepuyen.com.ar/actividades/">
-
-											<span class="elementor-icon-list-text">La Condorera</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="https://turismoepuyen.com.ar/actividades/">
-
-											<span class="elementor-icon-list-text">Artesanos</span>
-											</a>
-									</li>
-						</ul>
-						</div>
-				</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-25 elementor-inner-column elementor-element elementor-element-28ef736" data-id="28ef736" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-b1c3a75 elementor-widget elementor-widget-heading" data-id="b1c3a75" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
-				<div class="elementor-widget-container">
-					<h4 class="elementor-heading-title elementor-size-default">Contactenos</h4>				</div>
-				</div>
-				<div class="elementor-element elementor-element-bb9b032 elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list" data-id="bb9b032" data-element_type="widget" data-e-type="widget" data-widget_type="icon-list.default">
-				<div class="elementor-widget-container">
-							<ul class="elementor-icon-list-items">
-							<li class="elementor-icon-list-item">
-											<a href="https://www.facebook.com/muni.epu">
-
-												<span class="elementor-icon-list-icon">
-							<svg aria-hidden="true" class="e-font-icon-svg e-fab-facebook-square" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M400 32H48A48 48 0 0 0 0 80v352a48 48 0 0 0 48 48h137.25V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.27c-30.81 0-40.42 19.12-40.42 38.73V256h68.78l-11 71.69h-57.78V480H400a48 48 0 0 0 48-48V80a48 48 0 0 0-48-48z"></path></svg>						</span>
-										<span class="elementor-icon-list-text">Facebook</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="mailto:info@turismoepuyen.com.ar">
-
-												<span class="elementor-icon-list-icon">
-							<svg aria-hidden="true" class="e-font-icon-svg e-fas-envelope" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M502.3 190.8c3.9-3.1 9.7-.2 9.7 4.7V400c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V195.6c0-5 5.7-7.8 9.7-4.7 22.4 17.4 52.1 39.5 154.1 113.6 21.1 15.4 56.7 47.8 92.2 47.6 35.7.3 72-32.8 92.3-47.6 102-74.1 131.6-96.3 154-113.7zM256 320c23.2.4 56.6-29.2 73.4-41.4 132.7-96.3 142.8-104.7 173.4-128.7 5.8-4.5 9.2-11.5 9.2-18.9v-19c0-26.5-21.5-48-48-48H48C21.5 64 0 85.5 0 112v19c0 7.4 3.4 14.3 9.2 18.9 30.6 23.9 40.7 32.4 173.4 128.7 16.8 12.2 50.2 41.8 73.4 41.4z"></path></svg>						</span>
-										<span class="elementor-icon-list-text">Email</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="#">
-
-												<span class="elementor-icon-list-icon">
-							<svg aria-hidden="true" class="e-font-icon-svg e-fab-youtube" viewBox="0 0 576 512" xmlns="http://www.w3.org/2000/svg"><path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"></path></svg>						</span>
-										<span class="elementor-icon-list-text">Youtube</span>
-											</a>
-									</li>
-								<li class="elementor-icon-list-item">
-											<a href="https://www.instagram.com/turismoepuyen/">
-
-												<span class="elementor-icon-list-icon">
-							<svg aria-hidden="true" class="e-font-icon-svg e-fab-instagram" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"></path></svg>						</span>
-										<span class="elementor-icon-list-text">Instagram</span>
-											</a>
-									</li>
-						</ul>
-						</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-				<section class="elementor-section elementor-inner-section elementor-element elementor-element-ce9192e elementor-section-content-middle elementor-section-boxed elementor-section-height-default elementor-section-height-default" data-id="ce9192e" data-element_type="section" data-e-type="section">
-						<div class="elementor-container elementor-column-gap-no">
-					<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-a71608c" data-id="a71608c" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-8584584 elementor-widget elementor-widget-copyright" data-id="8584584" data-element_type="widget" data-e-type="widget" data-settings="{&quot;align_mobile&quot;:&quot;center&quot;}" data-widget_type="copyright.default">
-				<div class="elementor-widget-container">
-							<div class="hfe-copyright-wrapper">
-							<span>Copyright © 2026 Turismo Epuyén - Todos los Derechos Reservados</span>
-					</div>
-						</div>
-				</div>
-					</div>
-		</div>
-				<div class="elementor-column elementor-col-50 elementor-inner-column elementor-element elementor-element-3590f8b" data-id="3590f8b" data-element_type="column" data-e-type="column">
-			<div class="elementor-widget-wrap elementor-element-populated">
-						<div class="elementor-element elementor-element-9a13224 elementor-widget elementor-widget-copyright" data-id="9a13224" data-element_type="widget" data-e-type="widget" data-settings="{&quot;align&quot;:&quot;right&quot;,&quot;align_mobile&quot;:&quot;center&quot;}" data-widget_type="copyright.default">
-				<div class="elementor-widget-container">
-							<div class="hfe-copyright-wrapper">
-
-					</div>
-						</div>
-				</div>
-					</div>
-		</div>
-					</div>
-		</section>
-					</div>
-		</div>
-					</div>
-		</section>
-				</div>
-		</div>		</footer>
+				<footer class="v2-footer" id="colophon" role="contentinfo">
+  <div class="v2-footer__inner">
+    <div class="v2-footer__grid">
+      <div>
+        <h2>Turismo Epuyén</h2>
+        <p>Dirección de Turismo — Municipalidad de Epuyén, Chubut, Patagonia Argentina.</p>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <ul>
+          <li>Oficina de Turismo, Av. Los Halcones y Ruta 40</li>
+          <li>+54 2945 59-3910</li>
+          <li><a href="mailto:info@turismoepuyen.com.ar">info@turismoepuyen.com.ar</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Redes</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/turismoepuyen/">Instagram @turismoepuyen</a></li>
+          <li><a href="https://www.facebook.com/muni.epu">Facebook</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Prestadores</h3>
+        <p>¿Ofrecés un servicio en Epuyén? Entrá al registro y publicá tu ficha.</p>
+        <a class="v2-footer__cta" href="/portal/">Registrá tu servicio</a>
+      </div>
+    </div>
+    <p class="v2-footer__legal">Copyright © 2026 Turismo Epuyén - Todos los Derechos Reservados</p>
+  </div>
+</footer>
 		</div><!-- #page -->
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/astra/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
@@ -982,8 +537,9 @@ var wpforms_settings = {"val_required":"Este campo es obligatorio.","val_email":
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="/assets/directorio.js?v=v2grid"></script>
-<script src="/assets/v2-catalog.js?v=1"></script>
-<script src="/assets/v2-home.js?v=1"></script>
+<script src="/assets/v2-catalog.js?v=2"></script>
+<script src="/assets/v2-home-map.js?v=1"></script>
+<script src="/assets/v2-home.js?v=2"></script>
 <script src="/assets/site-chrome.js?v=2"></script>
 <script src="/assets/home-parallax.js?v=53"></script>
 	</body>

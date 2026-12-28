@@ -2,7 +2,7 @@ import { z } from "zod";
 
 // Home search input - rubro tab plus free-text query from the large search bar.
 export const homeSearchSchema = z.object({
-  rubro: z.enum(["stay", "food", "activity", "guide"]),
+  rubro: z.enum(["stay", "food", "activity", "guide", "service"]),
   query: z.string().optional(),
 });
 

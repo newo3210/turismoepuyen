@@ -45,5 +45,9 @@
 }
 
 .ast-header-break-point .v2-register-link {
-  margin: 12px 0 0;
+  margin: 12px 20px 0;
+}
+
+#ast-mobile-popup .main-header-menu .menu-link {
+  text-shadow: none;
 }

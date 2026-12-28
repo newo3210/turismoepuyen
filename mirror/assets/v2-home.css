@@ -1,7 +1,10 @@
-/* V2 home catalog - large search, coupon grid, and listing cards after the arrival. */
+/* V2 home catalog - search, map, listing cards, itineraries, agenda, and footer. */
 
 .v2-search,
-.v2-catalog {
+.v2-catalog,
+.v2-map,
+.v2-itineraries,
+.v2-agenda {
   position: relative;
   z-index: 4;
   background: #f7f3eb;
@@ -102,6 +105,10 @@
   gap: 22px;
 }
 
+.v2-grid--itineraries {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
 .v2-card {
   display: flex;
   flex-direction: column;
@@ -171,6 +178,201 @@
   margin: 0;
 }
 
+.v2-map,
+.v2-itineraries,
+.v2-agenda {
+  padding: 28px 20px 12px;
+}
+
+.v2-map__inner,
+.v2-itineraries__inner,
+.v2-agenda__inner,
+.v2-footer__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.v2-map__canvas {
+  width: 100%;
+  height: min(42vh, 380px);
+  min-height: 240px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #e3ece8;
+}
+
+.v2-map__note {
+  margin: 8px 0 0;
+  font-size: 0.9rem;
+}
+
+.v2-itineraries {
+  background: linear-gradient(#e6f1f5, #f7f3eb);
+  padding-bottom: 40px;
+}
+
+.v2-itineraries__kicker,
+.v2-agenda__kicker {
+  margin: 0 0 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1b4f66;
+}
+
+.v2-agenda__kicker {
+  color: #b56e2c;
+}
+
+.v2-itinerary {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(22, 53, 42, 0.12);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.v2-itinerary img {
+  display: block;
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.v2-itinerary__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+  padding: 18px;
+}
+
+.v2-itinerary .v2-card__action {
+  margin-top: auto;
+}
+
+.v2-itinerary__tag {
+  align-self: flex-start;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e3ece8;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.v2-agenda {
+  padding-bottom: 48px;
+}
+
+.v2-agenda__list {
+  display: grid;
+  gap: 14px;
+}
+
+.v2-agenda__item {
+  display: grid;
+  grid-template-columns: 90px 1fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  border: 1px solid #ece5d8;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.v2-agenda__date {
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: #165506;
+  color: #fdfbf7;
+  text-align: center;
+}
+
+.v2-agenda__date strong {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+}
+
+.v2-agenda__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #165506;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.v2-footer {
+  background: #0f241c;
+  color: #f7f3eb;
+  padding: 48px 20px 28px;
+  border-top: 4px solid #b56e2c;
+}
+
+.v2-footer a {
+  color: #f7f3eb;
+}
+
+.v2-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.v2-footer h2,
+.v2-footer h3 {
+  margin: 0 0 12px;
+  color: #fff;
+  font-family: "Playfair Display", serif;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.v2-footer h2 {
+  font-size: 1.45rem;
+}
+
+.v2-footer h3 {
+  font-size: 1.15rem;
+}
+
+.v2-footer p,
+.v2-footer li {
+  margin: 0 0 8px;
+  line-height: 1.45;
+}
+
+.v2-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v2-footer__cta {
+  display: inline-flex;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #b56e2c;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.v2-footer__legal {
+  border-top: 1px solid #1f4a3b;
+  padding-top: 16px;
+  font-size: 0.85rem;
+}
+
 @media (max-width: 760px) {
   .v2-search__bar {
     grid-template-columns: 1fr;
@@ -183,5 +385,11 @@
 
   .v2-search__bar button {
     min-height: 52px;
+  }
+
+  .v2-grid--itineraries,
+  .v2-agenda__item,
+  .v2-footer__grid {
+    grid-template-columns: 1fr;
   }
 }
