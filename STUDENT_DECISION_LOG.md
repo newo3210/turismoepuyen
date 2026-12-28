@@ -3,8 +3,8 @@
 > **Idioma:** Español (pedagógico).  
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
-**Última actualización:** 2026-12-27  
-**Change relacionado:** `openspec/changes/turismo-v2-design/` (V2 pública: catálogo en grilla, buscador grande, cupones en home y “Registrá tu alojamiento”)
+**Última actualización:** 2026-12-28  
+**Change relacionado:** `openspec/changes/home-v2-catalog-turn/` (el home conserva header y video; el resto pasa a catálogo V2)
 
 ---
 
@@ -12,13 +12,13 @@
 
 Se implementó el portal de prestadores y las fichas públicas **en local**, sin inventar un backend pago. El espejo `mirror/` sigue siendo el sitio público. El portal vive en `portal/` con capas separadas. Como no hay proyecto Supabase ni cuenta Cloudflare en esta sesión, la demo usa JSON sembrado + `localStorage`, y el adaptador Supabase queda como stub que lee variables de entorno.
 
-En V2 el home conserva el video y el parallax de llegada. Debajo, el sitio se lee como catálogo: buscador grande, tarjetas en grilla con aire entre textos, mapa de vista previa, cupones en el home, y el llamado público “Registrá tu alojamiento” en lugar de “Portal Prestadores”.
+En V2 el home conserva solo el header y el video de llegada. Debajo, el sitio se lee como catálogo: buscador grande, mapa de prestadores, tarjetas en grilla, cupones, itinerarios editoriales, agenda en serie y comarcal, y un footer con redes y “Registrá tu servicio”. El header sigue diciendo “Registrá tu alojamiento”.
 
 ## 2. Mapa de flujo de datos
 
 ```text
 Visitante
-  → home: video y parallax, después buscador, cupones y grilla de fichas
+  → home: header y video, después buscador, mapa, grillas, itinerarios, agenda y footer
   → directorios en mirror/ (alojamientos, gastronomía, servicios, guías)
     → el orden usa la actividad del micrositio, no el nombre
     → un clic en WhatsApp, teléfono o email cuenta como contacto
@@ -91,3 +91,4 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-27 | preview GitHub Pages | Fichas estáticas `/prestadores/<slug>/` para que el directorio no dé 404 |
 | 2026-12-27 | turismo-v2-design | Criterio V2 cerrado e implementado el primer corte: buscador, grilla, cupones y registro |
 | 2026-12-27 | turismo-v2-design | El preview de Pages conserva el JavaScript del catálogo y el enlace de registro |
+| 2026-12-28 | home-v2-catalog-turn | El home deja los módulos viejos y adopta mapa, grillas, itinerarios, agenda y footer institucional |

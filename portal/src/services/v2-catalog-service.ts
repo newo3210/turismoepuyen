@@ -6,6 +6,7 @@ const SEARCH_PATHS: Record<HomeSearchInput["rubro"], string> = {
   food: "/gastronomia/",
   activity: "/actividades/",
   guide: "/guias/",
+  service: "/servicios/",
 };
 
 // Stay type labels - card kicker uses the same Spanish names as the directory.

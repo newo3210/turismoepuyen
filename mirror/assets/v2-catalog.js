@@ -5,6 +5,7 @@
     food: "/gastronomia/",
     activity: "/actividades/",
     guide: "/guias/",
+    service: "/servicios/",
   };
 
   const STAY_TYPE_LABELS = {
