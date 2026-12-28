@@ -62,7 +62,7 @@ python serve.py
   → portal/public for /portal, /admin, /prestadores, /portal-data
 ```
 
-GitHub Pages preview (`scripts/prepare_pages.py`) copies `mirror/`, writes a static `prestadores/<slug>/index.html` for each listings-index slug, and ships `data/portal-seed.json` so listing pages can boot without `serve.py`.
+GitHub Pages preview (`scripts/prepare_pages.py`) copies `mirror/`, writes a static `prestadores/<slug>/index.html` for each listings-index slug, and ships `data/portal-seed.json` so listing pages can boot without `serve.py`. The rewrite prefixes site URLs and leaves JavaScript regex flags such as `/g` unchanged, so the home catalog script still parses under `/turismoepuyen`.
 
 ## 4. API routes
 

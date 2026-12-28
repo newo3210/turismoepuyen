@@ -35,6 +35,13 @@ Stay and other mapped directories SHALL keep a visible map preview with the card
 - **WHEN** a visitor opens `/alojamientos/`
 - **THEN** the map preview and the card grid are both present
 
+### Requirement: Pages rewrite keeps catalog scripts valid
+The GitHub Pages build SHALL prefix site URLs and leave JavaScript regex flags unchanged.
+
+#### Scenario: Home catalog script still parses on project Pages
+- **WHEN** `prepare_pages.py` rewrites `mirror/assets/v2-home.js` for `/turismoepuyen`
+- **THEN** `.replace(/"/g, "&quot;")` stays a valid regular expression and the home catalog can load
+
 ### Requirement: Public provider invitation
 The public header SHALL offer "Registrá tu alojamiento" linking to `/portal/`.
 

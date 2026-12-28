@@ -27,3 +27,10 @@
 ## 4. Documentation gate
 
 - [x] 4.1 Confirm root architecture and decision-log files mention this V2 slice before any archive request
+
+## 5. Pages rewrite hotfix
+
+- [x] 5.1 Add a failing test that Pages rewrite leaves `.replace(/"/g, "&quot;")` intact
+- [x] 5.2 Keep regex flags unchanged and stop the register link from doubling `/turismoepuyen`
+- [x] 5.3 Copy listing overflow CSS into `mirror/assets/portal.css` so Pages fichas match the portal stylesheet
+- [x] 5.4 Rebuild the Pages output, verify home catalog and search in the browser, and update the README changelog

@@ -77,6 +77,7 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | Minor | Hash de demo local es SHA-256 | Suficiente para demo; Auth de Supabase reemplaza esto en prod |
 | Suggestion | GitHub Pages sigue publicando sobre todo `mirror/` | El merge Cloudflare debe copiar también `portal/public` |
 | Fixed | En Pages, pulsar un alojamiento iba a `/prestadores/<slug>/` y devolvía 404 | El preview ahora publica un HTML estático por slug y el seed público en `mirror/data/portal-seed.json` |
+| Fixed | En Pages, el rewrite convertía `.replace(/"/g` en una regex inválida y el catálogo V2 no cargaba | `prepare_pages.py` deja intactos los flags de regex y el botón de registro no duplica `/turismoepuyen` |
 
 ## 7. Historial de entradas
 
@@ -89,3 +90,4 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-25 | provider-activity-rank | Los directorios se ordenan por uso del micrositio, ingreso y contactos |
 | 2026-12-27 | preview GitHub Pages | Fichas estáticas `/prestadores/<slug>/` para que el directorio no dé 404 |
 | 2026-12-27 | turismo-v2-design | Criterio V2 cerrado e implementado el primer corte: buscador, grilla, cupones y registro |
+| 2026-12-27 | turismo-v2-design | El preview de Pages conserva el JavaScript del catálogo y el enlace de registro |
