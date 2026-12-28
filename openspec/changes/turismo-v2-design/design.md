@@ -42,3 +42,4 @@ The public site is the static mirror under `mirror/`. Listings, coupons, and ran
 - Home parallax keys off `.home-module`. V2 catalog blocks stay outside that class so the arrival story keeps working.
 - Demo coupons are titled "Beneficio de prueba". The home still shows them because they are the live seed offers.
 - GitHub Pages needs the same `/assets` and `/data` files already copied from `mirror/`.
+- `prepare_pages.py` must not treat a JavaScript regex flag such as `/g` as a site path. Header chrome must not prefix `/turismoepuyen` twice when the rewrite already added the project base.

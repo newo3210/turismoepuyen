@@ -63,6 +63,9 @@ def prefix_base(text: str, base: str, suffix: str = "") -> str:
         # Lone slash - keep JS concatenations such as slug + "/" intact.
         if path == "/" and suffix == ".js":
             return match.group(0)
+        # Regex flags - /g or /gi after a JS literal are not site paths.
+        if suffix == ".js" and re.match(r"/[gimsuyvd]+(?:$|[^A-Za-z0-9._~%/-])", path):
+            return match.group(0)
         return f"{match.group('pre')}{base}{path}"
 
     text = quoted.sub(repl, text)

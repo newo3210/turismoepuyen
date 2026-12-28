@@ -6,8 +6,12 @@
     return "";
   }
 
+  // Register URL - Pages rewrite may already prefix /portal/, so do not add the base twice.
   function registerHref() {
-    return siteBase() + "/portal/";
+    const href = "/portal/";
+    const base = siteBase();
+    if (!base || href.indexOf(base + "/") === 0) return href;
+    return base + href;
   }
 
   // Header host - keep the invitation beside the menu so the nav row does not wrap.
