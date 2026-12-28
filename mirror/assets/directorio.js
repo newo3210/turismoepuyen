@@ -388,7 +388,13 @@ function renderDirectory(root, payload) {
     });
   }
 
+  // Home search query - fill the directory box from ?q= and filter at once.
   if (searchEl) {
+    const initialQuery = new URLSearchParams(location.search).get("q") || "";
+    if (initialQuery) {
+      searchEl.value = initialQuery;
+      state.query = initialQuery;
+    }
     searchEl.addEventListener("input", () => {
       state.query = searchEl.value || "";
       refresh();

@@ -1,0 +1,187 @@
+/* V2 home catalog - large search, coupon grid, and listing cards after the arrival. */
+
+.v2-search,
+.v2-catalog {
+  position: relative;
+  z-index: 4;
+  background: #f7f3eb;
+  color: #16352a;
+}
+
+.v2-search {
+  padding: 28px 20px 12px;
+}
+
+.v2-search__inner,
+.v2-catalog__inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.v2-search__title {
+  margin: 0 0 8px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.v2-search__lead {
+  margin: 0 0 18px;
+  max-width: 40rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.v2-search__bar {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.7fr) minmax(220px, 1.4fr) auto;
+  gap: 0;
+  min-height: 72px;
+  border: 4px solid #c9823c;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.v2-search__bar label {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 16px;
+  border-right: 1px solid #ece5d8;
+}
+
+.v2-search__bar span {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.v2-search__bar select,
+.v2-search__bar input {
+  border: 0;
+  padding: 0;
+  font-size: 1.05rem;
+  background: transparent;
+}
+
+.v2-search__bar button {
+  border: 0;
+  padding: 0 28px;
+  background: #165506;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.v2-catalog {
+  padding: 28px 20px 48px;
+}
+
+.v2-catalog__block + .v2-catalog__block {
+  margin-top: 40px;
+}
+
+.v2-catalog__heading {
+  margin: 0 0 8px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+}
+
+.v2-catalog__lead {
+  margin: 0 0 20px;
+  max-width: 42rem;
+  line-height: 1.5;
+}
+
+.v2-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 22px;
+}
+
+.v2-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(22, 53, 42, 0.12);
+  border-radius: 16px;
+  background: #fff;
+  color: inherit;
+  text-decoration: none;
+}
+
+.v2-card__photo {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e3ece8;
+}
+
+.v2-card__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v2-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 18px 20px;
+}
+
+.v2-card__kicker {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b56e2c;
+}
+
+.v2-card__title {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.v2-card__meta,
+.v2-card__price {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.v2-card__price {
+  font-weight: 700;
+  color: #165506;
+}
+
+.v2-card__action {
+  margin-top: 6px;
+  font-weight: 700;
+  color: #165506;
+}
+
+.v2-empty {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .v2-search__bar {
+    grid-template-columns: 1fr;
+  }
+
+  .v2-search__bar label {
+    border-right: 0;
+    border-bottom: 1px solid #ece5d8;
+  }
+
+  .v2-search__bar button {
+    min-height: 52px;
+  }
+}

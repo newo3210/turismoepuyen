@@ -4,7 +4,7 @@
 > **Location:** repository root `ARCHITECTURE_SDD.md`.
 
 **Last updated:** 2026-12-27  
-**Related OpenSpec change:** `openspec/changes/provider-activity-rank/` (local demo; live Supabase/Cloudflare not provisioned)
+**Related OpenSpec change:** `openspec/changes/turismo-v2-design/` (first public V2 catalog slice; local demo, live Supabase/Cloudflare not provisioned)
 
 ---
 
@@ -15,6 +15,8 @@ Turismo Epuyén now has two cooperating surfaces:
 1. The static public mirror under `mirror/` (home, activities, directories).
 2. A provider portal and public listings under `portal/`, served on the same origin at `/portal/`, `/admin/`, and `/prestadores/<slug>/`.
 
+V2 keeps the home video hero and parallax arrival. After that arrival, the home adds a large search, a coupon grid, and stay/food/guide card grids. Directory cards use one spaced grid with a map preview. The public header label is "Registrá tu alojamiento" and opens `/portal/`.
+
 Local demo does **not** require Supabase. Domain rules run in the browser against a seeded JSON snapshot persisted in `localStorage`. Production intent remains Cloudflare Pages + Supabase Auth/Postgres/Storage, with the final domain still TBD.
 
 Payments, tourist login, outbound mail, and third-party scraping are out of scope.
@@ -23,8 +25,8 @@ Payments, tourist login, outbound mail, and third-party scraping are out of scop
 
 | Conceptual layer | Paths in this repo | Notes |
 |---|---|---|
-| Presentation / HTTP thin | `portal/public/**`, `portal/src/presentation/**`, `mirror/**/*.html`, `mirror/assets/directorio*.js`, `guias-portal.js` | Thin UI; `serve.py` is local preview |
-| Application / services | `portal/src/services/` | Auth, listing publish, search, inquiries, coupons, stays, admin, activity ranking, contact clicks |
+| Presentation / HTTP thin | `portal/public/**`, `portal/src/presentation/**`, `mirror/**/*.html`, `mirror/assets/directorio*.js`, `guias-portal.js`, `mirror/assets/v2-home.js`, `mirror/assets/site-chrome.js` | Thin UI; `serve.py` is local preview |
+| Application / services | `portal/src/services/` | Auth, listing publish, search, inquiries, coupons, stays, admin, activity ranking, contact clicks, V2 home catalog selection |
 | Infrastructure / repositories | `portal/src/repositories/` | Memory, JSON file, Supabase stub reading env vars |
 | Contracts / schemas | `portal/src/contracts/` Zod + `portal/src/catalog/listing-taxonomy.ts` | First-party catalog; no scrape |
 
@@ -32,6 +34,10 @@ Payments, tourist login, outbound mail, and third-party scraping are out of scop
 
 ```text
 Visitor
+  → home video + parallax
+    → v2-home.js reads listings-index.json and portal-seed.json
+      → large search opens the matching directory with optional ?q=
+      → coupon and listing cards open /prestadores/<slug>/
   → mirror directory pages
     → directorio.js + listings-index.json
       → directory-rank.js reorders cards by activity score
@@ -74,6 +80,8 @@ Local paths:
 | `/portal/` | Provider/admin sign-in and editor |
 | `/admin/` | Admin console |
 | `/prestadores/<slug>/` | Public listing |
+| `/` V2 catalog | Home search, coupons, and listing cards after the arrival |
+| Header register link | "Registrá tu alojamiento" → `/portal/` |
 
 ## 5. Data schemas & models
 
@@ -119,3 +127,4 @@ Not applicable. No photo classification.
 | 2026-12-22 | Implemented local portal, listings, seed, SQL, and directory bridge | `provider-portal` |
 | 2026-12-27 | GitHub Pages preview serves static listing shells and a public seed copy | `provider-portal` |
 | 2026-12-25 | Ranked public directories by microsite activity, sign-in, and contacts | `provider-activity-rank` |
+| 2026-12-27 | V2 public catalog: home search, card grids, coupons, register label | `turismo-v2-design` |
