@@ -129,8 +129,19 @@ async function bootDirectoryRank() {
     try {
       const state = await loadState();
       const scores = scoresFrom(state, items);
+      const nearby = new URLSearchParams(location.search);
+      const latParam = nearby.get("lat");
+      const lngParam = nearby.get("lng");
+      const keepNearbyOrder =
+        latParam !== null &&
+        latParam !== "" &&
+        lngParam !== null &&
+        lngParam !== "" &&
+        Number.isFinite(Number(latParam)) &&
+        Number.isFinite(Number(lngParam));
       document.querySelectorAll("[data-directorio]").forEach((root) => {
         if (root.hasAttribute("data-map-only")) return;
+        if (keepNearbyOrder) return;
         reorderDirectory(root, items, scores);
       });
       reorderGuides(items, scores);

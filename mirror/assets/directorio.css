@@ -226,9 +226,26 @@
 }
 
 .directorio__card-photo {
+  position: relative;
   min-height: 180px;
   aspect-ratio: 16 / 10;
+  overflow: hidden;
   background: #d9d3e2 center / cover no-repeat;
+}
+
+.directorio__card-flag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  max-width: calc(100% - 20px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #16352a;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.2;
 }
 
 .directorio__card-photo img {

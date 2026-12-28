@@ -113,6 +113,15 @@
     const kind = root.getAttribute("data-kind") || "";
     const scoped = items.filter((item) => item.rubro === kind);
     injectFilters(root, kind, scoped);
+    // Home amenity shortcut - check the matching stay filter from ?amenity=.
+    const requestedAmenity = (new URLSearchParams(location.search).get("amenity") || "").replace(/[^a-z0-9_]/gi, "");
+    if (kind === "stay" && requestedAmenity) {
+      const amenityBox = root.querySelector('[data-filter-amenity][value="' + requestedAmenity + '"]');
+      if (amenityBox) {
+        amenityBox.checked = true;
+        amenityBox.closest("details")?.setAttribute("open", "");
+      }
+    }
     const apply = () => wireCards(root, scoped, kind);
     apply();
     const list = root.querySelector("[data-list]");
@@ -290,6 +299,28 @@
         }
         img.src = meta.heroPhoto;
         img.alt = meta.title || card.querySelector(".directorio__card-title")?.textContent || "";
+      }
+      // Photo flag - keep the highlight inside the photograph, above the image.
+      if (photo) {
+        const labels = {
+          waterfront: "Frente al lago",
+          great_views: "Vistas",
+          forest: "Bosque",
+          central: "Céntrico",
+        };
+        const highlight = (meta.locationHighlights || [])[0];
+        let flag = photo.querySelector("[data-card-flag]");
+        if (highlight && labels[highlight]) {
+          if (!flag) {
+            flag = document.createElement("span");
+            flag.setAttribute("data-card-flag", "1");
+            flag.className = "directorio__card-flag";
+            photo.appendChild(flag);
+          }
+          flag.textContent = labels[highlight];
+        } else if (flag) {
+          flag.remove();
+        }
       }
       // Card access - keyboard and a single listing link for published stays.
       card.tabIndex = 0;

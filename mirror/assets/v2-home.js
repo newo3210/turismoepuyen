@@ -1,37 +1,87 @@
-// V2 home catalog - search, provider grids, and coupons after the map.
+// V2 home catalog - search, nearby location, provider grids, and coupon banners.
 (function () {
   if (!document.body.classList.contains("home")) return;
   const catalogApi = window.TURISMO_V2_CATALOG;
   if (!catalogApi) return;
+
+  const HIGHLIGHT_LABELS = {
+    waterfront: "Frente al lago",
+    great_views: "Vistas",
+    forest: "Bosque",
+    central: "Céntrico",
+  };
 
   const searchMount = document.querySelector("[data-v2-search]");
   const catalogMount = document.querySelector("[data-v2-catalog]");
   if (!searchMount || !catalogMount) return;
 
   bindSearch(searchMount);
-  Promise.all([readJson("/data/listings-index.json"), readSeed()])
-    .then(([index, seed]) => {
-      renderCatalog(catalogMount, index.items || [], seed);
+  const inner = catalogMount.querySelector(".v2-catalog__inner") || catalogMount;
+  inner.innerHTML = '<p class="v2-empty">Cargando el catálogo…</p>';
+  // Catalog boot - paint listing grids even if the coupon seed is slow.
+  readJson("/data/listings-index.json")
+    .then((index) => {
+      renderCatalog(catalogMount, index.items || [], { coupons: [], listings: [], providers: [] });
+      return readSeed()
+        .then((seed) => {
+          renderCatalog(catalogMount, index.items || [], seed);
+        })
+        .catch(() => {});
     })
     .catch(() => {
-      const inner = catalogMount.querySelector(".v2-catalog__inner") || catalogMount;
       inner.innerHTML = '<p class="v2-empty">No se pudo cargar el catálogo. Probá de nuevo más tarde.</p>';
     });
 
-  // Search submit - send the visitor to the matching directory with an optional query.
+  // Search submit - typed query or current location open the matching directory.
   function bindSearch(root) {
     const form = root.querySelector("[data-v2-search-form]");
+    const status = root.querySelector("[data-v2-near-status]");
     form?.addEventListener("submit", (event) => {
       event.preventDefault();
-      const rubro = root.querySelector("[data-v2-rubro]")?.value || "stay";
-      const query = root.querySelector("[data-v2-query]")?.value || "";
-      location.href = catalogApi.homeSearchHref({ rubro: rubro, query: query });
+      location.href = catalogApi.homeSearchHref(searchInput(root));
+    });
+    root.querySelector("[data-v2-near]")?.addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        showStatus(status, "Este navegador no puede compartir tu ubicación.");
+        return;
+      }
+      showStatus(status, "Buscando tu ubicación…");
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const input = searchInput(root);
+          input.lat = position.coords.latitude;
+          input.lng = position.coords.longitude;
+          location.href = catalogApi.homeSearchHref(input);
+        },
+        () => {
+          showStatus(status, "No se pudo usar tu ubicación. Probá de nuevo o escribí una zona.");
+        },
+        { enableHighAccuracy: true, timeout: 10000 },
+      );
     });
   }
 
-  // Catalog renderer - provider grids first, then the coupon grid.
+  // Search fields - rubro and free text from the large home bar.
+  function searchInput(root) {
+    return {
+      rubro: root.querySelector("[data-v2-rubro]")?.value || "stay",
+      query: root.querySelector("[data-v2-query]")?.value || "",
+    };
+  }
+
+  function showStatus(node, message) {
+    if (!node) return;
+    node.hidden = false;
+    node.textContent = message;
+  }
+
+  // Catalog renderer - provider grids first, then coupon banners.
   function renderCatalog(root, items, seed) {
     const today = new Date().toISOString().slice(0, 10);
+    const photoBySlug = {};
+    (items || []).forEach((item) => {
+      if (item.slug && item.heroPhoto) photoBySlug[item.slug] = catalogApi.withBase(item.heroPhoto);
+    });
     const coupons = catalogApi.selectHomeCoupons(
       seed.coupons || [],
       seed.listings || [],
@@ -45,32 +95,27 @@
       cardBlock("Dónde comer", "Gastronomía publicada, lista para abrir la ficha.", catalogApi.selectHomeCards(items, "food", 6)) +
       cardBlock("Qué hacer", "Guías y experiencias publicadas.", catalogApi.selectHomeCards(items, "guide", 6)) +
       cardBlock("Servicios", "Servicios publicados para completar la visita.", catalogApi.selectHomeCards(items, "service", 6)) +
-      couponBlock(coupons);
+      couponBlock(coupons, photoBySlug);
   }
 
-  // Coupon grid - active published offers that still open the listing sheet.
-  function couponBlock(coupons) {
+  // Coupon banners - wide photo strips with title and expiry on the right.
+  function couponBlock(coupons, photoBySlug) {
     const cards = coupons
       .map((coupon) => {
+        const photo = photoBySlug[coupon.slug] || "";
         return (
-          '<a class="v2-card" href="' +
+          '<a class="v2-coupon" href="' +
           escapeHtml(coupon.listingHref) +
           '">' +
-          '<div class="v2-card__body">' +
-          '<p class="v2-card__kicker">Cupón</p>' +
-          '<h3 class="v2-card__title">' +
+          (photo ? '<img src="' + escapeHtml(photo) + '" alt="">' : "") +
+          '<span class="v2-coupon__copy">' +
+          '<strong class="v2-coupon__title">' +
           escapeHtml(coupon.title) +
-          "</h3>" +
-          '<p class="v2-card__meta">' +
-          escapeHtml(coupon.conditions || "Beneficio vigente en la ficha.") +
-          "</p>" +
-          '<p class="v2-card__meta">Vence ' +
-          escapeHtml(coupon.expiresAt) +
-          " · Stock " +
-          escapeHtml(String(coupon.stock)) +
-          "</p>" +
-          '<span class="v2-card__action">Ver ficha y recortar</span>' +
-          "</div></a>"
+          "</strong>" +
+          '<span class="v2-coupon__expiry">Vence ' +
+          escapeHtml(formatExpiry(coupon.expiresAt)) +
+          "</span>" +
+          "</span></a>"
         );
       })
       .join("");
@@ -78,12 +123,12 @@
       '<section class="v2-catalog__block" aria-labelledby="v2-cupones">' +
       '<h2 class="v2-catalog__heading" id="v2-cupones">Ofertas y cupones</h2>' +
       '<p class="v2-catalog__lead">Beneficios vigentes de prestadores publicados. El recorte y el QR siguen en la ficha.</p>' +
-      (cards ? '<div class="v2-grid">' + cards + "</div>" : '<p class="v2-empty">Todavía no hay cupones vigentes.</p>') +
+      (cards ? '<div class="v2-coupons">' + cards + "</div>" : '<p class="v2-empty">Todavía no hay cupones vigentes.</p>') +
       "</section>"
     );
   }
 
-  // Listing cards - one grid size, with photo and spaced metadata.
+  // Listing cards - photo flags stay on the image; metadata stays in the body.
   function cardBlock(title, lead, cards) {
     const html = cards
       .map((item) => {
@@ -91,12 +136,14 @@
         const photo = meta.photo
           ? '<img src="' + escapeHtml(meta.photo) + '" alt="' + escapeHtml(meta.title) + '">'
           : "";
+        const flag = highlightLabel(item);
         return (
           '<a class="v2-card" href="' +
           escapeHtml(meta.href) +
           '">' +
           '<div class="v2-card__photo">' +
           photo +
+          (flag ? '<span class="v2-card__flag">' + escapeHtml(flag) + "</span>" : "") +
           "</div>" +
           '<div class="v2-card__body">' +
           '<p class="v2-card__kicker">' +
@@ -124,6 +171,17 @@
       (html ? '<div class="v2-grid">' + html + "</div>" : '<p class="v2-empty">No hay fichas publicadas en este rubro.</p>') +
       "</section>"
     );
+  }
+
+  function highlightLabel(item) {
+    const first = (item.locationHighlights || [])[0];
+    return first ? HIGHLIGHT_LABELS[first] || "" : "";
+  }
+
+  function formatExpiry(value) {
+    const parts = String(value || "").split("-");
+    if (parts.length !== 3) return value || "";
+    return parts[2] + "/" + parts[1] + "/" + parts[0];
   }
 
   function readJson(path) {

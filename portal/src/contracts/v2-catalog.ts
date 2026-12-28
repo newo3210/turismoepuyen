@@ -4,6 +4,8 @@ import { z } from "zod";
 export const homeSearchSchema = z.object({
   rubro: z.enum(["stay", "food", "activity", "guide", "service"]),
   query: z.string().optional(),
+  lat: z.number().optional(),
+  lng: z.number().optional(),
 });
 
 // Public listing row - fields the home grid needs from listings-index.json.

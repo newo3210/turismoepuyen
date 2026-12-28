@@ -4,7 +4,7 @@
 > **Location:** repository root `ARCHITECTURE_SDD.md`.
 
 **Last updated:** 2026-12-28  
-**Related OpenSpec change:** `openspec/changes/home-v2-catalog-turn/` (home catalog turn after the kept header and video hero)
+**Related OpenSpec change:** `openspec/changes/home-v2-discovery/` (coupon banners, favorite amenities, service categories, and nearby search)
 
 ---
 
@@ -15,7 +15,7 @@ Turismo Epuyén now has two cooperating surfaces:
 1. The static public mirror under `mirror/` (home, activities, directories).
 2. A provider portal and public listings under `portal/`, served on the same origin at `/portal/`, `/admin/`, and `/prestadores/<slug>/`.
 
-The home keeps the current header and video hero. After the video it shows a large search, a provider map, stay/food/guide/service card grids, coupons, editorial itineraries, the series agenda, and an institutional footer. Directory cards use one spaced grid with a map preview. The header label stays "Registrá tu alojamiento"; the home footer uses "Registrá tu servicio". Both open `/portal/`.
+The home keeps the current header and video hero. After the video it shows a large search with "Mi lugar", favorite stay amenities, a service-category rail, a provider map, stay/food/guide/service card grids, coupon banners, editorial itineraries, the series agenda, and an institutional footer. Coupon banners overlay the title and expiry on the listing photo and have no button. Listing photo flags stay inside the photograph. Directory cards use one spaced grid with a map preview. The header label stays "Registrá tu alojamiento"; the home footer uses "Registrá tu servicio". Both open `/portal/`.
 
 Local demo does **not** require Supabase. Domain rules run in the browser against a seeded JSON snapshot persisted in `localStorage`. Production intent remains Cloudflare Pages + Supabase Auth/Postgres/Storage, with the final domain still TBD.
 
@@ -37,7 +37,9 @@ Visitor
   → home header + video hero
     → v2-home.js and v2-home-map.js read listings and directory coordinates
       → large search opens the matching directory with optional ?q=
-      → map pins, listing cards, and coupons open the catalog
+      → "Mi lugar" adds ?lat= and ?lng= after the visitor shares a position
+      → favorite amenities open /alojamientos/?amenity= and service categories open /servicios/
+      → map pins, listing cards, and coupon banners open the catalog
       → itineraries, agenda, and the institutional footer close the home
   → mirror directory pages
     → directorio.js + listings-index.json

@@ -55,6 +55,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-28 — El home suma cupones en banner, prestaciones favoritas, servicios por categoría y la búsqueda “Mi lugar”.
 - mariano: 2026-12-28 — El home conserva header y video, y pasa a mapa, grillas, itinerarios, agenda y footer con “Registrá tu servicio”.
 - mariano: 2026-12-27 — En GitHub Pages el catálogo V2 vuelve a cargar: el rewrite ya no rompe el JavaScript ni duplica la ruta de registro.
 - mariano: 2026-12-27 — Arrancamos la V2: criterio unificado, buscador grande, tarjetas en grilla, cupones en el home y “Registrá tu alojamiento”.
