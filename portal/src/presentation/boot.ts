@@ -19,6 +19,7 @@ import {
   saveSession,
 } from "./browser-store";
 import { catalogIconSvg } from "./catalog-icons";
+import { currentPathname, listingSlugFromPath, withBase } from "./site-path";
 import {
   clearDemoAuthToken,
   localDemoChangePassword,
@@ -253,10 +254,11 @@ async function renderAdmin(app: App) {
 async function renderListing(app: App) {
   const root = document.getElementById("app");
   if (!root) return;
-  const slug = location.pathname.split("/").filter(Boolean)[1] || "";
+  const slug = listingSlugFromPath(location.pathname);
   const listing = await app.listings.getPublicBySlug(slug);
+  const homeHref = withBase("/", currentPathname());
   if (!listing) {
-    root.innerHTML = `<main class="listing"><p>Esta ficha no está disponible.</p><p><a href="/">Volver</a></p></main>`;
+    root.innerHTML = `<main class="listing"><p>Esta ficha no está disponible.</p><p><a href="${homeHref}">Volver</a></p></main>`;
     return;
   }
   const heroes = listing.photos.filter((photo) => photo.kind === "hero").sort((a, b) => (a.heroRank ?? 9) - (b.heroRank ?? 9));
@@ -266,21 +268,21 @@ async function renderListing(app: App) {
   const paint = (confirmation = "") => {
     root.innerHTML = `
       <article class="listing">
-        <p class="listing__kicker"><a href="/">Turismo Epuyén</a></p>
+        <p class="listing__kicker"><a href="${homeHref}">Turismo Epuyén</a></p>
         <h1>${escapeHtml(listing.title)}</h1>
         <p class="listing__meta">${escapeHtml(listing.zone)} ${listing.address ? "· " + escapeHtml(listing.address) : ""}</p>
         <div class="listing__hero">
           ${heroes
             .map(
               (photo, index) =>
-                `<figure class="${index === 0 ? "is-primary" : ""}"><img src="${escapeHtml(photo.path)}" alt=""></figure>`,
+                `<figure class="${index === 0 ? "is-primary" : ""}"><img src="${escapeHtml(withBase(photo.path, currentPathname()))}" alt=""></figure>`,
             )
             .join("")}
         </div>
         <div class="listing__grid">
           <div>
             <section class="listing__host">
-              <img class="listing__avatar" src="${escapeHtml(listing.hostAvatarUrl || listing.hostAvatarPath || heroes[0]?.path || "")}" alt="">
+              <img class="listing__avatar" src="${escapeHtml(withBase(listing.hostAvatarUrl || listing.hostAvatarPath || heroes[0]?.path || "", currentPathname()))}" alt="">
               <div><strong>${escapeHtml(listing.hostName)}</strong><p>Anfitrión en Epuyén</p></div>
             </section>
             ${
@@ -302,7 +304,7 @@ async function renderListing(app: App) {
                         (sector) => `<div class="listing__tour"><h3>${escapeHtml(sector.label)}</h3>
                         ${sector.bedNote ? `<p>${escapeHtml(sector.bedNote)}</p>` : ""}
                         <div class="listing__tour-photos">${sector.photos
-                          .map((photo) => `<img src="${escapeHtml(photo.path)}" alt="">`)
+                          .map((photo) => `<img src="${escapeHtml(withBase(photo.path, currentPathname()))}" alt="">`)
                           .join("")}</div></div>`,
                       )
                       .join("")
@@ -312,7 +314,7 @@ async function renderListing(app: App) {
             ${banners
               .map(
                 (banner) =>
-                  `<aside class="listing__banner"><img src="${escapeHtml(banner.path)}" alt=""><p>${escapeHtml(banner.promoText || "Promoción")}</p></aside>`,
+                  `<aside class="listing__banner"><img src="${escapeHtml(withBase(banner.path, currentPathname()))}" alt=""><p>${escapeHtml(banner.promoText || "Promoción")}</p></aside>`,
               )
               .join("")}
             ${
@@ -409,7 +411,7 @@ async function renderEditor(app: App, token: string, root: HTMLElement) {
   const unpublishedNote = listing.publishStatus !== "published" ? `<p class="portal-hint">La ficha está despublicada. Guardar no la vuelve a publicar; Turismo debe republicarla.</p>` : "";
   root.innerHTML = `
     <header class="portal-top"><h1>Editor de ficha</h1>
-      <a href="/prestadores/${escapeHtml(provider.slug)}/" target="_blank">Ver ficha</a>
+      <a href="${withBase(`/prestadores/${escapeHtml(provider.slug)}/`, currentPathname())}" target="_blank">Ver ficha</a>
       <button type="button" data-logout>Salir</button>
     </header>
     ${unpublishedNote}

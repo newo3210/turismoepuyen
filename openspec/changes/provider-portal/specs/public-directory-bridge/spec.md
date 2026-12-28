@@ -7,6 +7,10 @@ Public directory pages for stays, gastronomy, services, and guides SHALL remain 
 - **WHEN** a visitor clicks a published provider on `/alojamientos/`, `/gastronomia/`, `/servicios/`, or `/guias/`
 - **THEN** they land on that provider's listing
 
+#### Scenario: GitHub Pages listing URL is a real file
+- **WHEN** a visitor opens a published listing from the GitHub Pages preview under `/turismoepuyen/`
+- **THEN** `/turismoepuyen/prestadores/<slug>/` returns the listing page instead of HTTP 404
+
 ### Requirement: Seed from current inventory
 The system SHALL import the current 30 stays, 19 gastronomy items, 8 services, and 4 guides as provider records and draft or published listings using existing name, contact, geo, and image when present.
 

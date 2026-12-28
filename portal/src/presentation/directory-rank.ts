@@ -5,6 +5,8 @@ import { ContactService } from "../services/contact-service";
 import { rankRubro } from "../services/ranking-service";
 import { STORAGE_KEY } from "./browser-store";
 import { compareRanked, matchGuideItem, resolveDirectoryContact, type RankIndexItem } from "./directory-rank-match";
+import { fetchPublicSeed } from "./seed-fetch";
+import { currentPathname, withBase } from "./site-path";
 
 const VISITOR_KEY = "turismo-epuyen-visitor-key";
 
@@ -24,9 +26,7 @@ async function loadState(): Promise<PortalState | null> {
   const cached = localStorage.getItem(STORAGE_KEY);
   if (cached) return normalizePortalState(JSON.parse(cached) as PortalState);
   try {
-    const response = await fetch("/portal-data/seed.json");
-    if (!response.ok) return null;
-    const state = normalizePortalState((await response.json()) as PortalState);
+    const state = normalizePortalState(await fetchPublicSeed());
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     return state;
   } catch {
@@ -118,7 +118,7 @@ function scoresFrom(state: PortalState | null, items: IndexItem[]): Map<string, 
 
 // Public boot - rank directory cards and record contact clicks.
 async function bootDirectoryRank() {
-  const indexResponse = await fetch("/data/listings-index.json");
+  const indexResponse = await fetch(withBase("/data/listings-index.json", currentPathname()));
   const index = indexResponse.ok ? ((await indexResponse.json()) as { items?: IndexItem[] }) : { items: [] };
   const items = index.items || [];
 

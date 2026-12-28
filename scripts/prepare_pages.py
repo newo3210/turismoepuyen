@@ -8,9 +8,12 @@ import shutil
 import sys
 from pathlib import Path
 
-# Paths - repo root, live mirror, and default Pages output folder.
+from write_listing_pages import copy_public_seed, write_listing_pages
+
+# Paths - repo root, live mirror, public seed, and default Pages output folder.
 ROOT = Path(__file__).resolve().parents[1]
 MIRROR = ROOT / "mirror"
+SEED = ROOT / "portal" / "public" / "data" / "seed.json"
 DEFAULT_OUT = ROOT / "_site"
 DEFAULT_BASE = "/turismoepuyen"
 TEXT_SUFFIXES = {".html", ".htm", ".css", ".js", ".json", ".svg", ".xml", ".txt"}
@@ -40,7 +43,7 @@ def strip_origin(text: str) -> str:
 
 
 # Base prefix - /assets/foo becomes /turismoepuyen/assets/foo on project Pages.
-def prefix_base(text: str, base: str) -> str:
+def prefix_base(text: str, base: str, suffix: str = "") -> str:
     base = base.rstrip("/")
     if not base:
         return text
@@ -48,23 +51,37 @@ def prefix_base(text: str, base: str) -> str:
     slug = re.escape(base.lstrip("/"))
     quoted = re.compile(
         rf'(?P<pre>["\']|url\(\s*["\']?)'
-        rf'(?P<path>/(?!/)(?!{slug}/)[^"\'\)\s]*)',
+        rf'(?P<path>/(?!/)(?!{slug}(?:/|$|["\']))[^"\'\)\s]*)',
         re.IGNORECASE,
     )
-    text = quoted.sub(lambda m: f"{m.group('pre')}{base}{m.group('path')}", text)
 
-    escaped_root = re.compile(rf'(["\'])\\/(?!\\/)(?!{slug}\\/)')
+    def repl(match: re.Match[str]) -> str:
+        path = match.group("path")
+        # URL path - ignore JS fragments such as "/>" or comment markers.
+        if path != "/" and not re.match(r"/[A-Za-z0-9._~%-]", path):
+            return match.group(0)
+        # Lone slash - keep JS concatenations such as slug + "/" intact.
+        if path == "/" and suffix == ".js":
+            return match.group(0)
+        return f"{match.group('pre')}{base}{path}"
+
+    text = quoted.sub(repl, text)
+
+    escaped_root = re.compile(rf'(["\'])\\/(?!\\/)(?!{slug}(?:\\/|$|["\']))')
     text = escaped_root.sub(rf'\1\\/{base.lstrip("/")}\\/', text)
 
-    srcset_rest = re.compile(rf'(,\s*)/(?!/)(?!{slug}/)')
-    text = srcset_rest.sub(rf'\1{base}/', text)
+    # Srcset remainder - HTML/CSS only; a comma + slash in JS is often a comment.
+    if suffix in {".html", ".htm", ".css", ".svg", ".xml", ""}:
+        srcset_rest = re.compile(rf'(,\s*)/(?!/)(?!{slug}(?:/|$))')
+        text = srcset_rest.sub(rf'\1{base}/', text)
     return text
 
 
 # File rewrite - apply origin + base transforms to one text file.
 def rewrite_file(path: Path, base: str) -> None:
     raw = path.read_text(encoding="utf-8", errors="replace")
-    path.write_text(prefix_base(strip_origin(raw), base), encoding="utf-8")
+    rewritten = prefix_base(strip_origin(raw), base, path.suffix.lower())
+    path.write_text(rewritten, encoding="utf-8")
 
 
 # Site copy - duplicate mirror/, rewrite text, and disable Jekyll.
@@ -76,6 +93,16 @@ def build_site(out_dir: Path, base: str) -> None:
         shutil.rmtree(out_dir)
     shutil.copytree(MIRROR, out_dir, ignore=shutil.ignore_patterns("__pycache__"))
     (out_dir / ".nojekyll").write_text("", encoding="utf-8")
+
+    # Listing preview - static shells plus seed, because Pages has no SPA fallback.
+    index_path = out_dir / "data" / "listings-index.json"
+    if index_path.is_file():
+        write_listing_pages(out_dir, index_path)
+    if SEED.is_file():
+        copy_public_seed(out_dir, SEED)
+        portal_data = out_dir / "portal-data"
+        portal_data.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(SEED, portal_data / "seed.json")
 
     for path in out_dir.rglob("*"):
         if path.is_file() and path.suffix.lower() in TEXT_SUFFIXES:

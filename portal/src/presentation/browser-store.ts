@@ -2,6 +2,7 @@ import type { PortalState } from "../contracts/types";
 import { MemoryPortalRepository } from "../repositories/memory-repository";
 import { normalizePortalState } from "../repositories/portal-repository";
 import { stripCredentialFields } from "../seed/public-seed";
+import { fetchPublicSeed } from "./seed-fetch";
 
 export const STORAGE_KEY = "turismo-epuyen-portal-state-v3";
 const SESSION_KEY = "turismo-epuyen-portal-session";
@@ -15,9 +16,7 @@ export async function loadBrowserRepository(): Promise<MemoryPortalRepository> {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(publicBrowserState(state)));
     return new MemoryPortalRepository(state);
   }
-  const response = await fetch("/portal-data/seed.json");
-  if (!response.ok) throw new Error("No se pudo cargar el padrón local");
-  const state = normalizePortalState((await response.json()) as PortalState);
+  const state = normalizePortalState(await fetchPublicSeed());
   hydrateProfiles(state);
   localStorage.setItem(STORAGE_KEY, JSON.stringify(publicBrowserState(state)));
   return new MemoryPortalRepository(state);
