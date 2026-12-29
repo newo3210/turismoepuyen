@@ -13,23 +13,25 @@
 
   const searchMount = document.querySelector("[data-v2-search]");
   const catalogMount = document.querySelector("[data-v2-catalog]");
-  if (!searchMount || !catalogMount) return;
+  const catalogTail = document.querySelector("[data-v2-catalog-tail]");
+  if (!searchMount || !catalogMount || !catalogTail) return;
 
   bindSearch(searchMount);
-  const inner = catalogMount.querySelector(".v2-catalog__inner") || catalogMount;
-  inner.innerHTML = '<p class="v2-empty">Cargando el catálogo…</p>';
+  const leadInner = catalogMount.querySelector("[data-v2-catalog-lead]") || catalogMount;
+  const tailInner = catalogTail.querySelector("[data-v2-catalog-tail-inner]") || catalogTail;
+  leadInner.innerHTML = '<p class="v2-empty">Cargando el catálogo…</p>';
   // Catalog boot - paint listing grids even if the coupon seed is slow.
   readJson("/data/listings-index.json")
     .then((index) => {
-      renderCatalog(catalogMount, index.items || [], { coupons: [], listings: [], providers: [] });
+      renderCatalog(leadInner, tailInner, index.items || [], { coupons: [], listings: [], providers: [] });
       return readSeed()
         .then((seed) => {
-          renderCatalog(catalogMount, index.items || [], seed);
+          renderCatalog(leadInner, tailInner, index.items || [], seed);
         })
         .catch(() => {});
     })
     .catch(() => {
-      inner.innerHTML = '<p class="v2-empty">No se pudo cargar el catálogo. Probá de nuevo más tarde.</p>';
+      leadInner.innerHTML = '<p class="v2-empty">No se pudo cargar el catálogo. Probá de nuevo más tarde.</p>';
     });
 
   // Search submit - typed query or current location open the matching directory.
@@ -75,8 +77,8 @@
     node.textContent = message;
   }
 
-  // Catalog renderer - provider grids first, then coupon banners.
-  function renderCatalog(root, items, seed) {
+  // Catalog renderer - stay, food, and guide grids first; services and coupons after the discovery sections.
+  function renderCatalog(leadInner, tailInner, items, seed) {
     const today = new Date().toISOString().slice(0, 10);
     const photoBySlug = {};
     (items || []).forEach((item) => {
@@ -89,11 +91,11 @@
       today,
       6,
     );
-    const inner = root.querySelector(".v2-catalog__inner") || root;
-    inner.innerHTML =
+    leadInner.innerHTML =
       cardBlock("Dónde dormir", "Cabañas y alojamientos publicados, con zona, capacidad y ficha.", catalogApi.selectHomeCards(items, "stay", 6)) +
       cardBlock("Dónde comer", "Gastronomía publicada, lista para abrir la ficha.", catalogApi.selectHomeCards(items, "food", 6)) +
-      cardBlock("Qué hacer", "Guías y experiencias publicadas.", catalogApi.selectHomeCards(items, "guide", 6)) +
+      cardBlock("Qué hacer", "Guías y experiencias publicadas.", catalogApi.selectHomeCards(items, "guide", 6));
+    tailInner.innerHTML =
       cardBlock("Servicios", "Servicios publicados para completar la visita.", catalogApi.selectHomeCards(items, "service", 6)) +
       couponBlock(coupons, photoBySlug);
   }

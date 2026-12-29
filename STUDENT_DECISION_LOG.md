@@ -4,7 +4,7 @@
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
 **Última actualización:** 2026-12-28  
-**Change relacionado:** `openspec/changes/home-v2-discovery/` (cupones en banner, prestaciones favoritas, servicios por categoría y “Mi lugar”)
+**Change relacionado:** `openspec/changes/home-v2-outline-icons/` (SVG delineados y prestaciones favoritas sin caja de botón)
 
 ---
 
@@ -12,13 +12,13 @@
 
 Se implementó el portal de prestadores y las fichas públicas **en local**, sin inventar un backend pago. El espejo `mirror/` sigue siendo el sitio público. El portal vive en `portal/` con capas separadas. Como no hay proyecto Supabase ni cuenta Cloudflare en esta sesión, la demo usa JSON sembrado + `localStorage`, y el adaptador Supabase queda como stub que lee variables de entorno.
 
-En V2 el home conserva solo el header y el video de llegada. Debajo, el sitio se lee como catálogo: buscador grande con “Mi lugar”, prestaciones favoritas, servicios por categoría, mapa de prestadores, tarjetas en grilla, cupones en banner angosto, itinerarios editoriales, agenda en serie y comarcal, y un footer con redes y “Registrá tu servicio”. El header sigue diciendo “Registrá tu alojamiento”. El cupón muestra título y vencimiento sobre la foto, sin botón. Las banderas de las fichas quedan dentro de la fotografía.
+En V2 el home conserva solo el header y el video de llegada. Debajo, el sitio se lee como catálogo: buscador grande con “Mi lugar” y sin subtítulo, mapa de prestadores, tarjetas en grilla, prestaciones favoritas, servicios por categoría, grilla Servicios, cupones en banner angosto, itinerarios editoriales, agenda en serie y comarcal, y un footer con redes y “Registrá tu servicio”. El header sigue diciendo “Registrá tu alojamiento”. El cupón muestra título y vencimiento sobre la foto, sin botón. Las banderas de las fichas quedan dentro de la fotografía. Las prestaciones favoritas son ícono más título, sin fondo ni borde de botón, y los atajos usan SVG delineados.
 
 ## 2. Mapa de flujo de datos
 
 ```text
 Visitante
-  → home: header y video, después buscador, prestaciones, servicios, mapa, grillas, cupones, itinerarios, agenda y footer
+  → home: header y video, después buscador, mapa, grillas de dormir/comer/hacer, prestaciones, servicios por categoría, grilla Servicios, cupones, itinerarios, agenda y footer
   → “Mi lugar” pide la ubicación recién al hacer clic y abre el directorio ordenado por distancia
   → directorios en mirror/ (alojamientos, gastronomía, servicios, guías)
     → el orden usa la actividad del micrositio, no el nombre
@@ -94,3 +94,4 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-27 | turismo-v2-design | El preview de Pages conserva el JavaScript del catálogo y el enlace de registro |
 | 2026-12-28 | home-v2-catalog-turn | El home deja los módulos viejos y adopta mapa, grillas, itinerarios, agenda y footer institucional |
 | 2026-12-28 | home-v2-discovery | Cupones en banner, prestaciones favoritas, servicios por categoría y búsqueda geolocalizada |
+| 2026-12-28 | home-v2-outline-icons | Los atajos del home usan SVG delineados y las prestaciones favoritas dejan de verse como botones |
