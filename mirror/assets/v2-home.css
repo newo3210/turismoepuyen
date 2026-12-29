@@ -348,6 +348,44 @@
   color: #fff;
 }
 
+.v2-coupon::before,
+.v2-coupon::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 36%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.v2-coupon::before {
+  width: 0;
+  border-left: 2px dashed rgba(255, 255, 255, 0.92);
+}
+
+.v2-coupon::after {
+  width: 16px;
+  margin-left: -8px;
+  background:
+    radial-gradient(circle at 50% 0, #f7f3eb 7px, transparent 8px),
+    radial-gradient(circle at 50% 100%, #f7f3eb 7px, transparent 8px);
+}
+
+.v2-coupon:hover::before,
+.v2-coupon:focus::before,
+.v2-coupon:hover::after,
+.v2-coupon:focus::after {
+  opacity: 1;
+}
+
+.v2-coupon:hover::before,
+.v2-coupon:focus::before {
+  transform: translateX(3px);
+}
+
 .v2-map,
 .v2-itineraries,
 .v2-agenda {

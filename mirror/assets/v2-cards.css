@@ -16,6 +16,7 @@
   border-radius: 16px;
   background: #fff;
   color: #16352a;
+  cursor: pointer;
 }
 
 .v2-stay,
@@ -217,29 +218,6 @@
   color: #165506;
 }
 
-.v2-stay__cta,
-.v2-food__cta,
-.v2-activity__cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: 40px;
-  padding: 8px 12px;
-  border-radius: 12px;
-  background: #165506;
-  color: #fff;
-  font-weight: 700;
-  text-decoration: none;
-  text-align: center;
-  white-space: nowrap;
-}
-
-.v2-food__cta {
-  width: 100%;
-  margin-top: 4px;
-}
-
 .v2-activity {
   position: relative;
   min-height: 340px;
@@ -286,11 +264,6 @@
 .v2-activity .v2-card-facts li,
 .v2-activity__price {
   color: #fff;
-}
-
-.v2-activity__cta {
-  background: #f7f3eb;
-  color: #165506;
 }
 
 .directorio__card.v2-stay,

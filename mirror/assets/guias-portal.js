@@ -129,6 +129,7 @@
     card.className = "actividades-cards__card v2-activity v2-activity-host is-published";
     card.setAttribute("data-id", view.id);
     card.setAttribute("data-category", view.category);
+    card.setAttribute("data-card-href", view.listingHref);
     card.innerHTML = article.innerHTML;
   }
 })();

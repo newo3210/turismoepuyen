@@ -180,7 +180,6 @@
       (meta.zone ? '<p class="v2-card__meta">' + escapeHtml(meta.zone) + "</p>" : "") +
       (meta.detail ? '<p class="v2-card__meta">' + escapeHtml(meta.detail) + "</p>" : "") +
       (meta.price ? '<p class="v2-card__price">' + escapeHtml(meta.price) + "</p>" : "") +
-      '<span class="v2-card__action">Ver ficha</span>' +
       "</div></a>"
     );
   }

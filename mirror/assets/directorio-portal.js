@@ -350,22 +350,8 @@
       };
       if (meta.published && meta.listingHref) {
         card.setAttribute("data-listing-href", meta.listingHref);
+        card.setAttribute("data-card-href", meta.listingHref);
         card.style.cursor = "pointer";
-        const actions = card.querySelector(".directorio__card-actions");
-        if (actions && !actions.querySelector("[data-listing-link]")) {
-          const link = document.createElement("a");
-          link.className = "directorio__btn directorio__btn--listing";
-          link.href = meta.listingHref;
-          link.setAttribute("data-listing-link", "1");
-          link.setAttribute("data-stop", "1");
-          link.textContent = "Ver ficha";
-          actions.insertBefore(link, actions.firstChild);
-        }
-        actions?.querySelectorAll("a").forEach((anchor) => {
-          if (anchor.textContent.trim() === "Ver ficha" && !anchor.hasAttribute("data-listing-link")) {
-            anchor.remove();
-          }
-        });
         card.onclick = (event) => {
           if (event.target.closest("[data-stop]")) return;
           event.preventDefault();
@@ -459,16 +445,10 @@
     const catalogApi = window.TURISMO_V2_CATALOG;
     const cardsApi = window.TURISMO_V2_CARDS;
     if (!catalogApi || !cardsApi) return;
-    if (!card.getAttribute("data-card-actions")) {
-      const actions = card.querySelector(".directorio__card-actions");
-      if (actions) card.setAttribute("data-card-actions", actions.innerHTML);
-      const wa = card.querySelector('a[href*="wa.me"]');
-      if (wa && !meta.whatsapp) card.setAttribute("data-card-wa", wa.getAttribute("href") || "");
-    }
     const enriched = catalogApi.enrichFromSeed(
       Object.assign({}, meta, {
         rubro: kind,
-        whatsapp: meta.whatsapp || card.getAttribute("data-card-wa") || "",
+        whatsapp: meta.whatsapp || "",
         listingHref: catalogApi.withBase(meta.listingHref),
         heroPhoto: meta.heroPhoto ? catalogApi.withBase(meta.heroPhoto) : meta.heroPhoto,
       }),
@@ -484,20 +464,7 @@
     card.className = "directorio__card is-published " + article.className;
     card.setAttribute("data-category", view.category);
     card.innerHTML = article.innerHTML;
-    const extraHtml = card.getAttribute("data-card-actions") || "";
-    if (extraHtml) {
-      const extra = document.createElement("div");
-      extra.className = "directorio__card-extra directorio__card-actions";
-      extra.innerHTML = extraHtml;
-      extra.querySelectorAll("a").forEach((anchor) => {
-        const label = anchor.textContent.trim();
-        if (label === "Ver ficha") anchor.remove();
-        if (view.actionHref.indexOf("wa.me") !== -1 && (anchor.getAttribute("href") || "").indexOf("wa.me") !== -1) {
-          anchor.remove();
-        }
-      });
-      if (extra.querySelector("a")) card.appendChild(extra);
-    }
+    card.setAttribute("data-card-href", view.listingHref);
     cardsApi.bind(document);
   }
 
