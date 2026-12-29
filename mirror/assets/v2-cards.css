@@ -1,0 +1,336 @@
+/* V2 category cards - stay, food, and activity layouts on the shared brand. */
+
+.v2-grid--stay,
+.v2-grid--food,
+.v2-grid--activity {
+  align-items: stretch;
+}
+
+.v2-stay,
+.v2-food,
+.v2-activity {
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #fff;
+  color: #16352a;
+}
+
+.v2-stay,
+.v2-food {
+  border: 1px solid rgba(22, 53, 42, 0.12);
+}
+
+.v2-stay__media,
+.v2-food__media {
+  position: relative;
+  overflow: hidden;
+  background: #e3ece8;
+}
+
+.v2-stay__media {
+  aspect-ratio: 4 / 3;
+}
+
+.v2-food__banner {
+  position: relative;
+}
+
+.v2-food__media {
+  aspect-ratio: 16 / 9;
+}
+
+.v2-stay__media img,
+.v2-food__media img,
+.v2-activity__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v2-stay__badge,
+.v2-food__status,
+.v2-activity__badge {
+  position: absolute;
+  z-index: 2;
+  max-width: calc(100% - 20px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.v2-stay__badge {
+  top: 10px;
+  left: 10px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #16352a;
+}
+
+.v2-food__status {
+  top: 10px;
+  right: 10px;
+  background: rgba(22, 53, 42, 0.82);
+  color: #fff;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.v2-food__logo {
+  position: absolute;
+  left: 14px;
+  bottom: -18px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #165506;
+  color: #fff;
+  font-weight: 700;
+}
+
+.v2-card-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.v2-card-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  cursor: pointer;
+}
+
+.v2-card-dot.is-active {
+  background: #fff;
+}
+
+.v2-stay__body,
+.v2-food__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 18px;
+}
+
+.v2-food__body {
+  padding-top: 26px;
+}
+
+.v2-stay__title,
+.v2-food__title,
+.v2-activity__title {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.v2-stay__title a,
+.v2-food__title a,
+.v2-activity__title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.v2-card-facts,
+.v2-food__pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.v2-card-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #3d5348;
+  font-size: 0.86rem;
+}
+
+.v2-card-facts svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.v2-food__meta,
+.v2-food__note,
+.v2-stay__price,
+.v2-activity__price {
+  margin: 0;
+}
+
+.v2-food__pills li {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef4ea;
+  color: #165506;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.v2-food__note {
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #f7f3eb;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.v2-stay__foot,
+.v2-activity__foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.v2-stay__price,
+.v2-activity__price {
+  font-weight: 700;
+  color: #165506;
+}
+
+.v2-stay__cta,
+.v2-food__cta,
+.v2-activity__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #165506;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.v2-food__cta {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.v2-activity {
+  position: relative;
+  min-height: 340px;
+  background: #16352a;
+  color: #fff;
+}
+
+.v2-activity__photo {
+  position: absolute;
+  inset: 0;
+}
+
+.v2-activity__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 24, 18, 0.08) 28%, rgba(10, 24, 18, 0.82) 100%);
+}
+
+.v2-activity__badge {
+  top: 12px;
+  left: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #16352a;
+}
+
+.v2-activity__body {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 48px 16px 16px;
+}
+
+.v2-activity__title,
+.v2-activity__title a {
+  color: #fff;
+}
+
+.v2-activity .v2-card-facts li,
+.v2-activity__price {
+  color: #fff;
+}
+
+.v2-activity__cta {
+  background: #f7f3eb;
+  color: #165506;
+}
+
+.directorio__card.v2-stay,
+.directorio__card.v2-food {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.directorio__card .v2-stay,
+.directorio__card .v2-food {
+  height: 100%;
+}
+
+.directorio__card-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 16px 14px;
+}
+
+.actividades-cards__card.v2-activity-host {
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.actividades-cards__card.v2-activity {
+  min-height: 380px;
+  border-radius: 16px;
+}
+
+.v2-activity .actividades-cards__title,
+.v2-activity .actividades-cards__title a {
+  font-family: "Playfair Display", serif;
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .v2-activity {
+    min-height: 380px;
+  }
+}
