@@ -2,7 +2,9 @@
 (function () {
   if (!document.body.classList.contains("home")) return;
   const catalogApi = window.TURISMO_V2_CATALOG;
-  if (!catalogApi) return;
+  const cardsApi = window.TURISMO_V2_CARDS;
+  if (!catalogApi || !cardsApi) return;
+  cardsApi.bind(document);
 
   const HIGHLIGHT_LABELS = {
     waterfront: "Frente al lago",
@@ -92,11 +94,11 @@
       6,
     );
     leadInner.innerHTML =
-      cardBlock("Dónde dormir", "Cabañas y alojamientos publicados, con zona, capacidad y ficha.", catalogApi.selectHomeCards(items, "stay", 6)) +
-      cardBlock("Dónde comer", "Gastronomía publicada, lista para abrir la ficha.", catalogApi.selectHomeCards(items, "food", 6)) +
-      cardBlock("Qué hacer", "Guías y experiencias publicadas.", catalogApi.selectHomeCards(items, "guide", 6));
+      cardBlock("Dónde dormir", "Cabañas y alojamientos publicados, con zona, capacidad y ficha.", catalogApi.selectHomeCards(items, "stay", 6), seed, "stay") +
+      cardBlock("Dónde comer", "Gastronomía publicada, con zona, tipo de cocina y contacto.", catalogApi.selectHomeCards(items, "food", 6), seed, "food") +
+      cardBlock("Qué hacer", "Guías y experiencias publicadas.", catalogApi.selectHomeCards(items, "guide", 6), seed, "guide");
     tailInner.innerHTML =
-      cardBlock("Servicios", "Servicios publicados para completar la visita.", catalogApi.selectHomeCards(items, "service", 6)) +
+      cardBlock("Servicios", "Servicios publicados para completar la visita.", catalogApi.selectHomeCards(items, "service", 6), seed, "service") +
       couponBlock(coupons, photoBySlug);
   }
 
@@ -130,38 +132,17 @@
     );
   }
 
-  // Listing cards - photo flags stay on the image; metadata stays in the body.
-  function cardBlock(title, lead, cards) {
+  // Listing cards - stay, food, and guides use their own layout; services keep the generic card.
+  function cardBlock(title, lead, cards, seed, rubro) {
     const html = cards
       .map((item) => {
-        const meta = catalogApi.cardMetadata(item);
-        const photo = meta.photo
-          ? '<img src="' + escapeHtml(meta.photo) + '" alt="' + escapeHtml(meta.title) + '">'
-          : "";
-        const flag = highlightLabel(item);
-        return (
-          '<a class="v2-card" href="' +
-          escapeHtml(meta.href) +
-          '">' +
-          '<div class="v2-card__photo">' +
-          photo +
-          (flag ? '<span class="v2-card__flag">' + escapeHtml(flag) + "</span>" : "") +
-          "</div>" +
-          '<div class="v2-card__body">' +
-          '<p class="v2-card__kicker">' +
-          escapeHtml(meta.kicker) +
-          "</p>" +
-          '<h3 class="v2-card__title">' +
-          escapeHtml(meta.title) +
-          "</h3>" +
-          (meta.zone ? '<p class="v2-card__meta">' + escapeHtml(meta.zone) + "</p>" : "") +
-          (meta.detail ? '<p class="v2-card__meta">' + escapeHtml(meta.detail) + "</p>" : "") +
-          (meta.price ? '<p class="v2-card__price">' + escapeHtml(meta.price) + "</p>" : "") +
-          '<span class="v2-card__action">Ver ficha</span>' +
-          "</div></a>"
-        );
+        if (rubro === "service") return genericCard(item);
+        const view = catalogApi.cardView(catalogApi.enrichFromSeed(item, seed || {}));
+        return cardsApi.renderCard(view);
       })
       .join("");
+    const gridClass =
+      rubro === "stay" ? "v2-grid v2-grid--stay" : rubro === "food" ? "v2-grid v2-grid--food" : rubro === "guide" ? "v2-grid v2-grid--activity" : "v2-grid";
     return (
       '<section class="v2-catalog__block">' +
       '<h2 class="v2-catalog__heading">' +
@@ -170,8 +151,37 @@
       '<p class="v2-catalog__lead">' +
       escapeHtml(lead) +
       "</p>" +
-      (html ? '<div class="v2-grid">' + html + "</div>" : '<p class="v2-empty">No hay fichas publicadas en este rubro.</p>') +
+      (html ? '<div class="' + gridClass + '">' + html + "</div>" : '<p class="v2-empty">No hay fichas publicadas en este rubro.</p>') +
       "</section>"
+    );
+  }
+
+  function genericCard(item) {
+    const meta = catalogApi.cardMetadata(item);
+    const photo = meta.photo
+      ? '<img src="' + escapeHtml(meta.photo) + '" alt="' + escapeHtml(meta.title) + '">'
+      : "";
+    const flag = highlightLabel(item);
+    return (
+      '<a class="v2-card" href="' +
+      escapeHtml(meta.href) +
+      '">' +
+      '<div class="v2-card__photo">' +
+      photo +
+      (flag ? '<span class="v2-card__flag">' + escapeHtml(flag) + "</span>" : "") +
+      "</div>" +
+      '<div class="v2-card__body">' +
+      '<p class="v2-card__kicker">' +
+      escapeHtml(meta.kicker) +
+      "</p>" +
+      '<h3 class="v2-card__title">' +
+      escapeHtml(meta.title) +
+      "</h3>" +
+      (meta.zone ? '<p class="v2-card__meta">' + escapeHtml(meta.zone) + "</p>" : "") +
+      (meta.detail ? '<p class="v2-card__meta">' + escapeHtml(meta.detail) + "</p>" : "") +
+      (meta.price ? '<p class="v2-card__price">' + escapeHtml(meta.price) + "</p>" : "") +
+      '<span class="v2-card__action">Ver ficha</span>' +
+      "</div></a>"
     );
   }
 

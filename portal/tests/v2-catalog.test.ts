@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   cardMetadata,
+  cardView,
   homeSearchHref,
   selectHomeCards,
   selectHomeCoupons,
@@ -82,5 +83,82 @@ describe("v2 catalog", () => {
       href: "/prestadores/amaike/",
       photo: "/photo.jpg",
     });
+  });
+
+  it("builds a stay card from capacity, amenities, and the published price", () => {
+    const view = cardView({
+      slug: "cabanas-del-epuyen",
+      rubro: "stay",
+      published: true,
+      title: "Cabañas del Epuyen",
+      zone: "Riconada",
+      price: "ARS 86.000",
+      maxGuests: 3,
+      bedroomCount: 3,
+      propertyType: "cabin",
+      amenityIds: ["grill", "heating_wood", "wifi"],
+      locationHighlights: ["waterfront"],
+      heroPhoto: "/stay.jpg",
+      listingHref: "/prestadores/cabanas-del-epuyen/",
+      photos: ["/stay.jpg", "/stay-2.jpg"],
+    });
+
+    expect(view.variant).toBe("stay");
+    expect(view.category).toBe("alojamiento");
+    expect(view.id).toBe("cabanas-del-epuyen");
+    expect(view.badge).toBe("Cabaña · Riconada");
+    expect(view.facts).toEqual(["3 huéspedes", "3 dorm.", "Parrilla", "Vista al lago"]);
+    expect(view.priceLabel).toBe("Desde ARS 86.000");
+    expect(view.actionLabel).toBe("Consultar disponibilidad");
+    expect(view.photos).toEqual(["/stay.jpg", "/stay-2.jpg"]);
+    expect(view.rating).toBe("");
+  });
+
+  it("builds a food card from categories and WhatsApp without an open-now claim", () => {
+    const view = cardView({
+      slug: "3-halcones",
+      rubro: "food",
+      published: true,
+      title: "3 Halcones",
+      zone: "Casco Urbano (Barrio Alto)",
+      price: "ARS 17.500",
+      categories: ["Confitería", "Heladería"],
+      whatsapp: "5492945595555",
+      description: "Datos de prueba. 3 Halcones es un propuesta gastronómica de demostración.",
+      heroPhoto: "/food.jpg",
+      listingHref: "/prestadores/3-halcones/",
+    });
+
+    expect(view.variant).toBe("food");
+    expect(view.category).toBe("gastronomia");
+    expect(view.pills).toEqual(["Confitería", "Heladería"]);
+    expect(view.statusLabel).toBe("Casco Urbano (Barrio Alto)");
+    expect(view.actionLabel).toBe("Pedir por WhatsApp");
+    expect(view.actionHref).toBe("https://wa.me/5492945595555");
+    expect(view.note).toBe("");
+    expect(view.statusLabel).not.toMatch(/abierto/i);
+  });
+
+  it("builds an activity poster without invented duration or difficulty", () => {
+    const view = cardView({
+      slug: "guia-trekking-epuyen",
+      rubro: "guide",
+      published: true,
+      title: "Trekking Epuyen",
+      zone: "Epuyén",
+      price: "ARS 21.000",
+      categories: ["Guía"],
+      familyOk: true,
+      heroPhoto: "/guide.jpg",
+      listingHref: "/prestadores/guia-trekking-epuyen/",
+    });
+
+    expect(view.variant).toBe("activity");
+    expect(view.category).toBe("actividades");
+    expect(view.badge).toBe("Guía");
+    expect(view.facts).toEqual(["Epuyén", "Familiar"]);
+    expect(view.priceLabel).toBe("Desde ARS 21.000");
+    expect(view.actionLabel).toBe("Ver Experiencia");
+    expect(view.facts.join(" ")).not.toMatch(/dificultad|duración/i);
   });
 });

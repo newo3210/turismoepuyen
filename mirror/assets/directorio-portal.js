@@ -51,13 +51,25 @@
     ["first_aid", "Botiquín"],
   ];
 
-  fetch("/data/listings-index.json")
-    .then((res) => (res.ok ? res.json() : { items: [] }))
-    .then((index) => {
-      const live = overlayLocalState(index.items || []);
-      roots.forEach((root) => enhanceRoot(root, live));
+  Promise.all([readJson("/data/listings-index.json"), readSeed()])
+    .then((pair) => {
+      const live = overlayLocalState(pair[0].items || []);
+      roots.forEach((root) => enhanceRoot(root, live, pair[1] || {}));
     })
     .catch(() => {});
+
+  function readJson(path) {
+    const catalogApi = window.TURISMO_V2_CATALOG;
+    const href = catalogApi && catalogApi.withBase ? catalogApi.withBase(path) : path;
+    return fetch(href).then((res) => (res.ok ? res.json() : { items: [] }));
+  }
+
+  function readSeed() {
+    return readJson("/portal-data/seed.json").then((seed) => {
+      if (seed && seed.providers) return seed;
+      return readJson("/data/portal-seed.json");
+    });
+  }
 
   function overlayLocalState(items) {
     try {
@@ -109,10 +121,10 @@
     }
   }
 
-  function enhanceRoot(root, items) {
+  function enhanceRoot(root, items, seed) {
     const kind = root.getAttribute("data-kind") || "";
     const scoped = items.filter((item) => item.rubro === kind);
-    injectFilters(root, kind, scoped);
+    injectFilters(root, kind, scoped, seed);
     // Home amenity shortcut - check the matching stay filter from ?amenity=.
     const requestedAmenity = (new URLSearchParams(location.search).get("amenity") || "").replace(/[^a-z0-9_]/gi, "");
     if (kind === "stay" && requestedAmenity) {
@@ -122,7 +134,7 @@
         amenityBox.closest("details")?.setAttribute("open", "");
       }
     }
-    const apply = () => wireCards(root, scoped, kind);
+    const apply = () => wireCards(root, scoped, kind, seed);
     apply();
     const list = root.querySelector("[data-list]");
     if (list) new MutationObserver(apply).observe(list, { childList: true });
@@ -130,7 +142,7 @@
     search?.addEventListener("input", apply);
   }
 
-  function injectFilters(root, kind, items) {
+  function injectFilters(root, kind, items, seed) {
     if (root.querySelector("[data-portal-filters]")) return;
     const toolbar = root.querySelector(".directorio__toolbar");
     if (!toolbar) return;
@@ -188,18 +200,18 @@
         '<label><input data-filter-parking type="checkbox"> Estacionamiento</label>';
     }
     toolbar.appendChild(box);
-    box.addEventListener("input", () => wireCards(root, items, kind));
-    box.addEventListener("change", () => wireCards(root, items, kind));
+    box.addEventListener("input", () => wireCards(root, items, kind, seed));
+    box.addEventListener("change", () => wireCards(root, items, kind, seed));
     box.querySelector("[data-filter-clear]")?.addEventListener("click", () => {
       box.querySelectorAll("input, select").forEach((field) => {
         if (field.type === "checkbox") field.checked = false;
         else field.value = "";
       });
-      wireCards(root, items, kind);
+      wireCards(root, items, kind, seed);
     });
   }
 
-  function wireCards(root, items, kind) {
+  function wireCards(root, items, kind, seed) {
     const byKey = {};
     items.forEach((item) => {
       byKey[item.legacyId + "::" + item.rubro] = item;
@@ -364,6 +376,9 @@
         card.removeAttribute("data-listing-href");
         card.onclick = null;
       }
+      if ((kind === "stay" || kind === "food") && meta.published && meta.listingHref) {
+        paintVariantCard(card, meta, seed, kind);
+      }
     });
     syncVisibleDirectory(root, kind);
   }
@@ -437,6 +452,53 @@
     const match = String(text).replace(/\./g, "").match(/(\d+(?:[.,]\d+)?)/);
     if (!match) return null;
     return Number(match[1].replace(",", "."));
+  }
+
+  // Variant card - keep the directory root and data-id, and paint the stay or food layout.
+  function paintVariantCard(card, meta, seed, kind) {
+    const catalogApi = window.TURISMO_V2_CATALOG;
+    const cardsApi = window.TURISMO_V2_CARDS;
+    if (!catalogApi || !cardsApi) return;
+    if (!card.getAttribute("data-card-actions")) {
+      const actions = card.querySelector(".directorio__card-actions");
+      if (actions) card.setAttribute("data-card-actions", actions.innerHTML);
+      const wa = card.querySelector('a[href*="wa.me"]');
+      if (wa && !meta.whatsapp) card.setAttribute("data-card-wa", wa.getAttribute("href") || "");
+    }
+    const enriched = catalogApi.enrichFromSeed(
+      Object.assign({}, meta, {
+        rubro: kind,
+        whatsapp: meta.whatsapp || card.getAttribute("data-card-wa") || "",
+        listingHref: catalogApi.withBase(meta.listingHref),
+        heroPhoto: meta.heroPhoto ? catalogApi.withBase(meta.heroPhoto) : meta.heroPhoto,
+      }),
+      seed || {},
+    );
+    const view = catalogApi.cardView(enriched);
+    const wrap = document.createElement("div");
+    wrap.innerHTML = cardsApi.renderCard(view, {
+      titleClass: "directorio__card-title",
+    });
+    const article = wrap.firstElementChild;
+    if (!article) return;
+    card.className = "directorio__card is-published " + article.className;
+    card.setAttribute("data-category", view.category);
+    card.innerHTML = article.innerHTML;
+    const extraHtml = card.getAttribute("data-card-actions") || "";
+    if (extraHtml) {
+      const extra = document.createElement("div");
+      extra.className = "directorio__card-extra directorio__card-actions";
+      extra.innerHTML = extraHtml;
+      extra.querySelectorAll("a").forEach((anchor) => {
+        const label = anchor.textContent.trim();
+        if (label === "Ver ficha") anchor.remove();
+        if (view.actionHref.indexOf("wa.me") !== -1 && (anchor.getAttribute("href") || "").indexOf("wa.me") !== -1) {
+          anchor.remove();
+        }
+      });
+      if (extra.querySelector("a")) card.appendChild(extra);
+    }
+    cardsApi.bind(document);
   }
 
   function labelType(id) {

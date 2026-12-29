@@ -3,8 +3,8 @@
 > **Language:** English (technical contract).  
 > **Location:** repository root `ARCHITECTURE_SDD.md`.
 
-**Last updated:** 2026-12-28  
-**Related OpenSpec change:** `openspec/changes/home-v2-outline-icons/` (outlined SVG shortcut icons and unboxed favorite amenities)
+**Last updated:** 2026-12-29  
+**Related OpenSpec change:** `openspec/changes/home-v2-card-variants/` (stay, food, and activity card layouts)
 
 ---
 
@@ -15,7 +15,7 @@ Turismo Epuyén now has two cooperating surfaces:
 1. The static public mirror under `mirror/` (home, activities, directories).
 2. A provider portal and public listings under `portal/`, served on the same origin at `/portal/`, `/admin/`, and `/prestadores/<slug>/`.
 
-The home keeps the current header and video hero. After the video it shows a large search with "Mi lugar" and no subtitle, a provider map, stay/food/guide card grids, favorite stay amenities as a clickable icon and title, a service-category rail with outlined SVG icons, the service card grid, coupon banners, editorial itineraries, the series agenda, and an institutional footer. Coupon banners overlay the title and expiry on the listing photo and have no button. Listing photo flags stay inside the photograph. Directory cards use one spaced grid with a map preview. The header label stays "Registrá tu alojamiento"; the home footer uses "Registrá tu servicio". Both open `/portal/`.
+The home keeps the current header and video hero. After the video it shows a large search with "Mi lugar" and no subtitle, a provider map, stay/food/guide card grids, favorite stay amenities as a clickable icon and title, a service-category rail with outlined SVG icons, the service card grid, coupon banners, editorial itineraries, the series agenda, and an institutional footer. Stay cards are white vertical listings with a 4:3 photo carousel. Food cards are compact banners with category pills and a WhatsApp action when a number exists. Guide cards are full-bleed posters. Service cards keep the generic layout. Each stay, food, and guide card and its primary action expose `data-category` and `data-id`. Cards show only published catalog fields: ratings, opening hours, dishes, duration, and difficulty stay hidden when the catalog has none. Coupon banners overlay the title and expiry on the listing photo and have no button. Listing photo flags stay inside the photograph. Directory cards use one spaced grid with a map preview. The header label stays "Registrá tu alojamiento"; the home footer uses "Registrá tu servicio". Both open `/portal/`.
 
 Local demo does **not** require Supabase. Domain rules run in the browser against a seeded JSON snapshot persisted in `localStorage`. Production intent remains Cloudflare Pages + Supabase Auth/Postgres/Storage, with the final domain still TBD.
 
@@ -25,7 +25,7 @@ Payments, tourist login, outbound mail, and third-party scraping are out of scop
 
 | Conceptual layer | Paths in this repo | Notes |
 |---|---|---|
-| Presentation / HTTP thin | `portal/public/**`, `portal/src/presentation/**`, `mirror/**/*.html`, `mirror/assets/directorio*.js`, `guias-portal.js`, `mirror/assets/v2-home.js`, `mirror/assets/v2-home-map.js`, `mirror/assets/site-chrome.js` | Thin UI; `serve.py` is local preview |
+| Presentation / HTTP thin | `portal/public/**`, `portal/src/presentation/**`, `mirror/**/*.html`, `mirror/assets/directorio*.js`, `guias-portal.js`, `mirror/assets/v2-home.js`, `mirror/assets/v2-cards.js`, `mirror/assets/v2-home-map.js`, `mirror/assets/site-chrome.js` | Thin UI; `serve.py` is local preview |
 | Application / services | `portal/src/services/` | Auth, listing publish, search, inquiries, coupons, stays, admin, activity ranking, contact clicks, V2 home catalog selection |
 | Infrastructure / repositories | `portal/src/repositories/` | Memory, JSON file, Supabase stub reading env vars |
 | Contracts / schemas | `portal/src/contracts/` Zod + `portal/src/catalog/listing-taxonomy.ts` | First-party catalog; no scrape |
@@ -40,6 +40,7 @@ Visitor
       → "Mi lugar" adds ?lat= and ?lng= after the visitor shares a position
       → favorite amenities open /alojamientos/?amenity= and service categories open /servicios/
       → map pins, listing cards, and coupon banners open the catalog
+      → stay, food, and guide cards use separate layouts and keep data-category plus data-id
       → itineraries, agenda, and the institutional footer close the home
   → mirror directory pages
     → directorio.js + listings-index.json
@@ -131,3 +132,4 @@ Not applicable. No photo classification.
 | 2026-12-27 | GitHub Pages preview serves static listing shells and a public seed copy | `provider-portal` |
 | 2026-12-25 | Ranked public directories by microsite activity, sign-in, and contacts | `provider-activity-rank` |
 | 2026-12-27 | V2 public catalog: home search, card grids, coupons, register label | `turismo-v2-design` |
+| 2026-12-29 | Stay, food, and activity cards use separate layouts and catalog tracking attributes | `home-v2-card-variants` |

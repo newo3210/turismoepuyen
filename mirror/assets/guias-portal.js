@@ -27,17 +27,29 @@
     '<label><input type="checkbox" data-guide-wifi> Wifi</label>';
   section.parentNode.insertBefore(box, section);
 
-  fetch("/data/listings-index.json")
-    .then((res) => (res.ok ? res.json() : { items: [] }))
-    .then((index) => {
-      const guides = overlayLocalState((index.items || []).filter((item) => item.rubro === "guide"));
+  Promise.all([readJson("/data/listings-index.json"), readSeed()])
+    .then((pair) => {
+      const guides = overlayLocalState((pair[0].items || []).filter((item) => item.rubro === "guide"));
       const cards = Array.from(document.querySelectorAll("#guias-listado .actividades-cards__card"));
-      const apply = () => wireCards(cards, guides);
+      const apply = () => wireCards(cards, guides, pair[1] || {});
       apply();
       box.addEventListener("input", apply);
       box.addEventListener("change", apply);
     })
     .catch(() => {});
+
+  function readJson(path) {
+    const catalogApi = window.TURISMO_V2_CATALOG;
+    const href = catalogApi && catalogApi.withBase ? catalogApi.withBase(path) : path;
+    return fetch(href).then((res) => (res.ok ? res.json() : { items: [] }));
+  }
+
+  function readSeed() {
+    return readJson("/portal-data/seed.json").then((seed) => {
+      if (seed && seed.providers) return seed;
+      return readJson("/data/portal-seed.json");
+    });
+  }
 
   function overlayLocalState(items) {
     try {
@@ -67,7 +79,7 @@
     }
   }
 
-  function wireCards(cards, guides) {
+  function wireCards(cards, guides, seed) {
     const needle = (document.querySelector("[data-guide-search]")?.value || "").trim().toLowerCase();
     const zone = (document.querySelector("[data-guide-zone]")?.value || "").trim().toLowerCase();
     const wifi = document.querySelector("[data-guide-wifi]")?.checked;
@@ -84,8 +96,10 @@
       card.style.display = hide ? "none" : "";
       card.classList.toggle("is-published", Boolean(match?.published && match?.listingHref));
       if (match?.published && match.listingHref) {
+        paintGuideCard(card, match, seed);
         card.style.cursor = "pointer";
-        card.onclick = () => {
+        card.onclick = (event) => {
+          if (event.target.closest("a, button, [data-stop]")) return;
           location.href = match.listingHref;
         };
       } else {
@@ -93,5 +107,28 @@
         card.onclick = null;
       }
     });
+  }
+
+  // Activity poster - keep the guide card root and title hook used by search.
+  function paintGuideCard(card, match, seed) {
+    const catalogApi = window.TURISMO_V2_CATALOG;
+    const cardsApi = window.TURISMO_V2_CARDS;
+    if (!catalogApi || !cardsApi || !match.listingHref) return;
+    const enriched = catalogApi.enrichFromSeed(
+      Object.assign({}, match, {
+        listingHref: catalogApi.withBase(match.listingHref),
+        heroPhoto: match.heroPhoto ? catalogApi.withBase(match.heroPhoto) : match.heroPhoto,
+      }),
+      seed || {},
+    );
+    const view = catalogApi.cardView(enriched);
+    const wrap = document.createElement("div");
+    wrap.innerHTML = cardsApi.renderCard(view, { titleClass: "actividades-cards__title" });
+    const article = wrap.firstElementChild;
+    if (!article) return;
+    card.className = "actividades-cards__card v2-activity v2-activity-host is-published";
+    card.setAttribute("data-id", view.id);
+    card.setAttribute("data-category", view.category);
+    card.innerHTML = article.innerHTML;
   }
 })();
