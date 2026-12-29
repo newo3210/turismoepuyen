@@ -55,6 +55,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-29 — El home muestra comida en Dónde comer, actividades en banners, itinerarios antes de los cupones y el cupón se achica al pasar el mouse.
 - mariano: 2026-12-29 — El menú deja solo Contacto, las fichas se abren sin botón y los cupones muestran un corte al pasar el mouse.
 - mariano: 2026-12-29 — Los itinerarios editoriales del home usan el mismo formato póster que Qué hacer.
 - mariano: 2026-12-29 — Dónde dormir, dónde comer y qué hacer usan tarjetas distintas, con datos reales del catálogo.

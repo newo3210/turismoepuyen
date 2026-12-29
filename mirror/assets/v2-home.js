@@ -1,4 +1,4 @@
-// V2 home catalog - search, nearby location, provider grids, and coupon banners.
+// V2 home catalog - search, nearby location, provider grids, activity banners, and coupon banners.
 (function () {
   if (!document.body.classList.contains("home")) return;
   const catalogApi = window.TURISMO_V2_CATALOG;
@@ -6,12 +6,51 @@
   if (!catalogApi || !cardsApi) return;
   cardsApi.bind(document);
 
-  const HIGHLIGHT_LABELS = {
-    waterfront: "Frente al lago",
-    great_views: "Vistas",
-    forest: "Bosque",
-    central: "Céntrico",
-  };
+  // Published activities - titles, excerpts, photos, and pages already on /actividades/.
+  const HOME_ACTIVITIES = [
+    {
+      title: "Senderismo",
+      excerpt: "Parque Municipal con miradores, área de recreación y senderos turísticos entre bosques y aguas puras.",
+      photo: "https://turismoepuyen.com.ar/wp-content/uploads/2024/04/conocenos.webp",
+      href: "/senderismo/",
+    },
+    {
+      title: "Pesca",
+      excerpt: "Con guías habilitados podés experimentar la pesca de Epuyén.",
+      photo: "/actividades/pesca2.jpeg",
+      href: "/actividades/",
+    },
+    {
+      title: "Laguna Las Mercedes",
+      excerpt: "En la reserva El Coihue, a 12 km del casco urbano por ruta 70 hacia El Maitén, con acceso de ripio.",
+      photo: "https://turismoepuyen.com.ar/wp-content/uploads/elementor/thumbs/maxresdefault-qnhm3tcdh6dzr09cuf8fc6uqx0doo52ta3vl6ladyk.jpg",
+      href: "/laguna-las-mercedes/",
+    },
+    {
+      title: "Centro Cultural Antú Quillén",
+      excerpt: "Más de 20 años de arte y cultura en Puerto Bonito, en un entorno natural único.",
+      photo: "https://turismoepuyen.com.ar/wp-content/uploads/2024/05/CoeRNgpHTNRzmvo-800x450-noPad-1.jpg",
+      href: "/centro-cultural-antuquillen/",
+    },
+    {
+      title: "Stupa de Samantabhadra",
+      excerpt: "Monumento budista de 12 metros, abierto de día todo el año, con banderas de oración y ruedas.",
+      photo: "/media/stupa/stupa.jpg",
+      href: "/stupa-de-samantabhadra/",
+    },
+    {
+      title: "Molino Harinero",
+      excerpt: "A orillas del río Minas: molienda artesanal desde 1914, con harinas de la zona y visita al público.",
+      photo: "https://turismoepuyen.com.ar/wp-content/uploads/2024/05/molino.jpg",
+      href: "/actividades/",
+    },
+    {
+      title: "Piedra Pintada",
+      excerpt: "Registro histórico de cientos de años que marca el asombro de comunidades ancestrales por los arcoíris de Epuyén.",
+      photo: "/actividades/piedrapintada2.jpg",
+      href: "/senderismo/#piedrapintada",
+    },
+  ];
 
   const searchMount = document.querySelector("[data-v2-search]");
   const catalogMount = document.querySelector("[data-v2-catalog]");
@@ -79,7 +118,7 @@
     node.textContent = message;
   }
 
-  // Catalog renderer - stay, food, and guide grids first; services and coupons after the discovery sections.
+  // Catalog renderer - stay and food grids, then activity banners; coupons stay in the tail.
   function renderCatalog(leadInner, tailInner, items, seed) {
     const today = new Date().toISOString().slice(0, 10);
     const photoBySlug = {};
@@ -96,10 +135,40 @@
     leadInner.innerHTML =
       cardBlock("Dónde dormir", "Cabañas y alojamientos publicados, con zona, capacidad y ficha.", catalogApi.selectHomeCards(items, "stay", 6), seed, "stay") +
       cardBlock("Dónde comer", "Gastronomía publicada, con zona, tipo de cocina y contacto.", catalogApi.selectHomeCards(items, "food", 6), seed, "food") +
-      cardBlock("Qué hacer", "Guías y experiencias publicadas.", catalogApi.selectHomeCards(items, "guide", 6), seed, "guide");
-    tailInner.innerHTML =
-      cardBlock("Servicios", "Servicios publicados para completar la visita.", catalogApi.selectHomeCards(items, "service", 6), seed, "service") +
-      couponBlock(coupons, photoBySlug);
+      activityBlock();
+    tailInner.innerHTML = couponBlock(coupons, photoBySlug);
+  }
+
+  // Activity banners - tall horizontal rows for the published activities, not guides or services.
+  function activityBlock() {
+    const rows = HOME_ACTIVITIES.map((item) => {
+      return (
+        '<a class="v2-activity-banner" href="' +
+        escapeHtml(catalogApi.withBase(item.href)) +
+        '">' +
+        '<img src="' +
+        escapeHtml(catalogApi.withBase(item.photo)) +
+        '" alt="' +
+        escapeHtml(item.title) +
+        '">' +
+        '<span class="v2-activity-banner__copy">' +
+        "<strong>" +
+        escapeHtml(item.title) +
+        "</strong>" +
+        "<span>" +
+        escapeHtml(item.excerpt) +
+        "</span>" +
+        "</span></a>"
+      );
+    }).join("");
+    return (
+      '<section class="v2-catalog__block" aria-labelledby="v2-que-hacer">' +
+      '<h2 class="v2-catalog__heading" id="v2-que-hacer">Qué hacer</h2>' +
+      '<p class="v2-catalog__lead">Actividades publicadas para recorrer Epuyén.</p>' +
+      '<div class="v2-activity-banners">' +
+      rows +
+      "</div></section>"
+    );
   }
 
   // Coupon banners - wide photo strips with title and expiry on the right.
@@ -132,17 +201,21 @@
     );
   }
 
-  // Listing cards - stay, food, and guides use their own layout; services keep the generic card.
+  // Listing cards - stay and food keep their own layout.
   function cardBlock(title, lead, cards, seed, rubro) {
     const html = cards
       .map((item) => {
-        if (rubro === "service") return genericCard(item);
         const view = catalogApi.cardView(catalogApi.enrichFromSeed(item, seed || {}));
         return cardsApi.renderCard(view);
       })
       .join("");
-    const gridClass =
-      rubro === "stay" ? "v2-grid v2-grid--stay" : rubro === "food" ? "v2-grid v2-grid--food" : rubro === "guide" ? "v2-grid v2-grid--activity" : "v2-grid";
+    const gridClass = rubro === "stay" ? "v2-grid v2-grid--stay" : "v2-grid v2-grid--food";
+    const credit =
+      rubro === "food"
+        ? '<p class="v2-catalog__credit">Las fotos de comida son de demostración. <a href="' +
+          escapeHtml(catalogApi.withBase("/media/gastronomia/creditos.html")) +
+          '">Créditos y licencias</a>.</p>'
+        : "";
     return (
       '<section class="v2-catalog__block">' +
       '<h2 class="v2-catalog__heading">' +
@@ -151,42 +224,10 @@
       '<p class="v2-catalog__lead">' +
       escapeHtml(lead) +
       "</p>" +
+      credit +
       (html ? '<div class="' + gridClass + '">' + html + "</div>" : '<p class="v2-empty">No hay fichas publicadas en este rubro.</p>') +
       "</section>"
     );
-  }
-
-  function genericCard(item) {
-    const meta = catalogApi.cardMetadata(item);
-    const photo = meta.photo
-      ? '<img src="' + escapeHtml(meta.photo) + '" alt="' + escapeHtml(meta.title) + '">'
-      : "";
-    const flag = highlightLabel(item);
-    return (
-      '<a class="v2-card" href="' +
-      escapeHtml(meta.href) +
-      '">' +
-      '<div class="v2-card__photo">' +
-      photo +
-      (flag ? '<span class="v2-card__flag">' + escapeHtml(flag) + "</span>" : "") +
-      "</div>" +
-      '<div class="v2-card__body">' +
-      '<p class="v2-card__kicker">' +
-      escapeHtml(meta.kicker) +
-      "</p>" +
-      '<h3 class="v2-card__title">' +
-      escapeHtml(meta.title) +
-      "</h3>" +
-      (meta.zone ? '<p class="v2-card__meta">' + escapeHtml(meta.zone) + "</p>" : "") +
-      (meta.detail ? '<p class="v2-card__meta">' + escapeHtml(meta.detail) + "</p>" : "") +
-      (meta.price ? '<p class="v2-card__price">' + escapeHtml(meta.price) + "</p>" : "") +
-      "</div></a>"
-    );
-  }
-
-  function highlightLabel(item) {
-    const first = (item.locationHighlights || [])[0];
-    return first ? HIGHLIGHT_LABELS[first] || "" : "";
   }
 
   function formatExpiry(value) {
