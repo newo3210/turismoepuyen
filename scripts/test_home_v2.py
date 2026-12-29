@@ -96,6 +96,11 @@ class HomeV2CatalogTurnTest(unittest.TestCase):
         self.assertIn("position: absolute", banner_css)
         self.assertIn("inset: 0", banner_css)
         self.assertIn("object-fit: cover", banner_css)
+        self.assertIn(".v2-activity-banner:hover", css)
+        self.assertIn("translateY(-6px)", css)
+        self.assertIn(".v2-activity-banner:hover img", css)
+        self.assertIn("scale(1.05)", css)
+        self.assertIn("prefers-reduced-motion: reduce", css)
 
     def test_itineraries_use_activity_poster_format(self):
         start = HOME.find('id="v2-itinerarios"')
