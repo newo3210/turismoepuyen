@@ -12,7 +12,7 @@
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 9.5 17 19 7.5"/></svg>',
   };
 
-  // Card markup - one article per listing, with catalog attributes on the card and the action.
+  // Card markup - one article per listing. The whole card opens the listing.
   function renderCard(view, options) {
     const opts = options || {};
     const extraClass = opts.extraClass ? " " + opts.extraClass : "";
@@ -22,14 +22,24 @@
     return stayCard(view, extraClass, titleClass);
   }
 
-  function stayCard(view, extraClass, titleClass) {
+  // Card identity - category, listing id, and the destination used by the whole card.
+  function cardAttrs(view) {
     return (
-      '<article class="v2-stay' +
-      extraClass +
       '" data-category="' +
       escapeHtml(view.category) +
       '" data-id="' +
       escapeHtml(view.id) +
+      '" data-card-href="' +
+      escapeHtml(view.listingHref) +
+      '" tabindex="0" role="link'
+    );
+  }
+
+  function stayCard(view, extraClass, titleClass) {
+    return (
+      '<article class="v2-stay' +
+      extraClass +
+      cardAttrs(view) +
       '">' +
       photoBlock(view, "v2-stay__media") +
       '<div class="v2-stay__body">' +
@@ -45,20 +55,15 @@
       '<p class="v2-stay__price">' +
       escapeHtml(view.priceLabel) +
       "</p>" +
-      actionLink(view, "v2-stay__cta") +
       "</div></div></article>"
     );
   }
 
   function foodCard(view, extraClass, titleClass) {
-    const external = view.actionHref.indexOf("https://wa.me/") === 0;
     return (
       '<article class="v2-food' +
       extraClass +
-      '" data-category="' +
-      escapeHtml(view.category) +
-      '" data-id="' +
-      escapeHtml(view.id) +
+      cardAttrs(view) +
       '">' +
       '<div class="v2-food__banner">' +
       photoBlock(view, "v2-food__media") +
@@ -82,7 +87,6 @@
       (view.note
         ? '<p class="v2-food__note"><strong>Sobre el local</strong> ' + escapeHtml(view.note) + "</p>"
         : "") +
-      actionLink(view, "v2-food__cta", external) +
       "</div></article>"
     );
   }
@@ -94,10 +98,7 @@
     return (
       '<article class="v2-activity' +
       extraClass +
-      '" data-category="' +
-      escapeHtml(view.category) +
-      '" data-id="' +
-      escapeHtml(view.id) +
+      cardAttrs(view) +
       '">' +
       '<div class="v2-activity__photo">' +
       photo +
@@ -116,7 +117,6 @@
       '<p class="v2-activity__price">' +
       escapeHtml(view.priceLabel) +
       "</p>" +
-      actionLink(view, "v2-activity__cta") +
       "</div></div></article>"
     );
   }
@@ -189,25 +189,7 @@
     );
   }
 
-  function actionLink(view, className, external) {
-    return (
-      '<a class="' +
-      className +
-      '" href="' +
-      escapeHtml(view.actionHref) +
-      '" data-category="' +
-      escapeHtml(view.category) +
-      '" data-id="' +
-      escapeHtml(view.id) +
-      '" data-stop="1"' +
-      (external ? ' target="_blank" rel="noopener"' : "") +
-      ">" +
-      escapeHtml(view.actionLabel) +
-      "</a>"
-    );
-  }
-
-  // Carousel binding - one listener on the document for dynamically painted cards.
+  // Card binding - carousel dots stay on the card; any other card click opens the listing.
   function bind(scope) {
     const rootNode = scope || document;
     if (rootNode.documentElement && rootNode.documentElement.dataset.v2CardsBound) return;
@@ -215,18 +197,33 @@
     document.documentElement.dataset.v2CardsBound = "1";
     document.addEventListener("click", (event) => {
       const dot = event.target.closest("[data-card-dot]");
-      if (!dot) return;
+      if (dot) {
+        event.preventDefault();
+        event.stopPropagation();
+        const media = dot.closest(".v2-stay__media, .v2-food__media");
+        if (!media) return;
+        const index = Number(dot.getAttribute("data-card-dot"));
+        media.querySelectorAll("img").forEach((img, imgIndex) => {
+          img.hidden = imgIndex !== index;
+        });
+        media.querySelectorAll("[data-card-dot]").forEach((button) => {
+          button.classList.toggle("is-active", button === dot);
+        });
+        return;
+      }
+      if (event.target.closest("a, button, [data-stop]")) return;
+      const card = event.target.closest("[data-card-href]");
+      if (!card) return;
+      const href = card.getAttribute("data-card-href");
+      if (href) location.href = href;
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const card = event.target.closest("[data-card-href]");
+      if (!card || event.target !== card) return;
       event.preventDefault();
-      event.stopPropagation();
-      const media = dot.closest(".v2-stay__media, .v2-food__media");
-      if (!media) return;
-      const index = Number(dot.getAttribute("data-card-dot"));
-      media.querySelectorAll("img").forEach((img, imgIndex) => {
-        img.hidden = imgIndex !== index;
-      });
-      media.querySelectorAll("[data-card-dot]").forEach((button) => {
-        button.classList.toggle("is-active", button === dot);
-      });
+      const href = card.getAttribute("data-card-href");
+      if (href) location.href = href;
     });
   }
 

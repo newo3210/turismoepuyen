@@ -27,6 +27,12 @@
     host.appendChild(link);
   }
 
+  // Header contact - keep the Contacto menu item and drop the unused Contactenos button.
+  function dropContactButton() {
+    document.querySelectorAll(".ast-header-button-1").forEach((node) => node.remove());
+  }
+
+  dropContactButton();
   addLink(document.getElementById("ast-hf-menu-1"));
   addLink(document.getElementById("ast-hf-menu-1-mobile"));
 })();

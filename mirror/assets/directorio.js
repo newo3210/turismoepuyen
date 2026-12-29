@@ -229,7 +229,7 @@ function actionButtons(item, extraClass) {
   return bits.join("");
 }
 
-// Card markup - photo, category tags, zone, and booking actions.
+// Card markup - photo, category tags, and zone. Contact stays on the sheet and the listing.
 function cardHtml(item, near) {
   const cats = (item.categories || [])
     .map((cat) => '<span class="directorio__tag">' + escapeHtml(cat) + "</span>")
@@ -259,9 +259,6 @@ function cardHtml(item, near) {
     escapeHtml(item.name) +
     "</h3>" +
     (meta ? '<p class="directorio__card-meta">' + escapeHtml(meta) + "</p>" : "") +
-    '<div class="directorio__card-actions">' +
-    actionButtons(item) +
-    "</div>" +
     "</div></article>"
   );
 }
