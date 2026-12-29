@@ -4,7 +4,7 @@
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
 **Última actualización:** 2026-12-29  
-**Change relacionado:** `openspec/changes/home-v2-card-click/` (el header deja un solo contacto, la ficha se abre entera y el cupón muestra el corte al pasar el mouse)
+**Change relacionado:** `openspec/changes/home-v2-food-activity/` (fotos de comida, banners de actividades, orden del home y el cupón que se achica)
 
 ---
 
@@ -12,13 +12,13 @@
 
 Se implementó el portal de prestadores y las fichas públicas **en local**, sin inventar un backend pago. El espejo `mirror/` sigue siendo el sitio público. El portal vive en `portal/` con capas separadas. Como no hay proyecto Supabase ni cuenta Cloudflare en esta sesión, la demo usa JSON sembrado + `localStorage`, y el adaptador Supabase queda como stub que lee variables de entorno.
 
-En V2 el home conserva solo el header y el video de llegada. Debajo, el sitio se lee como catálogo: buscador grande con “Mi lugar” y sin subtítulo, mapa de prestadores, tarjetas en grilla, prestaciones favoritas, servicios por categoría, grilla Servicios, cupones en banner angosto, itinerarios editoriales, agenda en serie y comarcal, y un footer con redes y “Registrá tu servicio”. Las tarjetas de dormir, comer y qué hacer ya no comparten la misma ficha: dormir se lee como estadía, comer como ficha rápida, y qué hacer como póster de experiencia. Ninguna tarjeta lleva botón: el clic en cualquier parte de la ficha abre el destino, salvo los puntos del carrusel de fotos. Los itinerarios editoriales usan ese mismo póster, sin “Ver ruta sugerida”. Servicios sigue con la tarjeta genérica, también sin botón. El menú superior conserva “Contacto” y ya no muestra el botón “Contactenos”. El header sigue diciendo “Registrá tu alojamiento”. El cupón muestra título y vencimiento sobre la foto; al pasar el mouse o enfocar el banner aparece un corte vertical punteado con muescas a los costados. Los micrositios muestran “Ver mapa” con la coordenada de esa ficha y no enlazan el comercio ni la actividad más cercanos. Las banderas de las fichas quedan dentro de la fotografía. Las prestaciones favoritas son ícono más título, sin fondo ni borde de botón, y los atajos usan SVG delineados.
+En V2 el home conserva solo el header y el video de llegada. Debajo, el sitio se lee como catálogo: buscador grande con “Mi lugar” y sin subtítulo, mapa de prestadores, tarjetas de dormir y comer, banners altos de actividades, prestaciones favoritas, servicios por categoría, itinerarios editoriales, cupones en banner angosto, agenda en serie y comarcal, y un footer con redes y “Registrá tu servicio”. La grilla Servicios sale del home. Las tarjetas de dormir y comer ya no comparten la misma ficha: dormir se lee como estadía y comer como ficha rápida. Qué hacer muestra las actividades publicadas en banners horizontales altos, no guías ni servicios. Cada banner es una ficha a sangre: la foto ocupa todo el banner aunque se recorte, y el título y el extracto quedan encima de la fotografía. Las fichas y micrositios de Dónde comer usan fotos de comida de demostración, con crédito y licencia. Ninguna tarjeta lleva botón: el clic en cualquier parte de la ficha abre el destino, salvo los puntos del carrusel de fotos. Los itinerarios editoriales usan el póster de experiencia, sin “Ver ruta sugerida”, y quedan antes de los cupones. El menú superior conserva “Contacto” y ya no muestra el botón “Contactenos”. El header sigue diciendo “Registrá tu alojamiento”. El cupón muestra título y vencimiento sobre la foto; al pasar el mouse o enfocar el banner se achica un poco y aparece un corte vertical punteado con muescas a los costados. Los micrositios muestran “Ver mapa” con la coordenada de esa ficha y no enlazan el comercio ni la actividad más cercanos. Las banderas de las fichas quedan dentro de la fotografía. Las prestaciones favoritas son ícono más título, sin fondo ni borde de botón, y los atajos usan SVG delineados.
 
 ## 2. Mapa de flujo de datos
 
 ```text
 Visitante
-  → home: header y video, después buscador, mapa, grillas de dormir/comer/hacer, prestaciones, servicios por categoría, grilla Servicios, cupones, itinerarios, agenda y footer
+  → home: header y video, después buscador, mapa, grillas de dormir y comer, banners de actividades, prestaciones, servicios por categoría, itinerarios, cupones, agenda y footer
   → “Mi lugar” pide la ubicación recién al hacer clic y abre el directorio ordenado por distancia
   → directorios en mirror/ (alojamientos, gastronomía, servicios, guías)
     → el orden usa la actividad del micrositio, no el nombre

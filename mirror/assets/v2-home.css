@@ -307,6 +307,12 @@
   background: #d7e3dc;
   color: #fff;
   text-decoration: none;
+  transition: transform 0.18s ease;
+}
+
+.v2-coupon:hover,
+.v2-coupon:focus {
+  transform: scale(0.98);
 }
 
 .v2-coupon img {
@@ -384,6 +390,74 @@
 .v2-coupon:hover::before,
 .v2-coupon:focus::before {
   transform: translateX(3px);
+}
+
+.v2-catalog__credit {
+  margin: -8px 0 16px;
+  font-size: 0.92rem;
+}
+
+.v2-activity-banners {
+  display: grid;
+  gap: 16px;
+}
+
+.v2-activity-banner {
+  position: relative;
+  display: block;
+  height: 260px;
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #16352a;
+  color: #fff;
+  text-decoration: none;
+}
+
+.v2-activity-banner img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.v2-activity-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 24, 18, 0.08) 28%, rgba(10, 24, 18, 0.82) 100%);
+}
+
+.v2-activity-banner__copy {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 48px 20px 18px;
+}
+
+.v2-activity-banner__copy strong {
+  font-family: "Playfair Display", serif;
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+
+.v2-activity-banner__copy span {
+  max-width: 38rem;
+  line-height: 1.45;
+}
+
+.v2-activity-banner:hover,
+.v2-activity-banner:focus,
+.v2-activity-banner:hover strong,
+.v2-activity-banner:focus strong {
+  color: #fff;
 }
 
 .v2-map,
@@ -587,6 +661,19 @@
 
   .v2-coupon {
     height: 88px;
+  }
+
+  .v2-activity-banner {
+    height: 220px;
+    min-height: 220px;
+  }
+
+  .v2-activity-banner__copy {
+    padding: 36px 16px 14px;
+  }
+
+  .v2-activity-banner__copy strong {
+    font-size: 1.35rem;
   }
 
   .v2-coupon__copy {
