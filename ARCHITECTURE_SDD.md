@@ -4,7 +4,7 @@
 > **Location:** repository root `ARCHITECTURE_SDD.md`.
 
 **Last updated:** 2026-12-28  
-**Related OpenSpec change:** `openspec/changes/home-v2-discovery/` (coupon banners, favorite amenities, service categories, and nearby search)
+**Related OpenSpec change:** `openspec/changes/home-v2-outline-icons/` (outlined SVG shortcut icons and unboxed favorite amenities)
 
 ---
 
@@ -15,7 +15,7 @@ Turismo Epuyén now has two cooperating surfaces:
 1. The static public mirror under `mirror/` (home, activities, directories).
 2. A provider portal and public listings under `portal/`, served on the same origin at `/portal/`, `/admin/`, and `/prestadores/<slug>/`.
 
-The home keeps the current header and video hero. After the video it shows a large search with "Mi lugar", favorite stay amenities, a service-category rail, a provider map, stay/food/guide/service card grids, coupon banners, editorial itineraries, the series agenda, and an institutional footer. Coupon banners overlay the title and expiry on the listing photo and have no button. Listing photo flags stay inside the photograph. Directory cards use one spaced grid with a map preview. The header label stays "Registrá tu alojamiento"; the home footer uses "Registrá tu servicio". Both open `/portal/`.
+The home keeps the current header and video hero. After the video it shows a large search with "Mi lugar" and no subtitle, a provider map, stay/food/guide card grids, favorite stay amenities as a clickable icon and title, a service-category rail with outlined SVG icons, the service card grid, coupon banners, editorial itineraries, the series agenda, and an institutional footer. Coupon banners overlay the title and expiry on the listing photo and have no button. Listing photo flags stay inside the photograph. Directory cards use one spaced grid with a map preview. The header label stays "Registrá tu alojamiento"; the home footer uses "Registrá tu servicio". Both open `/portal/`.
 
 Local demo does **not** require Supabase. Domain rules run in the browser against a seeded JSON snapshot persisted in `localStorage`. Production intent remains Cloudflare Pages + Supabase Auth/Postgres/Storage, with the final domain still TBD.
 
