@@ -75,6 +75,18 @@ class HomeV2CatalogTurnTest(unittest.TestCase):
         self.assertNotIn("Abierto ahora", cards_js)
         self.assertNotIn("Abierto ahora", catalog_js)
 
+    def test_itineraries_use_activity_poster_format(self):
+        start = HOME.find('id="v2-itinerarios"')
+        end = HOME.find('id="v2-agenda"')
+        block = HOME[start:end]
+        self.assertEqual(block.count('class="v2-activity v2-itinerary"'), 3)
+        self.assertIn("v2-activity__photo", block)
+        self.assertIn("v2-activity__badge", block)
+        self.assertIn("Ver ruta sugerida", block)
+        self.assertNotIn("v2-card__action", block)
+        self.assertNotIn("4.9", block)
+        self.assertNotIn("Desde $", block)
+
     def test_footer_uses_real_social_and_contact(self):
         self.assertIn("https://www.instagram.com/turismoepuyen/", HOME)
         self.assertIn("https://www.facebook.com/muni.epu", HOME)

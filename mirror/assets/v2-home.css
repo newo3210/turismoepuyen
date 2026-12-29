@@ -395,42 +395,14 @@
   color: #b56e2c;
 }
 
-.v2-itinerary {
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  border: 1px solid rgba(22, 53, 42, 0.12);
-  border-radius: 16px;
-  background: #fff;
+.v2-itinerary.v2-activity {
+  min-height: 380px;
 }
 
-.v2-itinerary img {
-  display: block;
-  width: 100%;
-  height: 180px;
-  object-fit: cover;
-}
-
-.v2-itinerary__body {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-  gap: 10px;
-  padding: 18px;
-}
-
-.v2-itinerary .v2-card__action {
-  margin-top: auto;
-}
-
-.v2-itinerary__tag {
-  align-self: flex-start;
+.v2-itinerary__copy {
   margin: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #e3ece8;
-  font-size: 0.75rem;
-  font-weight: 700;
+  color: #fff;
+  line-height: 1.45;
 }
 
 .v2-agenda {

@@ -4,7 +4,7 @@
 > **Location:** repository root `ARCHITECTURE_SDD.md`.
 
 **Last updated:** 2026-12-29  
-**Related OpenSpec change:** `openspec/changes/home-v2-card-variants/` (stay, food, and activity card layouts)
+**Related OpenSpec change:** `openspec/changes/home-v2-itinerary-posters/` (editorial itineraries use the activity poster layout)
 
 ---
 
@@ -15,7 +15,7 @@ Turismo Epuyén now has two cooperating surfaces:
 1. The static public mirror under `mirror/` (home, activities, directories).
 2. A provider portal and public listings under `portal/`, served on the same origin at `/portal/`, `/admin/`, and `/prestadores/<slug>/`.
 
-The home keeps the current header and video hero. After the video it shows a large search with "Mi lugar" and no subtitle, a provider map, stay/food/guide card grids, favorite stay amenities as a clickable icon and title, a service-category rail with outlined SVG icons, the service card grid, coupon banners, editorial itineraries, the series agenda, and an institutional footer. Stay cards are white vertical listings with a 4:3 photo carousel. Food cards are compact banners with category pills and a WhatsApp action when a number exists. Guide cards are full-bleed posters. Service cards keep the generic layout. Each stay, food, and guide card and its primary action expose `data-category` and `data-id`. Cards show only published catalog fields: ratings, opening hours, dishes, duration, and difficulty stay hidden when the catalog has none. Coupon banners overlay the title and expiry on the listing photo and have no button. Listing photo flags stay inside the photograph. Directory cards use one spaced grid with a map preview. The header label stays "Registrá tu alojamiento"; the home footer uses "Registrá tu servicio". Both open `/portal/`.
+The home keeps the current header and video hero. After the video it shows a large search with "Mi lugar" and no subtitle, a provider map, stay/food/guide card grids, favorite stay amenities as a clickable icon and title, a service-category rail with outlined SVG icons, the service card grid, coupon banners, editorial itineraries, the series agenda, and an institutional footer. Stay cards are white vertical listings with a 4:3 photo carousel. Food cards are compact banners with category pills and a WhatsApp action when a number exists. Guide cards and editorial itineraries are full-bleed posters. Service cards keep the generic layout. Each stay, food, and guide card and its primary action expose `data-category` and `data-id`. Cards show only published catalog fields: ratings, opening hours, dishes, duration, and difficulty stay hidden when the catalog has none. Coupon banners overlay the title and expiry on the listing photo and have no button. Listing photo flags stay inside the photograph. Directory cards use one spaced grid with a map preview. The header label stays "Registrá tu alojamiento"; the home footer uses "Registrá tu servicio". Both open `/portal/`.
 
 Local demo does **not** require Supabase. Domain rules run in the browser against a seeded JSON snapshot persisted in `localStorage`. Production intent remains Cloudflare Pages + Supabase Auth/Postgres/Storage, with the final domain still TBD.
 
@@ -133,3 +133,4 @@ Not applicable. No photo classification.
 | 2026-12-25 | Ranked public directories by microsite activity, sign-in, and contacts | `provider-activity-rank` |
 | 2026-12-27 | V2 public catalog: home search, card grids, coupons, register label | `turismo-v2-design` |
 | 2026-12-29 | Stay, food, and activity cards use separate layouts and catalog tracking attributes | `home-v2-card-variants` |
+| 2026-12-29 | Editorial itineraries use the Qué hacer poster layout | `home-v2-itinerary-posters` |
