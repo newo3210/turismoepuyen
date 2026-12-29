@@ -4,7 +4,7 @@
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
 **Última actualización:** 2026-12-29  
-**Change relacionado:** `openspec/changes/home-v2-card-variants/` (tarjetas distintas para dormir, comer y qué hacer)
+**Change relacionado:** `openspec/changes/home-v2-itinerary-posters/` (los itinerarios editoriales usan el póster de qué hacer)
 
 ---
 
@@ -12,7 +12,7 @@
 
 Se implementó el portal de prestadores y las fichas públicas **en local**, sin inventar un backend pago. El espejo `mirror/` sigue siendo el sitio público. El portal vive en `portal/` con capas separadas. Como no hay proyecto Supabase ni cuenta Cloudflare en esta sesión, la demo usa JSON sembrado + `localStorage`, y el adaptador Supabase queda como stub que lee variables de entorno.
 
-En V2 el home conserva solo el header y el video de llegada. Debajo, el sitio se lee como catálogo: buscador grande con “Mi lugar” y sin subtítulo, mapa de prestadores, tarjetas en grilla, prestaciones favoritas, servicios por categoría, grilla Servicios, cupones en banner angosto, itinerarios editoriales, agenda en serie y comarcal, y un footer con redes y “Registrá tu servicio”. Las tarjetas de dormir, comer y qué hacer ya no comparten la misma ficha: dormir se lee como estadía, comer como ficha rápida con WhatsApp, y qué hacer como póster de experiencia. Servicios sigue con la tarjeta genérica. El header sigue diciendo “Registrá tu alojamiento”. El cupón muestra título y vencimiento sobre la foto, sin botón. Las banderas de las fichas quedan dentro de la fotografía. Las prestaciones favoritas son ícono más título, sin fondo ni borde de botón, y los atajos usan SVG delineados.
+En V2 el home conserva solo el header y el video de llegada. Debajo, el sitio se lee como catálogo: buscador grande con “Mi lugar” y sin subtítulo, mapa de prestadores, tarjetas en grilla, prestaciones favoritas, servicios por categoría, grilla Servicios, cupones en banner angosto, itinerarios editoriales, agenda en serie y comarcal, y un footer con redes y “Registrá tu servicio”. Las tarjetas de dormir, comer y qué hacer ya no comparten la misma ficha: dormir se lee como estadía, comer como ficha rápida con WhatsApp, y qué hacer como póster de experiencia. Los itinerarios editoriales usan ese mismo póster, con la etiqueta, el título, la descripción y “Ver ruta sugerida”. Servicios sigue con la tarjeta genérica. El header sigue diciendo “Registrá tu alojamiento”. El cupón muestra título y vencimiento sobre la foto, sin botón. Las banderas de las fichas quedan dentro de la fotografía. Las prestaciones favoritas son ícono más título, sin fondo ni borde de botón, y los atajos usan SVG delineados.
 
 ## 2. Mapa de flujo de datos
 
@@ -98,3 +98,4 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-28 | home-v2-discovery | Cupones en banner, prestaciones favoritas, servicios por categoría y búsqueda geolocalizada |
 | 2026-12-28 | home-v2-outline-icons | Los atajos del home usan SVG delineados y las prestaciones favoritas dejan de verse como botones |
 | 2026-12-29 | home-v2-card-variants | Dormir, comer y qué hacer usan tarjetas distintas, solo con datos publicados |
+| 2026-12-29 | home-v2-itinerary-posters | Los itinerarios editoriales pasan al formato póster de qué hacer |

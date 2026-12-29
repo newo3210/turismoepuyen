@@ -55,6 +55,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-29 — Los itinerarios editoriales del home usan el mismo formato póster que Qué hacer.
 - mariano: 2026-12-29 — Dónde dormir, dónde comer y qué hacer usan tarjetas distintas, con datos reales del catálogo.
 - mariano: 2026-12-28 — El home quita el subtítulo del buscador y baja prestaciones y servicios por categoría hasta el bloque Servicios.
 - mariano: 2026-12-28 — Las prestaciones favoritas quedan como ícono y título, con SVG delineados en el home.
