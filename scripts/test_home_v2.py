@@ -92,6 +92,10 @@ class HomeV2CatalogTurnTest(unittest.TestCase):
         self.assertNotIn('selectHomeCards(items, "service"', home_js)
         self.assertIn("min-height: 220px", css)
         self.assertIn("height: 260px", css)
+        banner_css = css[css.find(".v2-activity-banner img"):css.find(".v2-activity-banner__copy")]
+        self.assertIn("position: absolute", banner_css)
+        self.assertIn("inset: 0", banner_css)
+        self.assertIn("object-fit: cover", banner_css)
 
     def test_itineraries_use_activity_poster_format(self):
         start = HOME.find('id="v2-itinerarios"')

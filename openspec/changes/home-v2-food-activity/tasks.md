@@ -18,3 +18,9 @@
 - [x] 3.1 Run the home structure test and confirm it passes
 - [x] 3.2 Check the home, a food card, a food microsite, and coupon hover in the browser
 - [x] 3.3 Update `ARCHITECTURE_SDD.md`, `STUDENT_DECISION_LOG.md`, and the README changelog
+
+## 4. Full-bleed activity banners
+
+- [x] 4.1 Update the spec and add a failing check that the activity photo covers the whole banner
+- [x] 4.2 Paint each activity banner as a full-bleed card with the photo cropped to the banner
+- [x] 4.3 Recheck the banners in the browser and update the root docs

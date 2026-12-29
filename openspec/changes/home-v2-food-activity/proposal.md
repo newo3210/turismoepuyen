@@ -6,7 +6,7 @@ Food cards and food microsites currently reuse lodging photos. The home Qué hac
 
 - Add a slight shrink on coupon hover and keyboard focus, keeping the vertical cut.
 - Show freely licensed Patagonian and quick-food photos on food cards, the gastronomy directory, and food microsites.
-- Render Qué hacer as tall horizontal activity banners for the published activities, not services or guides.
+- Render Qué hacer as tall horizontal activity banners whose photo covers the whole banner, in the activity-card style, for the published activities, not services or guides.
 - Remove the Servicios card grid from the home.
 - Move editorial itineraries above Ofertas y cupones.
 

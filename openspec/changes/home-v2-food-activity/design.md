@@ -21,7 +21,7 @@ Food demo listings currently point at bedroom and landscape photos. Home Qué ha
 - Store downloaded food photos under `mirror/media/gastronomia/` and record source, author, and license beside them.
 - Point each published food listing at one of those photos in `listings-index.json` and in both seed copies, so cards, the directory, and the microsite stay aligned.
 - Home Qué hacer reads a fixed activity list copied from the published activity cards. Each banner opens the matching activity page when one exists, otherwise `/actividades/`.
-- Activity banners are full-width rows with a photo and the existing title and excerpt. They stay tall enough to read as a card.
+- Activity banners are full-width rows in the activity-card style. The photo covers the whole banner with `object-fit: cover`, and the title and excerpt overlay the photograph. They stay tall enough to read as a card.
 - The catalog tail renders coupons only. The itinerary section moves above that tail.
 - Coupon hover keeps the dashed cut and adds `transform: scale(0.98)`.
 
