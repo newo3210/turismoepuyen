@@ -19,11 +19,11 @@ LISTING_HTML = """<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Ficha · Turismo Epuyén</title>
-  <link rel="stylesheet" href="/assets/portal.css">
+  <link rel="stylesheet" href="/assets/portal.css?v=2">
 </head>
 <body data-page="listing">
   <div id="app"></div>
-  <script src="/assets/portal-app.js"></script>
+  <script src="/assets/portal-app.js?v=2"></script>
 </body>
 </html>
 """

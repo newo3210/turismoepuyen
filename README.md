@@ -55,6 +55,7 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-29 — El cupón del home se rasga al hacer clic, se carga en el micrositio y se reclama al enviar la consulta.
 - mariano: 2026-12-29 — Los banners de Qué hacer usan la foto a pantalla completa, como las fichas, aunque la imagen se recorte.
 - mariano: 2026-12-29 — El home muestra comida en Dónde comer, actividades en banners, itinerarios antes de los cupones y el cupón se achica al pasar el mouse.
 - mariano: 2026-12-29 — El menú deja solo Contacto, las fichas se abren sin botón y los cupones muestran un corte al pasar el mouse.

@@ -4,7 +4,7 @@
 > **Location:** repository root `ARCHITECTURE_SDD.md`.
 
 **Last updated:** 2026-12-29  
-**Related OpenSpec change:** `openspec/changes/home-v2-food-activity/` (food photos, activity banners, home order, and coupon press motion)
+**Related OpenSpec change:** `openspec/changes/home-v2-coupon-claim/` (coupon tear, loaded microsite coupon, and claim on inquiry)
 
 ---
 
@@ -15,7 +15,7 @@ Turismo Epuyén now has two cooperating surfaces:
 1. The static public mirror under `mirror/` (home, activities, directories).
 2. A provider portal and public listings under `portal/`, served on the same origin at `/portal/`, `/admin/`, and `/prestadores/<slug>/`.
 
-The home keeps the current header and video hero. The header keeps the Contacto menu link and does not show a Contactenos button. After the video it shows a large search with "Mi lugar" and no subtitle, a provider map, stay and food card grids, tall horizontal banners for the published activities, favorite stay amenities as a clickable icon and title, a service-category rail with outlined SVG icons, editorial itineraries, coupon banners, the series agenda, and an institutional footer. The home does not show a Servicios card grid. Stay cards are white vertical listings with a 4:3 photo carousel. Food cards are compact banners with category pills. Food cards, the gastronomy directory, and food microsites use demo food photographs stored under `mirror/media/gastronomia/`, with source and license recorded beside them. Activity banners reuse the titles, excerpts, and photos already published on `/actividades/`. Each activity banner is a full-bleed poster: the photo covers the whole banner and is cropped to fit, and the title and excerpt overlay the photograph. Editorial itineraries are full-bleed posters. Guide cards stay on `/guias/`. Stay, food, activity, and itinerary cards have no action button; a click anywhere on the card opens its destination, except photo carousel dots. Each stay and food card exposes `data-category`, `data-id`, and `data-card-href`. Cards show only published catalog fields: ratings, opening hours, dishes, duration, and difficulty stay hidden when the catalog has none. Coupon banners overlay the title and expiry on the listing photo. On hover or keyboard focus, a coupon shrinks slightly and shows a vertical dashed cut and side notches. Listing photo flags stay inside the photograph. Directory cards use one spaced grid with a map preview and no contact buttons; contact stays on the listing page and the detail sheet. The header label stays "Registrá tu alojamiento"; the home footer uses "Registrá tu servicio". Both open `/portal/`. Listing microsites show one OpenStreetMap link for the listing coordinates. They do not list nearby food or activity providers.
+The home keeps the current header and video hero. The header keeps the Contacto menu link and does not show a Contactenos button. After the video it shows a large search with "Mi lugar" and no subtitle, a provider map, stay and food card grids, tall horizontal banners for the published activities, favorite stay amenities as a clickable icon and title, a service-category rail with outlined SVG icons, editorial itineraries, coupon banners, the series agenda, and an institutional footer. The home does not show a Servicios card grid. Stay cards are white vertical listings with a 4:3 photo carousel. Food cards are compact banners with category pills. Food cards, the gastronomy directory, and food microsites use demo food photographs stored under `mirror/media/gastronomia/`, with source and license recorded beside them. Activity banners reuse the titles, excerpts, and photos already published on `/actividades/`. Each activity banner is a full-bleed poster: the photo covers the whole banner and is cropped to fit, and the title and excerpt overlay the photograph. Editorial itineraries are full-bleed posters. Guide cards stay on `/guias/`. Stay, food, activity, and itinerary cards have no action button; a click anywhere on the card opens its destination, except photo carousel dots. Each stay and food card exposes `data-category`, `data-id`, and `data-card-href`. Cards show only published catalog fields: ratings, opening hours, dishes, duration, and difficulty stay hidden when the catalog has none. Coupon banners overlay the title and expiry on the listing photo. On hover or keyboard focus, a coupon shrinks slightly and shows a vertical dashed cut and side notches. A click tears the banner and opens `/prestadores/<slug>/?cupon=<id>`. The microsite loads that coupon below the hero photographs in a 56px strip with the title, the listing rubro label, the tag CUPON APLICADO, and the listing photo. Coupons have no separate type field, so the strip shows the published listing rubro. Loading the coupon does not change stock. Stock drops only when the inquiry is sent with that coupon id. Listing photo flags stay inside the photograph. Directory cards use one spaced grid with a map preview and no contact buttons; contact stays on the listing page and the detail sheet. The header label stays "Registrá tu alojamiento"; the home footer uses "Registrá tu servicio". Both open `/portal/`. Listing microsites show one OpenStreetMap link for the listing coordinates. They do not list nearby food or activity providers.
 
 Local demo does **not** require Supabase. Domain rules run in the browser against a seeded JSON snapshot persisted in `localStorage`. Production intent remains Cloudflare Pages + Supabase Auth/Postgres/Storage, with the final domain still TBD.
 
@@ -39,7 +39,8 @@ Visitor
       → large search opens the matching directory with optional ?q=
       → "Mi lugar" adds ?lat= and ?lng= after the visitor shares a position
       → favorite amenities open /alojamientos/?amenity= and service categories open /servicios/
-      → map pins, listing cards, and coupon banners open the catalog
+      → map pins and listing cards open the catalog
+      → a coupon click tears the banner and opens the microsite with ?cupon=
       → stay, food, and guide cards use separate layouts and keep data-category plus data-id
       → itineraries, agenda, and the institutional footer close the home
   → mirror directory pages
@@ -50,6 +51,7 @@ Visitor
       → WhatsApp, phone, and email clicks on the detail sheet and the listing are stored for ranking
       → published card opens /prestadores/<slug>/
         → listing template reads portal state (local demo) or future Supabase
+        → a matching ?cupon= loads the coupon strip; inquiry submit claims it
 
 Provider / admin
   → /portal/ or /admin/
@@ -136,3 +138,4 @@ Not applicable. No photo classification.
 | 2026-12-29 | Editorial itineraries use the Qué hacer poster layout | `home-v2-itinerary-posters` |
 | 2026-12-29 | Header keeps Contacto, cards open from the whole surface, coupons show a ticket cut on hover | `home-v2-card-click` |
 | 2026-12-29 | Food photos, activity banners, itineraries before coupons, and coupon press motion | `home-v2-food-activity` |
+| 2026-12-29 | Home coupon tear loads the microsite coupon; claim happens on inquiry | `home-v2-coupon-claim` |

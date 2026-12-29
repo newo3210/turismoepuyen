@@ -23282,6 +23282,19 @@ ${body}`;
     return canvas.toDataURL("image/jpeg", 0.82);
   }
 
+  // src/presentation/coupon-view.ts
+  function couponTypeLabel(rubro) {
+    if (rubro === "stay") return "Alojamiento";
+    if (rubro === "food") return "Gastronom\xEDa";
+    if (rubro === "service") return "Servicio";
+    if (rubro === "guide") return "Gu\xEDa";
+    return "Cup\xF3n";
+  }
+  function requestedCouponId(search) {
+    const id = new URLSearchParams(search.startsWith("?") ? search.slice(1) : search).get("cupon");
+    return id && id.trim() ? id.trim() : null;
+  }
+
   // src/presentation/escape.ts
   function escapeHtml(value) {
     return String(value ?? "").replace(/[&<>"']/g, (char) => {
@@ -23723,6 +23736,22 @@ ${body}`;
       await renderAdmin(app);
     }
   }
+  function couponStripHtml(coupons, rubro, clipped, photoPath) {
+    if (!coupons.length) return "";
+    const typeLabel = couponTypeLabel(rubro);
+    const strips = coupons.map((coupon) => {
+      const loaded = clipped === coupon.id;
+      return `<button type="button" class="listing__coupon-strip${loaded ? " is-loaded" : ""}" data-clip="${escapeHtml(coupon.id)}">
+        ${photoPath ? `<img src="${escapeHtml(withBase(photoPath, currentPathname()))}" alt="">` : ""}
+        <span class="listing__coupon-copy">
+          <strong>${escapeHtml(coupon.title)}</strong>
+          <span>${escapeHtml(typeLabel)}</span>
+          ${loaded ? `<em class="listing__coupon-tag">CUPON APLICADO</em>` : `<span class="listing__coupon-hint">Cargar cup\xF3n</span>`}
+        </span>
+      </button>`;
+    }).join("");
+    return `<div class="listing__coupons">${strips}</div>`;
+  }
   async function renderListing(app) {
     const root = document.getElementById("app");
     if (!root) return;
@@ -23737,6 +23766,11 @@ ${body}`;
     const banners = listing.photos.filter((photo) => photo.kind === "banner");
     const isStay = listing.rubro === "stay";
     let clipped = null;
+    const requested = requestedCouponId(location.search);
+    if (requested && listing.coupons.some((coupon) => coupon.id === requested)) {
+      app.coupons.clip(requested);
+      clipped = requested;
+    }
     const paint = (confirmation = "") => {
       root.innerHTML = `
       <article class="listing">
@@ -23748,6 +23782,7 @@ ${body}`;
         (photo, index) => `<figure class="${index === 0 ? "is-primary" : ""}"><img src="${escapeHtml(withBase(photo.path, currentPathname()))}" alt=""></figure>`
       ).join("")}
         </div>
+        ${couponStripHtml(listing.coupons, listing.rubro, clipped, heroes[0]?.path || "")}
         <div class="listing__grid">
           <div>
             <section class="listing__host">
@@ -23776,9 +23811,6 @@ ${body}`;
           <aside class="listing__rail">
             <p class="listing__price">${listing.approximatePriceText ? "Desde " + escapeHtml(listing.approximatePriceText) : "Consultar precio"}</p>
             <p class="listing__note">Precio aproximado. No se cobra online.</p>
-            ${listing.coupons.map(
-        (coupon) => `<button type="button" class="listing__coupon ${clipped === coupon.id ? "is-clipped" : ""}" data-clip="${escapeHtml(coupon.id)}">${escapeHtml(coupon.title)} \xB7 recortar</button>`
-      ).join("")}
             <form data-inquiry>
               <input name="name" placeholder="Nombre" required>
               <input name="email" placeholder="Email" required>
@@ -23799,8 +23831,7 @@ ${body}`;
           const id = btn.dataset.clip;
           app.coupons.clip(id);
           clipped = id;
-          root.querySelectorAll("[data-clip]").forEach((node2) => node2.classList.remove("is-clipped"));
-          btn.classList.add("is-clipped");
+          paint();
         });
       });
       root.querySelectorAll("[data-contact-channel]").forEach((link) => {
