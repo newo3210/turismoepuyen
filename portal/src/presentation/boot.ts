@@ -9,6 +9,7 @@ import {
   catalogForRubro,
 } from "../catalog/listing-taxonomy";
 import { compressImageFile } from "./compress";
+import { couponTypeLabel, requestedCouponId } from "./coupon-view";
 import { escapeHtml } from "./escape";
 import {
   clearSession,
@@ -250,6 +251,31 @@ async function renderAdmin(app: App) {
   }
 }
 
+// Coupon strip - narrower than the home banner; loaded state shows CUPON APLICADO.
+function couponStripHtml(
+  coupons: Array<{ id: string; title: string }>,
+  rubro: string,
+  clipped: string | null,
+  photoPath: string,
+): string {
+  if (!coupons.length) return "";
+  const typeLabel = couponTypeLabel(rubro);
+  const strips = coupons
+    .map((coupon) => {
+      const loaded = clipped === coupon.id;
+      return `<button type="button" class="listing__coupon-strip${loaded ? " is-loaded" : ""}" data-clip="${escapeHtml(coupon.id)}">
+        ${photoPath ? `<img src="${escapeHtml(withBase(photoPath, currentPathname()))}" alt="">` : ""}
+        <span class="listing__coupon-copy">
+          <strong>${escapeHtml(coupon.title)}</strong>
+          <span>${escapeHtml(typeLabel)}</span>
+          ${loaded ? `<em class="listing__coupon-tag">CUPON APLICADO</em>` : `<span class="listing__coupon-hint">Cargar cupón</span>`}
+        </span>
+      </button>`;
+    })
+    .join("");
+  return `<div class="listing__coupons">${strips}</div>`;
+}
+
 // Public listing - marketplace structure with Epuyén styling.
 async function renderListing(app: App) {
   const root = document.getElementById("app");
@@ -265,6 +291,11 @@ async function renderListing(app: App) {
   const banners = listing.photos.filter((photo) => photo.kind === "banner");
   const isStay = listing.rubro === "stay";
   let clipped: string | null = null;
+  const requested = requestedCouponId(location.search);
+  if (requested && listing.coupons.some((coupon) => coupon.id === requested)) {
+    app.coupons.clip(requested);
+    clipped = requested;
+  }
   const paint = (confirmation = "") => {
     root.innerHTML = `
       <article class="listing">
@@ -279,6 +310,7 @@ async function renderListing(app: App) {
             )
             .join("")}
         </div>
+        ${couponStripHtml(listing.coupons, listing.rubro, clipped, heroes[0]?.path || "")}
         <div class="listing__grid">
           <div>
             <section class="listing__host">
@@ -326,12 +358,6 @@ async function renderListing(app: App) {
           <aside class="listing__rail">
             <p class="listing__price">${listing.approximatePriceText ? "Desde " + escapeHtml(listing.approximatePriceText) : "Consultar precio"}</p>
             <p class="listing__note">Precio aproximado. No se cobra online.</p>
-            ${listing.coupons
-              .map(
-                (coupon) =>
-                  `<button type="button" class="listing__coupon ${clipped === coupon.id ? "is-clipped" : ""}" data-clip="${escapeHtml(coupon.id)}">${escapeHtml(coupon.title)} · recortar</button>`,
-              )
-              .join("")}
             <form data-inquiry>
               <input name="name" placeholder="Nombre" required>
               <input name="email" placeholder="Email" required>
@@ -351,13 +377,13 @@ async function renderListing(app: App) {
           </aside>
         </div>
       </article>`;
+    // Coupon load - clip stores the id and does not consume stock.
     root.querySelectorAll("[data-clip]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const id = (btn as HTMLElement).dataset.clip!;
         app.coupons.clip(id);
         clipped = id;
-        root.querySelectorAll("[data-clip]").forEach((node) => node.classList.remove("is-clipped"));
-        btn.classList.add("is-clipped");
+        paint();
       });
     });
     root.querySelectorAll("[data-contact-channel]").forEach((link) => {

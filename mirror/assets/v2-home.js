@@ -137,6 +137,7 @@
       cardBlock("Dónde comer", "Gastronomía publicada, con zona, tipo de cocina y contacto.", catalogApi.selectHomeCards(items, "food", 6), seed, "food") +
       activityBlock();
     tailInner.innerHTML = couponBlock(coupons, photoBySlug);
+    bindCouponTear(tailInner);
   }
 
   // Activity banners - tall horizontal rows for the published activities, not guides or services.
@@ -171,14 +172,15 @@
     );
   }
 
-  // Coupon banners - wide photo strips with title and expiry on the right.
+  // Coupon banners - wide photo strips that carry the coupon id to the microsite.
   function couponBlock(coupons, photoBySlug) {
     const cards = coupons
       .map((coupon) => {
         const photo = photoBySlug[coupon.slug] || "";
+        const href = couponHref(coupon);
         return (
           '<a class="v2-coupon" href="' +
-          escapeHtml(coupon.listingHref) +
+          escapeHtml(href) +
           '">' +
           (photo ? '<img src="' + escapeHtml(photo) + '" alt="">' : "") +
           '<span class="v2-coupon__copy">' +
@@ -195,10 +197,45 @@
     return (
       '<section class="v2-catalog__block" aria-labelledby="v2-cupones">' +
       '<h2 class="v2-catalog__heading" id="v2-cupones">Ofertas y cupones</h2>' +
-      '<p class="v2-catalog__lead">Beneficios vigentes de prestadores publicados. El recorte y el QR siguen en la ficha.</p>' +
+      '<p class="v2-catalog__lead">Beneficios vigentes de prestadores publicados. El cupón se carga en la ficha y se reclama al enviar la consulta.</p>' +
       (cards ? '<div class="v2-coupons">' + cards + "</div>" : '<p class="v2-empty">Todavía no hay cupones vigentes.</p>') +
       "</section>"
     );
+  }
+
+  // Coupon href - listing path plus the coupon id query.
+  function couponHref(coupon) {
+    const base = coupon.listingHref || "";
+    const join = base.indexOf("?") >= 0 ? "&" : "?";
+    return base + join + "cupon=" + encodeURIComponent(coupon.id || "");
+  }
+
+  // Coupon tear - short split animation, then open the microsite with that coupon.
+  function bindCouponTear(root) {
+    root.querySelectorAll("a.v2-coupon").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const href = link.getAttribute("href");
+        if (!href) return;
+        event.preventDefault();
+        const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduce) {
+          location.href = href;
+          return;
+        }
+        const photo = link.querySelector("img");
+        if (photo && !link.querySelector(".v2-coupon__tear-right")) {
+          const right = photo.cloneNode(true);
+          right.className = "v2-coupon__tear-right";
+          right.alt = "";
+          link.insertBefore(right, link.querySelector(".v2-coupon__copy"));
+        }
+        link.classList.add("is-tearing");
+        window.setTimeout(() => {
+          location.href = href;
+        }, 520);
+      });
+    });
   }
 
   // Listing cards - stay and food keep their own layout.

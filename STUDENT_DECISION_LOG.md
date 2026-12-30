@@ -4,7 +4,7 @@
 > **Ubicación:** raíz del repo `STUDENT_DECISION_LOG.md`.
 
 **Última actualización:** 2026-12-29  
-**Change relacionado:** `openspec/changes/home-v2-banner-hover/` (los banners de actividades se mueven al pasar el mouse)
+**Change relacionado:** `openspec/changes/home-v2-coupon-claim/` (el cupón se rasga, se carga en el micrositio y se reclama al enviar la consulta)
 
 ---
 
@@ -12,7 +12,7 @@
 
 Se implementó el portal de prestadores y las fichas públicas **en local**, sin inventar un backend pago. El espejo `mirror/` sigue siendo el sitio público. El portal vive en `portal/` con capas separadas. Como no hay proyecto Supabase ni cuenta Cloudflare en esta sesión, la demo usa JSON sembrado + `localStorage`, y el adaptador Supabase queda como stub que lee variables de entorno.
 
-En V2 el home conserva solo el header y el video de llegada. Debajo, el sitio se lee como catálogo: buscador grande con “Mi lugar” y sin subtítulo, mapa de prestadores, tarjetas de dormir y comer, banners altos de actividades, prestaciones favoritas, servicios por categoría, itinerarios editoriales, cupones en banner angosto, agenda en serie y comarcal, y un footer con redes y “Registrá tu servicio”. La grilla Servicios sale del home. Las tarjetas de dormir y comer ya no comparten la misma ficha: dormir se lee como estadía y comer como ficha rápida. Qué hacer muestra las actividades publicadas en banners horizontales altos, no guías ni servicios. Cada banner es una ficha a sangre: la foto ocupa todo el banner aunque se recorte, y el título y el extracto quedan encima de la fotografía. Al pasar el mouse o enfocar el banner, la ficha se eleva un poco y la foto se agranda dentro del recorte. Si el visitante pide menos movimiento, el banner queda quieto. Las fichas y micrositios de Dónde comer usan fotos de comida de demostración, con crédito y licencia. Ninguna tarjeta lleva botón: el clic en cualquier parte de la ficha abre el destino, salvo los puntos del carrusel de fotos. Los itinerarios editoriales usan el póster de experiencia, sin “Ver ruta sugerida”, y quedan antes de los cupones. El menú superior conserva “Contacto” y ya no muestra el botón “Contactenos”. El header sigue diciendo “Registrá tu alojamiento”. El cupón muestra título y vencimiento sobre la foto; al pasar el mouse o enfocar el banner se achica un poco y aparece un corte vertical punteado con muescas a los costados. Los micrositios muestran “Ver mapa” con la coordenada de esa ficha y no enlazan el comercio ni la actividad más cercanos. Las banderas de las fichas quedan dentro de la fotografía. Las prestaciones favoritas son ícono más título, sin fondo ni borde de botón, y los atajos usan SVG delineados.
+En V2 el home conserva solo el header y el video de llegada. Debajo, el sitio se lee como catálogo: buscador grande con “Mi lugar” y sin subtítulo, mapa de prestadores, tarjetas de dormir y comer, banners altos de actividades, prestaciones favoritas, servicios por categoría, itinerarios editoriales, cupones en banner angosto, agenda en serie y comarcal, y un footer con redes y “Registrá tu servicio”. La grilla Servicios sale del home. Las tarjetas de dormir y comer ya no comparten la misma ficha: dormir se lee como estadía y comer como ficha rápida. Qué hacer muestra las actividades publicadas en banners horizontales altos, no guías ni servicios. Cada banner es una ficha a sangre: la foto ocupa todo el banner aunque se recorte, y el título y el extracto quedan encima de la fotografía. Al pasar el mouse o enfocar el banner, la ficha se eleva un poco y la foto se agranda dentro del recorte. Si el visitante pide menos movimiento, el banner queda quieto. Las fichas y micrositios de Dónde comer usan fotos de comida de demostración, con crédito y licencia. Ninguna tarjeta lleva botón: el clic en cualquier parte de la ficha abre el destino, salvo los puntos del carrusel de fotos. Los itinerarios editoriales usan el póster de experiencia, sin “Ver ruta sugerida”, y quedan antes de los cupones. El menú superior conserva “Contacto” y ya no muestra el botón “Contactenos”. El header sigue diciendo “Registrá tu alojamiento”. El cupón muestra título y vencimiento sobre la foto; al pasar el mouse o enfocar el banner se achica un poco y aparece un corte vertical punteado con muescas a los costados. Al hacer clic, el banner se rasga y abre el micrositio con el id del cupón. Debajo de las fotografías, en lugar del botón de recortar, aparece una tira más angosta con el título, el rubro de la ficha, la etiqueta CUPON APLICADO y la foto de fondo. El cupón no tiene un campo de tipo propio, así que la tira muestra el rubro publicado de la ficha. Cargar el cupón no baja el stock; el cupón se reclama recién al enviar la consulta. Los micrositios muestran “Ver mapa” con la coordenada de esa ficha y no enlazan el comercio ni la actividad más cercanos. Las banderas de las fichas quedan dentro de la fotografía. Las prestaciones favoritas son ícono más título, sin fondo ni borde de botón, y los atajos usan SVG delineados.
 
 ## 2. Mapa de flujo de datos
 
@@ -24,7 +24,8 @@ Visitante
     → el orden usa la actividad del micrositio, no el nombre
     → un clic en WhatsApp, teléfono o email de la ficha o del panel de detalle cuenta como contacto
     → si la ficha está publicada, abre /prestadores/<slug>/
-      → plantilla única: hero, anfitrión, comodidades, recorrido, precio aprox., cupón, consulta
+      → plantilla única: hero, cupón cargado debajo de las fotos, anfitrión, comodidades, recorrido, precio aprox., consulta
+      → el cupón se carga al abrir la ficha y se reclama al enviar la consulta
 
 Prestador / Turismo
   → /portal/ o /admin/
@@ -62,7 +63,7 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 |---|---|---|
 | Ficha / listing | Página pública de un prestador | `/prestadores/<slug>/` |
 | Rubro | stay / food / service / guide | providers.rubro |
-| Recorte de cupón | Estado de UI; no baja stock | ficha, al lado del precio |
+| Cupón cargado | Estado de UI; no baja stock | tira debajo de las fotos del micrositio |
 | Uso de cupón | Se consume al enviar consulta con email | inquiry + claim único |
 | Demo local | Sin Supabase; seed + localStorage | `python serve.py` |
 | Orden por actividad | Puntaje por actualización, ingreso y contactos | directorios públicos |
@@ -100,3 +101,6 @@ Así se pueden testear dueño, topes de fotos, cupón único por email, solape d
 | 2026-12-29 | home-v2-card-variants | Dormir, comer y qué hacer usan tarjetas distintas, solo con datos publicados |
 | 2026-12-29 | home-v2-itinerary-posters | Los itinerarios editoriales pasan al formato póster de qué hacer |
 | 2026-12-29 | home-v2-card-click | El header deja Contacto, las fichas se abren enteras y el cupón muestra el corte al pasar el mouse |
+| 2026-12-29 | home-v2-food-activity | Fotos de comida, banners de actividades, itinerarios antes de los cupones y el cupón que se achica |
+| 2026-12-29 | home-v2-banner-hover | Los banners de Qué hacer se elevan y la foto se mueve al pasar el mouse |
+| 2026-12-29 | home-v2-coupon-claim | El cupón del home se rasga, se carga en el micrositio y se reclama al enviar la consulta |

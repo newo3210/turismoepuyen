@@ -80,8 +80,57 @@ button {
   max-width: 100%;
 }
 .listing__price { font-size: 1.4rem; color: var(--green); }
-.listing__coupon { display: block; width: 100%; margin: 8px 0; background: var(--teal); }
-.listing__coupon.is-clipped { outline: 3px solid var(--green); }
+.listing__coupons { display: grid; gap: 8px; margin: 12px 0 0; }
+.listing__coupon-strip {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 10px;
+  background: #d7e3dc;
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.listing__coupon-strip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.listing__coupon-copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  height: 100%;
+  padding: 0 12px;
+  background: linear-gradient(90deg, rgba(15, 36, 28, 0), rgba(15, 36, 28, 0.88));
+  text-align: right;
+}
+.listing__coupon-copy strong { font-size: 0.95rem; line-height: 1.15; }
+.listing__coupon-copy span { font-size: 0.78rem; }
+.listing__coupon-tag {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #fff;
+  color: #165506;
+  font-size: 0.68rem;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.listing__coupon-hint { opacity: 0.92; }
+.listing__coupon-strip.is-loaded { outline: 2px solid #165506; outline-offset: 1px; }
 .listing__host { display: flex; gap: 12px; align-items: center; }
 .listing__avatar { width: 56px; height: 56px; border-radius: 50%; }
 .listing__banner { display: flex; flex-direction: column; gap: 8px; background: var(--wash); padding: 8px; margin: 8px 0; min-width: 0; }
@@ -94,4 +143,6 @@ button {
 @media (max-width: 800px) {
   .listing__grid, .listing__hero { grid-template-columns: 1fr; grid-template-rows: none; }
   .listing__hero .is-primary { grid-row: auto; min-height: 220px; }
+  .listing__coupon-strip { height: auto; min-height: 56px; }
+  .listing__coupon-copy { flex-wrap: wrap; padding: 8px 10px; }
 }
