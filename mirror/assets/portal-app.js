@@ -24131,10 +24131,15 @@ ${body}`;
     tabs.forEach((tab, index) => {
       tab.addEventListener("click", () => select(tab));
       tab.addEventListener("keydown", (event) => {
-        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-        if (!step) return;
+        const targets = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+        if (!Object.prototype.hasOwnProperty.call(targets, event.key)) return;
         event.preventDefault();
-        const next = tabs[(index + step + tabs.length) % tabs.length];
+        const next = tabs[targets[event.key]];
         select(next);
         next.focus();
       });

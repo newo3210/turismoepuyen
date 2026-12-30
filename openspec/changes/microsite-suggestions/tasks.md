@@ -21,7 +21,7 @@
 
 ## 4. Compact cards
 
-- [ ] 4.1 Add tests for match flags, tracking attributes, and tabs, and confirm they fail
-- [ ] 4.2 Return match reasons with stable keys from the suggestion service
-- [ ] 4.3 Render the tabbed section and the mini cards, and drop the V2 card assets from listing shells
-- [ ] 4.4 Verify in tests and in the browser, and update the root docs
+- [x] 4.1 Add tests for match flags, tracking attributes, and tabs, and confirm they fail
+- [x] 4.2 Return match reasons with stable keys from the suggestion service
+- [x] 4.3 Render the tabbed section and the mini cards, and drop the V2 card assets from listing shells
+- [x] 4.4 Verify in tests and in the browser, and update the root docs

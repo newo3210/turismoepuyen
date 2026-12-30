@@ -148,7 +148,7 @@ function flagHtml(group: SuggestionGroup, item: SuggestionItem, from: string): s
   return `<span class="card-sugerencia__flag" title="${escapeHtml(text)}">${icon(mark)}<span>${escapeHtml(text)}</span></span>`;
 }
 
-// Tab behavior - click and arrow keys switch panels and report the selection.
+// Tab behavior - click, arrow keys, Home, and End switch panels and report the selection.
 export function bindSuggestions(root: ParentNode, onSelect: (kind: string) => void): void {
   const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-suggestion-tab]"));
   const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-suggestion-group]"));
@@ -164,10 +164,15 @@ export function bindSuggestions(root: ParentNode, onSelect: (kind: string) => vo
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => select(tab));
     tab.addEventListener("keydown", (event) => {
-      const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-      if (!step) return;
+      const targets: Record<string, number> = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1,
+      };
+      if (!Object.prototype.hasOwnProperty.call(targets, event.key)) return;
       event.preventDefault();
-      const next = tabs[(index + step + tabs.length) % tabs.length];
+      const next = tabs[targets[event.key]];
       select(next);
       next.focus();
     });
