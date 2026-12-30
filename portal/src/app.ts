@@ -8,6 +8,7 @@ import { countedContacts } from "./services/ranking-service";
 import { ListingService } from "./services/listing-service";
 import { SearchService } from "./services/search-service";
 import { StayService } from "./services/stay-service";
+import { SuggestionService } from "./services/suggestion-service";
 import { buildDemoAccountState } from "./seed/demo-accounts";
 
 // Portal app facade - wires repositories to application services.
@@ -20,6 +21,7 @@ export function createPortalApp(repo: PortalRepository) {
     listings: new ListingService(repo),
     search: new SearchService(repo),
     stays: new StayService(repo),
+    suggestions: new SuggestionService(repo),
     coupons,
     contacts: new ContactService(repo),
     ranking: { countedContacts },

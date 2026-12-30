@@ -21,6 +21,7 @@ import {
 } from "./browser-store";
 import { catalogIconSvg } from "./catalog-icons";
 import { currentPathname, listingSlugFromPath, withBase } from "./site-path";
+import { bindSuggestions, suggestionsHtml } from "./suggestions-view";
 import {
   clearDemoAuthToken,
   localDemoChangePassword,
@@ -296,6 +297,11 @@ async function renderListing(app: App) {
     app.coupons.clip(requested);
     clipped = requested;
   }
+
+  // Suggestions - built once and the open tab survives repaints; a failure never blocks the listing.
+  const groups = await app.suggestions.forListing(slug).catch(() => []);
+  let suggestionTab = "";
+
   const paint = (confirmation = "") => {
     root.innerHTML = `
       <article class="listing">
@@ -376,7 +382,11 @@ async function renderListing(app: App) {
                ${listing.contactEmail ? ` · <a href="mailto:${escapeHtml(listing.contactEmail)}" data-contact-channel="email">Email</a>` : ""}</p>
           </aside>
         </div>
+        ${suggestionsHtml(groups, currentPathname(), listing.rubro, suggestionTab)}
       </article>`;
+    bindSuggestions(root, (kind) => {
+      suggestionTab = kind;
+    });
     // Coupon load - clip stores the id and does not consume stock.
     root.querySelectorAll("[data-clip]").forEach((btn) => {
       btn.addEventListener("click", () => {

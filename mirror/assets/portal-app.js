@@ -5180,12 +5180,12 @@ ${content.join("\n")}
     $ZodStringFormat.init(inst, def);
   });
   var CC_SANITIZE = /[- ]/g;
-  function isLuhnAlgo(digits) {
-    let length = digits.length;
+  function isLuhnAlgo(digits2) {
+    let length = digits2.length;
     let bit = 1;
     let sum = 0;
     while (length) {
-      const value = digits.charCodeAt(--length) - 48;
+      const value = digits2.charCodeAt(--length) - 48;
       bit ^= 1;
       sum += bit ? [0, 2, 4, 6, 8, 1, 3, 5, 7, 9][value] : value;
     }
@@ -23155,6 +23155,533 @@ ${body}`;
     }
   };
 
+  // src/catalog/activities.ts
+  var PUERTO_BONITO = { lat: -42.2176502, lng: -71.4374216 };
+  var LAS_MERCEDES = { lat: -42.1649701, lng: -71.3627967 };
+  var PUERTO_BONITO_SOURCE = "OpenStreetMap node 3635702874 (Puerto Bonito viewpoint)";
+  var LAS_MERCEDES_SOURCE = "OpenStreetMap node 13199893424";
+  var ACTIVITIES = [
+    {
+      id: "senderismo",
+      title: "Senderismo",
+      excerpt: "Parque Municipal con miradores, \xE1rea de recreaci\xF3n y senderos tur\xEDsticos entre bosques y aguas puras.",
+      photo: "/wp-content/uploads/2024/04/conocenos.webp",
+      href: "/senderismo/",
+      category: "Naturaleza",
+      detail: "Puerto Bonito",
+      points: [PUERTO_BONITO],
+      source: PUERTO_BONITO_SOURCE
+    },
+    {
+      id: "pesca",
+      title: "Pesca",
+      excerpt: "Con gu\xEDas habilitados pod\xE9s experimentar la pesca de Epuy\xE9n.",
+      photo: "/actividades/pesca2.jpeg",
+      href: "/actividades/",
+      category: "Aventura",
+      detail: "Con gu\xEDas habilitados",
+      points: [PUERTO_BONITO, LAS_MERCEDES],
+      source: `${PUERTO_BONITO_SOURCE}; ${LAS_MERCEDES_SOURCE}`
+    },
+    {
+      id: "laguna-las-mercedes",
+      title: "Laguna Las Mercedes",
+      excerpt: "En la reserva El Coihue, a 12 km del casco urbano por ruta 70 hacia El Mait\xE9n, con acceso de ripio.",
+      photo: "/wp-content/uploads/elementor/thumbs/maxresdefault-qnhm3tcdh6dzr09cuf8fc6uqx0doo52ta3vl6ladyk.jpg",
+      href: "/laguna-las-mercedes/",
+      category: "Naturaleza",
+      detail: "Reserva El Coihue",
+      points: [LAS_MERCEDES],
+      source: LAS_MERCEDES_SOURCE
+    },
+    {
+      id: "centro-cultural-antuquillen",
+      title: "Centro Cultural Ant\xFA Quill\xE9n",
+      excerpt: "M\xE1s de 20 a\xF1os de arte y cultura en Puerto Bonito, en un entorno natural \xFAnico.",
+      photo: "/wp-content/uploads/2024/05/CoeRNgpHTNRzmvo-800x450-noPad-1.jpg",
+      href: "/centro-cultural-antuquillen/",
+      category: "Cultura",
+      detail: "Puerto Bonito",
+      points: [{ lat: -42.218176, lng: -71.439989 }],
+      source: "Directory pin for antu-quillen",
+      sameAsSlug: "antu-quillen"
+    },
+    {
+      id: "stupa-de-samantabhadra",
+      title: "Stupa de Samantabhadra",
+      excerpt: "Monumento budista de 12 metros, abierto de d\xEDa todo el a\xF1o, con banderas de oraci\xF3n y ruedas.",
+      photo: "/media/stupa/stupa.jpg",
+      href: "/stupa-de-samantabhadra/",
+      category: "Cultura",
+      detail: "Entrada gratuita",
+      points: [{ lat: -42.2256456, lng: -71.3408329 }],
+      source: "OpenStreetMap node 5919403275"
+    },
+    {
+      id: "molino-harinero",
+      title: "Molino Harinero",
+      excerpt: "A orillas del r\xEDo Minas: molienda artesanal desde 1914, con harinas de la zona y visita al p\xFAblico.",
+      photo: "/wp-content/uploads/2024/05/molino.jpg",
+      href: "/actividades/",
+      category: "Historia",
+      detail: "R\xEDo Minas",
+      points: [{ lat: -42.2069384, lng: -71.3893383 }],
+      source: "OpenStreetMap node 9789261393"
+    },
+    {
+      id: "piedra-pintada",
+      title: "Piedra Pintada",
+      excerpt: "Registro hist\xF3rico de cientos de a\xF1os que marca el asombro de comunidades ancestrales por los arco\xEDris de Epuy\xE9n.",
+      photo: "/actividades/piedrapintada2.jpg",
+      href: "/senderismo/#piedrapintada",
+      category: "Historia",
+      detail: "Puerto Bonito",
+      duration: "1 h aprox.",
+      points: [PUERTO_BONITO],
+      source: `${PUERTO_BONITO_SOURCE}, near the trailhead`
+    }
+  ];
+
+  // src/contracts/v2-catalog.ts
+  var homeSearchSchema = external_exports.object({
+    rubro: external_exports.enum(["stay", "food", "activity", "guide", "service"]),
+    query: external_exports.string().optional(),
+    lat: external_exports.number().optional(),
+    lng: external_exports.number().optional()
+  });
+  var catalogListingSchema = external_exports.object({
+    slug: external_exports.string().min(1),
+    rubro: external_exports.enum(["stay", "food", "service", "guide"]),
+    published: external_exports.boolean(),
+    title: external_exports.string().min(1),
+    zone: external_exports.string().optional().nullable(),
+    description: external_exports.string().optional().nullable(),
+    price: external_exports.string().optional().nullable(),
+    maxGuests: external_exports.number().optional().nullable(),
+    propertyType: external_exports.string().optional().nullable(),
+    heroPhoto: external_exports.string().optional().nullable(),
+    listingHref: external_exports.string().optional().nullable(),
+    rankScore: external_exports.number().optional().nullable()
+  });
+
+  // src/services/v2-catalog-service.ts
+  var STAY_TYPE_LABELS = {
+    house: "Casa",
+    cabin: "Caba\xF1a",
+    apartment: "Departamento",
+    apartment_hotel: "Apart hotel",
+    hostel: "Hostel",
+    camping: "Camping / Glamping"
+  };
+  var RUBRO_LABELS = {
+    stay: "D\xF3nde dormir",
+    food: "D\xF3nde comer",
+    service: "Servicios",
+    guide: "Qu\xE9 hacer"
+  };
+  var STAY_FACT_AMENITIES = [
+    ["grill", "Parrilla"],
+    ["pool", "Pileta"],
+    ["wifi", "Wi-Fi"],
+    ["wifi_workspace", "Wi-Fi"],
+    ["parking", "Estacionamiento"],
+    ["heating_wood", "Calefacci\xF3n a le\xF1a"],
+    ["full_kitchen", "Cocina completa"],
+    ["jacuzzi", "Jacuzzi"]
+  ];
+  var HIGHLIGHT_LABELS = {
+    waterfront: "Vista al lago",
+    great_views: "Vistas",
+    forest: "Bosque",
+    central: "C\xE9ntrico"
+  };
+  var CARD_CATEGORY = {
+    stay: "alojamiento",
+    food: "gastronomia",
+    guide: "actividades",
+    service: "servicios"
+  };
+  function cardView(item2) {
+    const photos = uniquePhotos(item2.photos, item2.heroPhoto);
+    const listingHref = item2.listingHref || "";
+    const base = {
+      id: item2.slug,
+      title: item2.title,
+      photos,
+      listingHref,
+      rating: "",
+      note: publicNote(item2.description),
+      initials: initialsFor(item2.title),
+      category: CARD_CATEGORY[item2.rubro]
+    };
+    if (item2.rubro === "stay") {
+      const type = STAY_TYPE_LABELS[item2.propertyType || ""] || "";
+      return {
+        ...base,
+        variant: "stay",
+        badge: [type, item2.zone || ""].filter(Boolean).join(" \xB7 "),
+        facts: stayFacts(item2),
+        pills: [],
+        priceLabel: priceLabel(item2.price),
+        actionLabel: "Consultar disponibilidad",
+        actionHref: listingHref,
+        statusLabel: ""
+      };
+    }
+    if (item2.rubro === "food") {
+      const whatsapp = digits(item2.whatsapp);
+      return {
+        ...base,
+        variant: "food",
+        badge: (item2.categories || [])[0] || RUBRO_LABELS.food,
+        facts: item2.zone ? [item2.zone] : [],
+        pills: (item2.categories || []).slice(0, 4),
+        priceLabel: priceLabel(item2.price),
+        actionLabel: whatsapp ? "Pedir por WhatsApp" : "Ver men\xFA",
+        actionHref: whatsapp ? `https://wa.me/${whatsapp}` : listingHref,
+        statusLabel: item2.zone || ""
+      };
+    }
+    if (item2.rubro === "guide") {
+      const facts = [item2.zone || "", item2.familyOk ? "Familiar" : ""].filter(Boolean);
+      return {
+        ...base,
+        variant: "activity",
+        badge: (item2.categories || [])[0] || "Experiencia",
+        facts,
+        pills: [],
+        priceLabel: priceLabel(item2.price),
+        actionLabel: "Ver Experiencia",
+        actionHref: listingHref,
+        statusLabel: ""
+      };
+    }
+    return {
+      ...base,
+      variant: "service",
+      badge: RUBRO_LABELS.service,
+      facts: item2.zone ? [item2.zone] : [],
+      pills: [],
+      priceLabel: priceLabel(item2.price),
+      actionLabel: "Ver ficha",
+      actionHref: listingHref,
+      statusLabel: ""
+    };
+  }
+  function stayFacts(item2) {
+    const facts = [];
+    if (item2.maxGuests) facts.push(`${item2.maxGuests} hu\xE9spedes`);
+    if (item2.bedroomCount) facts.push(`${item2.bedroomCount} dorm.`);
+    const amenities = item2.amenityIds || [];
+    for (const [id, label] of STAY_FACT_AMENITIES) {
+      if (facts.length >= 3) break;
+      if (amenities.includes(id) && !facts.includes(label)) facts.push(label);
+    }
+    const highlight = (item2.locationHighlights || []).map((id) => HIGHLIGHT_LABELS[id]).find(Boolean);
+    if (highlight && facts.length < 4) facts.push(highlight);
+    return facts.slice(0, 4);
+  }
+  function priceLabel(price) {
+    const text = String(price || "").trim();
+    if (!text) return "Consultar precio";
+    if (/^desde\b/i.test(text) || /consultar/i.test(text)) return text;
+    return `Desde ${text}`;
+  }
+  function publicNote(description) {
+    const text = String(description || "").trim();
+    if (!text || /^datos de prueba/i.test(text)) return "";
+    return text.length > 110 ? `${text.slice(0, 107).trim()}\u2026` : text;
+  }
+  function uniquePhotos(photos, hero) {
+    const rows = [...photos || [], hero || ""].map((path) => String(path || "").trim()).filter(Boolean);
+    return Array.from(new Set(rows)).slice(0, 5);
+  }
+  function digits(value) {
+    return String(value || "").replace(/\D/g, "");
+  }
+  function initialsFor(title) {
+    return title.split(/\s+/).filter(Boolean).slice(0, 2).map((part) => part.charAt(0).toUpperCase()).join("");
+  }
+
+  // src/services/suggestion-service.ts
+  var SUGGESTIONS_PER_GROUP = 3;
+  var RADIUS_STEPS_METERS = [600, 1500, 3e3, 5e3, 1e4, 2e4];
+  var MAX_REASONS = 2;
+  var EARTH_RADIUS_METERS = 6371e3;
+  var GROUP_ORDER = {
+    stay: ["food", "activity", "stay"],
+    food: ["stay", "activity", "food"],
+    guide: ["stay", "food", "activity"],
+    service: ["stay", "food", "activity"]
+  };
+  var FOOD_FAMILIES = [
+    { key: "comidas", label: "Comidas", categories: ["restaurante", "restobar", "regional", "pizzeria", "rotiseria", "parrilla"] },
+    { key: "cafe-y-dulces", label: "Caf\xE9 y cosas dulces", categories: ["cafeteria", "confiteria", "pasteleria", "heladeria", "chocolateria"] },
+    { key: "bebidas", label: "Bebidas", categories: ["cerveceria", "vinoteca", "restobar"] }
+  ];
+  var NEARBY = { key: "cercania", label: "Cerca" };
+  var SAME_ZONE = { key: "misma-zona", label: "Misma zona" };
+  var SIMILAR_PRICE = { key: "precio-similar", label: "Precio similar" };
+  var FALLBACK_SIMILAR = { key: "mismo-rubro", label: "Otra opci\xF3n" };
+  var FALLBACK_GENERAL = { key: "general", label: "En Epuy\xE9n" };
+  var HIGHLIGHT_REASONS = {
+    waterfront: { key: "vista-lago", label: "Vista al lago" },
+    forest: { key: "bosque", label: "En el bosque" },
+    great_views: { key: "vistas", label: "Con vistas" },
+    central: { key: "centrico", label: "C\xE9ntrico" }
+  };
+  var SuggestionService = class {
+    constructor(repo) {
+      __publicField(this, "repo", repo);
+    }
+    async forListing(slug) {
+      return buildSuggestions(await this.repo.load(), slug);
+    }
+  };
+  function distanceMeters(a, b) {
+    const rad = (deg) => deg * Math.PI / 180;
+    const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lng - a.lng) / 2) ** 2;
+    return 2 * EARTH_RADIUS_METERS * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  function buildSuggestions(state, slug, activities = ACTIVITIES) {
+    const entries = publishedEntries(state);
+    const current = entries.find((entry) => entry.provider.slug === slug);
+    if (!current) return [];
+    const origin = pointOf(current.listing);
+    const zone = zoneKey(current.listing.zone);
+    return GROUP_ORDER[current.provider.rubro].map((kind) => {
+      const candidates = kind === "activity" ? activityCandidates(activities, slug, origin) : listingCandidates(state, entries, current, kind, origin, zone);
+      if (kind === current.provider.rubro) return similarGroup(kind, current.listing, candidates);
+      return origin ? nearbyGroup(kind, candidates) : generalGroup(kind, candidates);
+    }).filter((group) => group.items.length > 0);
+  }
+  function publishedEntries(state) {
+    const byProvider = new Map(state.listings.map((listing) => [listing.providerId, listing]));
+    return state.providers.flatMap((provider) => {
+      const listing = byProvider.get(provider.id);
+      const visible = provider.status === "active" && provider.publishStatus === "published" && listing?.publishStatus === "published";
+      return visible && listing ? [{ provider, listing }] : [];
+    });
+  }
+  function listingCandidates(state, entries, current, rubro, origin, zone) {
+    const order = new Map(rankRubro(state, rubro).map((row, index) => [row.providerId, index]));
+    return entries.filter((entry) => entry.provider.rubro === rubro && entry.provider.id !== current.provider.id).map(({ provider, listing }) => {
+      const point = pointOf(listing);
+      const categories = listing.categories || [];
+      return {
+        card: listingCard(state, provider, listing),
+        distance: origin && point ? distanceMeters(origin, point) : null,
+        sameZone: Boolean(zone) && zoneKey(listing.zone) === zone,
+        order: order.get(provider.id) ?? Number.MAX_SAFE_INTEGER,
+        trait: rubro === "stay" ? crossStayTrait(listing) : categoryReason(categories[0]),
+        detail: rubro === "stay" ? [labelOf(PROPERTY_TYPES, listing.propertyType), listing.maxGuests ? `${listing.maxGuests} hu\xE9spedes` : ""].filter(Boolean).join(" \xB7 ") : categories.join(" \xB7 ") || listing.zone || "",
+        duration: "",
+        listing
+      };
+    });
+  }
+  function activityCandidates(activities, slug, origin) {
+    return activities.filter((activity) => activity.sameAsSlug !== slug).map((activity, index) => ({
+      card: activityCard(activity),
+      distance: origin ? Math.min(...activity.points.map((point) => distanceMeters(origin, point))) : null,
+      sameZone: false,
+      order: index,
+      trait: null,
+      detail: activity.detail,
+      duration: activity.duration || ""
+    }));
+  }
+  function crossStayTrait(listing) {
+    if (listing.pets) return { key: "pet-friendly", label: "Acepta mascotas" };
+    const highlight = (listing.locationHighlights || []).map((id) => HIGHLIGHT_REASONS[id]).find(Boolean);
+    if (highlight) return highlight;
+    if (listing.familyOk) return { key: "familias", label: "Ideal familias" };
+    return categoryReason(labelOf(PROPERTY_TYPES, listing.propertyType) || (listing.categories || [])[0]);
+  }
+  function categoryReason(category) {
+    const key = slugKey(category);
+    return key ? { key, label: String(category).trim() } : null;
+  }
+  function listingCard(state, provider, listing) {
+    const hero = state.photos.filter((photo) => photo.listingId === listing.id && photo.kind === "hero" && photo.path).sort((a, b) => (a.heroRank ?? a.sort ?? 99) - (b.heroRank ?? b.sort ?? 99))[0];
+    return cardView({
+      slug: provider.slug,
+      rubro: provider.rubro,
+      published: true,
+      title: listing.title || provider.displayName,
+      zone: listing.zone,
+      description: listing.description,
+      price: listing.approximatePriceText,
+      maxGuests: listing.maxGuests,
+      propertyType: listing.propertyType,
+      categories: listing.categories,
+      heroPhoto: hero?.path ?? null,
+      listingHref: `/prestadores/${provider.slug}/`
+    });
+  }
+  function activityCard(activity) {
+    return {
+      variant: "activity",
+      category: "actividades",
+      id: activity.id,
+      title: activity.title,
+      badge: activity.category,
+      facts: [],
+      pills: [],
+      photos: activity.photo ? [activity.photo] : [],
+      priceLabel: "",
+      actionLabel: "Ver actividad",
+      actionHref: activity.href,
+      listingHref: activity.href,
+      rating: "",
+      statusLabel: "",
+      note: activity.excerpt,
+      initials: ""
+    };
+  }
+  function nearbyGroup(kind, candidates) {
+    const located = candidates.filter((row) => row.distance !== null).sort(byDistance);
+    const radius = RADIUS_STEPS_METERS.find((step) => located.filter((row) => row.distance <= step).length >= SUGGESTIONS_PER_GROUP) ?? RADIUS_STEPS_METERS[RADIUS_STEPS_METERS.length - 1];
+    return {
+      kind,
+      basis: "nearby",
+      radiusMeters: radius,
+      items: located.filter((row) => row.distance <= radius).slice(0, SUGGESTIONS_PER_GROUP).map((row) => toItem(row, row.trait ? [NEARBY, row.trait] : [NEARBY]))
+    };
+  }
+  function generalGroup(kind, candidates) {
+    return {
+      kind,
+      basis: "general",
+      radiusMeters: null,
+      items: candidates.slice().sort((a, b) => Number(b.sameZone) - Number(a.sameZone) || a.order - b.order).slice(0, SUGGESTIONS_PER_GROUP).map((row) => {
+        const reasons = [row.sameZone ? SAME_ZONE : null, row.trait].filter((reason) => Boolean(reason));
+        return toItem(row, reasons.length ? reasons : [FALLBACK_GENERAL]);
+      })
+    };
+  }
+  function similarGroup(kind, current, candidates) {
+    const compare = kind === "stay" ? staySimilarity : foodSimilarity;
+    return {
+      kind,
+      basis: "similar",
+      radiusMeters: null,
+      items: candidates.map((row) => ({ row, ...compare(current, row.listing) })).sort((a, b) => b.score - a.score || byDistance(a.row, b.row)).slice(0, SUGGESTIONS_PER_GROUP).map(({ row, reasons }) => toItem(row, reasons.length ? reasons : [FALLBACK_SIMILAR]))
+    };
+  }
+  function toItem(row, reasons) {
+    const shown = reasons.filter((reason, index) => reasons.findIndex((other) => other.key === reason.key) === index).slice(0, MAX_REASONS);
+    return {
+      card: row.card,
+      distanceMeters: row.distance,
+      reasons: shown,
+      preferenceMatch: shown.map((reason) => reason.key).join(","),
+      detail: row.detail,
+      duration: row.duration
+    };
+  }
+  function byDistance(a, b) {
+    const left = a.distance ?? Infinity;
+    const right = b.distance ?? Infinity;
+    return left === right ? a.order - b.order : left - right;
+  }
+  function scorer() {
+    const result = { score: 0, reasons: [] };
+    const add = (points, reason) => {
+      result.score += points;
+      if (points > 0 && reason) result.reasons.push(reason);
+    };
+    return { result, add };
+  }
+  function staySimilarity(a, b) {
+    const { result, add } = scorer();
+    if (a.pets && b.pets) add(12, { key: "pet-friendly", label: "Tambi\xE9n acepta mascotas" });
+    const highlights = sharedValues(a.locationHighlights, b.locationHighlights);
+    add(12 * overlap(a.locationHighlights, b.locationHighlights));
+    for (const [id, reason] of Object.entries(HIGHLIGHT_REASONS)) if (highlights.includes(id)) result.reasons.push(reason);
+    if (a.familyOk && b.familyOk) add(6, { key: "familias", label: "Ideal familias" });
+    const guests = closeness(a.maxGuests, b.maxGuests);
+    add(15 * guests, guests >= 0.8 ? { key: "capacidad-similar", label: "Capacidad similar" } : null);
+    const price = closeness(parseApproximatePrice(a.approximatePriceText), parseApproximatePrice(b.approximatePriceText));
+    add(15 * price, price >= 0.8 ? SIMILAR_PRICE : null);
+    const type = a.propertyType && a.propertyType === b.propertyType ? labelOf(PROPERTY_TYPES, a.propertyType) : "";
+    const categories = sharedValues(a.categories, b.categories);
+    const sameType = type || categories[0];
+    add(
+      (type ? 30 : 0) + (categories.length ? 10 + 10 * overlap(a.categories, b.categories) : 0),
+      sameType ? { key: "misma-categoria", label: `Tambi\xE9n ${sameType.toLowerCase()}` } : null
+    );
+    if (sameZone(a, b)) add(5, SAME_ZONE);
+    if (a.placeType && a.placeType === b.placeType) {
+      const label = labelOf(PLACE_TYPES, a.placeType);
+      add(8, label ? { key: slugKey(a.placeType), label } : null);
+    }
+    add(10 * overlap(a.amenityIds, b.amenityIds));
+    add(5 * overlap(a.offeringIds, b.offeringIds));
+    for (const rule of ["freeCancellation", "selfCheckin"]) if (a[rule] && b[rule]) add(2);
+    return result;
+  }
+  function foodSimilarity(a, b) {
+    const { result, add } = scorer();
+    const categories = sharedValues(a.categories, b.categories);
+    if (categories.length) {
+      add(50 + 20 * overlap(a.categories, b.categories));
+      categories.forEach((category, index) => {
+        const reason = categoryReason(category);
+        if (reason) result.reasons.push(index ? reason : { key: reason.key, label: `Tambi\xE9n ${reason.label.toLowerCase()}` });
+      });
+    }
+    const family = FOOD_FAMILIES.find(
+      (row) => inFamily(a.categories, row.categories) && inFamily(b.categories, row.categories)
+    );
+    if (family) add(25, categories.length ? null : { key: family.key, label: family.label });
+    const price = closeness(parseApproximatePrice(a.approximatePriceText), parseApproximatePrice(b.approximatePriceText));
+    add(10 * price, price >= 0.8 ? SIMILAR_PRICE : null);
+    if (sameZone(a, b)) add(8, SAME_ZONE);
+    add(4 * overlap(a.amenityIds, b.amenityIds));
+    return result;
+  }
+  function normalize(value) {
+    return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  }
+  function slugKey(value) {
+    return normalize(value).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  }
+  function zoneKey(zone) {
+    const key = normalize(zone).replace(/\(.*$/, "").replace(/^(zona|la|el)\s+/, "").trim();
+    if (/^ca\w* urbano$/.test(key)) return "casco urbano";
+    if (/^ri\w*onada$/.test(key)) return "rinconada";
+    return key;
+  }
+  function sameZone(a, b) {
+    const key = zoneKey(a.zone);
+    return Boolean(key) && key === zoneKey(b.zone);
+  }
+  function sharedValues(a, b) {
+    const other = new Set((b || []).map(normalize));
+    return (a || []).filter((value) => other.has(normalize(value)));
+  }
+  function overlap(a, b) {
+    const union2 = new Set([...a || [], ...b || []].map(normalize)).size;
+    return union2 ? new Set(sharedValues(a, b).map(normalize)).size / union2 : 0;
+  }
+  function closeness(a, b) {
+    if (!a || !b || a <= 0 || b <= 0) return 0;
+    return Math.min(a, b) / Math.max(a, b);
+  }
+  function inFamily(categories, family) {
+    return (categories || []).some((category) => family.includes(normalize(category)));
+  }
+  function labelOf(rows, id) {
+    return rows.find((row) => row.id === id)?.label || "";
+  }
+  function pointOf(listing) {
+    const { lat, lng } = listing;
+    if (typeof lat !== "number" || typeof lng !== "number" || !Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+    if (lat === 0 && lng === 0) return null;
+    return { lat, lng };
+  }
+
   // src/repositories/portal-repository.ts
   function emptyState() {
     return {
@@ -23254,6 +23781,7 @@ ${body}`;
       listings: new ListingService(repo),
       search: new SearchService(repo),
       stays: new StayService(repo),
+      suggestions: new SuggestionService(repo),
       coupons,
       contacts: new ContactService(repo),
       ranking: { countedContacts },
@@ -23472,6 +24000,150 @@ ${body}`;
   function catalogIconSvg(iconKey) {
     const path = PATHS[iconKey] ?? "M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16z";
     return `<svg class="icon-chip__svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="${path}"/></svg>`;
+  }
+
+  // src/presentation/suggestions-view.ts
+  var GROUPS = {
+    stay: {
+      nearby: "Cerca para dormir",
+      general: "D\xF3nde dormir",
+      href: "/alojamientos/",
+      action: "Ver opci\xF3n",
+      similarLead: "Alojamientos parecidos a este.",
+      generalLead: "Alojamientos en Epuy\xE9n."
+    },
+    food: {
+      nearby: "Cerca para comer",
+      general: "D\xF3nde comer",
+      href: "/gastronomia/",
+      action: "Ver lugar",
+      similarLead: "Lugares para comer parecidos a este.",
+      generalLead: "Lugares para comer en Epuy\xE9n."
+    },
+    activity: {
+      nearby: "Qu\xE9 hacer",
+      general: "Qu\xE9 hacer",
+      href: "/actividades/",
+      action: "Ver actividad",
+      similarLead: "Actividades parecidas.",
+      generalLead: "Actividades para recorrer Epuy\xE9n."
+    }
+  };
+  var SECTION_COPY = {
+    stay: { title: "Para combinar con tu estad\xEDa", from: "de este alojamiento" },
+    food: { title: "Para combinar con tu visita", from: "de este lugar" }
+  };
+  var DEFAULT_COPY = { title: "Para completar tu visita", from: "de este lugar" };
+  var ICONS = {
+    pin: '<path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10z"/><circle cx="12" cy="11" r="2"/>',
+    check: '<path d="M5 12.5 9.5 17 19 7.5"/>',
+    star: '<path d="m12 4 2.4 5 5.4.7-4 3.8 1 5.4-4.8-2.7-4.8 2.7 1-5.4-4-3.8 5.4-.7z"/>',
+    clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+    arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>'
+  };
+  function icon(name) {
+    return `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[name]}</svg>`;
+  }
+  function distanceLabel(meters) {
+    if (meters < 50) return "A menos de 50 m";
+    const rounded = Math.round(meters / 50) * 50;
+    return `A ${rounded < 1e3 ? `${rounded} m` : `${String(Math.round(meters / 100) / 10).replace(".", ",")} km`}`;
+  }
+  function shortPrice(label) {
+    return label.replace(/\bARS\s*/i, "$");
+  }
+  function suggestionsHtml(groups, pathname, rubro = "", selected) {
+    if (!groups.length) return "";
+    const copy = SECTION_COPY[rubro] || DEFAULT_COPY;
+    const active = groups.find((group) => group.kind === selected)?.kind ?? groups[0].kind;
+    const tabs = groups.map((group) => {
+      const on = group.kind === active;
+      return `<button type="button" role="tab" class="suggestions__tab" id="suggestions-tab-${group.kind}" data-suggestion-tab="${group.kind}" aria-controls="suggestions-${group.kind}" aria-selected="${on}" tabindex="${on ? 0 : -1}">${tabLabel(group)}</button>`;
+    }).join("");
+    return `<section class="suggestions" data-suggestions aria-labelledby="suggestions-title">
+    <h2 class="suggestions__title" id="suggestions-title">${copy.title}</h2>
+    <div class="suggestions__tabs" role="tablist" aria-labelledby="suggestions-title">${tabs}</div>
+    ${groups.map((group) => panelHtml(group, group.kind === active, pathname, copy.from)).join("")}
+  </section>`;
+  }
+  function tabLabel(group) {
+    if (group.basis === "similar") return "Similares";
+    return group.basis === "nearby" ? GROUPS[group.kind].nearby : GROUPS[group.kind].general;
+  }
+  function nearbyLead(group) {
+    const note = "Distancias aproximadas en l\xEDnea recta.";
+    const base = RADIUS_STEPS_METERS[0];
+    if (group.radiusMeters === base) return `A menos de ${base} m de este lugar. ${note}`;
+    const farthest = Math.max(...group.items.map((item2) => item2.distanceMeters ?? 0));
+    return `Lo m\xE1s cercano a este lugar, hasta ${distanceLabel(farthest).replace(/^A /, "")}. ${note}`;
+  }
+  function panelHtml(group, active, pathname, from) {
+    const copy = GROUPS[group.kind];
+    const lead = group.basis === "nearby" ? nearbyLead(group) : group.basis === "similar" ? copy.similarLead : copy.generalLead;
+    const demoPhotos = group.items.some((item2) => item2.card.photos.some((photo) => photo.includes("/media/gastronomia/")));
+    const credit = demoPhotos ? `<p class="suggestions__credit">Las fotos de comida son de demostraci\xF3n. <a href="${escapeHtml(withBase("/media/gastronomia/creditos.html", pathname))}">Cr\xE9ditos y licencias</a>.</p>` : "";
+    return `<div class="suggestions__group" role="tabpanel" id="suggestions-${group.kind}" aria-labelledby="suggestions-tab-${group.kind}" data-suggestion-group="${group.kind}" data-basis="${group.basis}"${active ? "" : " hidden"}>
+    <div class="suggestions__head">
+      <p class="suggestions__lead">${lead}</p>
+      <a class="suggestions__all" href="${escapeHtml(withBase(copy.href, pathname))}" aria-label="Ver todas: ${copy.general}">Ver todas</a>
+    </div>
+    <div class="suggestions__row">${group.items.map((item2) => miniCard(group, item2, pathname, from)).join("")}</div>
+    ${credit}
+  </div>`;
+  }
+  function miniCard(group, item2, pathname, from) {
+    const { card } = item2;
+    const photo = card.photos[0] ? `<img src="${escapeHtml(withBase(card.photos[0], pathname))}" alt="" loading="lazy">` : `<span class="card-sugerencia__initials" aria-hidden="true">${escapeHtml(card.initials)}</span>`;
+    const badge = group.kind === "activity" && card.badge ? `<span class="card-sugerencia__badge">${escapeHtml(card.badge)}</span>` : "";
+    const fact = item2.duration ? `<span class="card-sugerencia__fact" data-duration>${icon("clock")}${escapeHtml(item2.duration)}</span>` : item2.detail ? `<span class="card-sugerencia__fact">${group.kind === "activity" ? icon("pin") : ""}<span>${escapeHtml(item2.detail)}</span></span>` : "";
+    const price = group.kind === "stay" ? `<span class="card-sugerencia__price">${escapeHtml(shortPrice(card.priceLabel))}</span>` : "";
+    return `<a class="card-sugerencia card-sugerencia--${group.kind}" href="${escapeHtml(withBase(card.listingHref, pathname))}" data-category="${escapeHtml(card.category)}" data-id="${escapeHtml(card.id)}" data-source="cross_sell" data-preference-match="${escapeHtml(item2.preferenceMatch)}">
+    ${flagHtml(group, item2, from)}
+    <span class="card-sugerencia__main">
+      <span class="card-sugerencia__media">${photo}${badge}</span>
+      <span class="card-sugerencia__body">
+        <strong class="card-sugerencia__title">${escapeHtml(card.title)}</strong>
+        ${fact}
+        <span class="card-sugerencia__foot">${price}<span class="card-sugerencia__cta">${GROUPS[group.kind].action}${icon("arrow")}</span></span>
+      </span>
+    </span>
+  </a>`;
+  }
+  function flagHtml(group, item2, from) {
+    const mark = group.basis === "nearby" ? "pin" : group.basis === "similar" ? "check" : "star";
+    const text = item2.reasons.map(
+      (reason) => reason.key === "cercania" && item2.distanceMeters !== null ? `${distanceLabel(item2.distanceMeters)} ${from}` : reason.label
+    ).join(" \xB7 ");
+    return `<span class="card-sugerencia__flag" title="${escapeHtml(text)}">${icon(mark)}<span>${escapeHtml(text)}</span></span>`;
+  }
+  function bindSuggestions(root, onSelect) {
+    const tabs = Array.from(root.querySelectorAll("[data-suggestion-tab]"));
+    const panels = Array.from(root.querySelectorAll("[data-suggestion-group]"));
+    const select = (tab) => {
+      const kind = tab.dataset.suggestionTab || "";
+      for (const other of tabs) {
+        other.setAttribute("aria-selected", String(other === tab));
+        other.tabIndex = other === tab ? 0 : -1;
+      }
+      for (const panel of panels) panel.hidden = panel.dataset.suggestionGroup !== kind;
+      onSelect(kind);
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (event) => {
+        const targets = {
+          ArrowRight: (index + 1) % tabs.length,
+          ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1
+        };
+        if (!Object.prototype.hasOwnProperty.call(targets, event.key)) return;
+        event.preventDefault();
+        const next = tabs[targets[event.key]];
+        select(next);
+        next.focus();
+      });
+    });
   }
 
   // src/presentation/local-demo-auth.ts
@@ -23771,6 +24443,8 @@ ${body}`;
       app.coupons.clip(requested);
       clipped = requested;
     }
+    const groups = await app.suggestions.forListing(slug).catch(() => []);
+    let suggestionTab = "";
     const paint = (confirmation = "") => {
       root.innerHTML = `
       <article class="listing">
@@ -23789,10 +24463,10 @@ ${body}`;
               <img class="listing__avatar" src="${escapeHtml(withBase(listing.hostAvatarUrl || listing.hostAvatarPath || heroes[0]?.path || "", currentPathname()))}" alt="">
               <div><strong>${escapeHtml(listing.hostName)}</strong><p>Anfitri\xF3n en Epuy\xE9n</p></div>
             </section>
-            ${isStay ? `<p>${listing.maxGuests ?? "-"} hu\xE9spedes \xB7 ${listing.bedroomCount ?? "-"} dorm. \xB7 ${bedsLabel(listing.beds)} \xB7 ${listing.bathroomCount ?? "-"} ba\xF1os \xB7 ${escapeHtml(labelOf(PROPERTY_TYPES, listing.propertyType))}</p>
+            ${isStay ? `<p>${listing.maxGuests ?? "-"} hu\xE9spedes \xB7 ${listing.bedroomCount ?? "-"} dorm. \xB7 ${bedsLabel(listing.beds)} \xB7 ${listing.bathroomCount ?? "-"} ba\xF1os \xB7 ${escapeHtml(labelOf2(PROPERTY_TYPES, listing.propertyType))}</p>
                    <p>${stayRulesLabel(listing)}</p>
-                   <p>Idiomas: ${listing.hostLanguages.map((id) => labelOf(HOST_LANGUAGES, id)).filter(Boolean).join(", ") || "\u2014"}</p>
-                   <p>Destacados: ${listing.locationHighlights.map((id) => labelOf(LOCATION_HIGHLIGHTS, id)).filter(Boolean).join(", ") || "\u2014"}</p>` : ""}
+                   <p>Idiomas: ${listing.hostLanguages.map((id) => labelOf2(HOST_LANGUAGES, id)).filter(Boolean).join(", ") || "\u2014"}</p>
+                   <p>Destacados: ${listing.locationHighlights.map((id) => labelOf2(LOCATION_HIGHLIGHTS, id)).filter(Boolean).join(", ") || "\u2014"}</p>` : ""}
             <section><h2>Descripci\xF3n</h2><p>${escapeHtml(listing.description)}</p></section>
             <section><h2>Comodidades</h2>${groupHtml(listing.amenityGroups)}</section>
             <section><h2>Prestaciones</h2>${groupHtml(listing.offeringGroups)}</section>
@@ -23825,7 +24499,11 @@ ${body}`;
                ${listing.contactEmail ? ` \xB7 <a href="mailto:${escapeHtml(listing.contactEmail)}" data-contact-channel="email">Email</a>` : ""}</p>
           </aside>
         </div>
+        ${suggestionsHtml(groups, currentPathname(), listing.rubro, suggestionTab)}
       </article>`;
+      bindSuggestions(root, (kind) => {
+        suggestionTab = kind;
+      });
       root.querySelectorAll("[data-clip]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const id = btn.dataset.clip;
@@ -24226,7 +24904,7 @@ ${body}`;
     if (!groups.length) return "<p>Sin datos cargados.</p>";
     return groups.map((group) => `<h3>${escapeHtml(group.group)}</h3><ul>${group.items.map((item2) => `<li>${escapeHtml(item2.label)}</li>`).join("")}</ul>`).join("");
   }
-  function labelOf(rows, id) {
+  function labelOf2(rows, id) {
     return rows.find((row) => row.id === id)?.label ?? "";
   }
 })();

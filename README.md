@@ -55,6 +55,8 @@ Las dos tarjetas del lago/playas son contenido estático (ya no se scrapea Insta
 
 ## Log de cambios
 
+- mariano: 2026-12-30 — Las sugerencias de los micrositios pasan a mini tarjetas en pestañas, con motivo de recomendación y atributos de medición.
+- mariano: 2026-12-30 — Los micrositios suman sugerencias de Dónde comer, Dónde dormir y Qué hacer, por cercanía o por parecido.
 - mariano: 2026-12-29 — El cupón del home se rasga al hacer clic, se carga en el micrositio y se reclama al enviar la consulta.
 - mariano: 2026-12-29 — Los banners de Qué hacer se elevan y la foto se mueve al pasar el mouse.
 - mariano: 2026-12-29 — Los banners de Qué hacer usan la foto a pantalla completa, como las fichas, aunque la imagen se recorte.
