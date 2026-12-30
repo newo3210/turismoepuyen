@@ -499,6 +499,7 @@
   background: #16352a;
   color: #fff;
   text-decoration: none;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .v2-activity-banner img {
@@ -508,6 +509,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 0.35s ease;
 }
 
 .v2-activity-banner::after {
@@ -545,6 +547,36 @@
 .v2-activity-banner:hover strong,
 .v2-activity-banner:focus strong {
   color: #fff;
+}
+
+.v2-activity-banner:hover,
+.v2-activity-banner:focus {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(22, 53, 42, 0.18);
+}
+
+.v2-activity-banner:hover img,
+.v2-activity-banner:focus img {
+  transform: scale(1.05);
+}
+
+.v2-activity-banner:focus-visible {
+  outline: 3px solid #c9823c;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2-activity-banner,
+  .v2-activity-banner img {
+    transition: none;
+  }
+
+  .v2-activity-banner:hover,
+  .v2-activity-banner:focus,
+  .v2-activity-banner:hover img,
+  .v2-activity-banner:focus img {
+    transform: none;
+  }
 }
 
 .v2-map,
