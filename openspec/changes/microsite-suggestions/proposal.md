@@ -7,7 +7,8 @@ A listing microsite ends at its own content. Visitors who open a stay or a food 
 - Add a suggestions area at the bottom of each microsite, split into Dónde comer, Dónde dormir, and Qué hacer.
 - Pick the other rubros by distance on the map, starting from a 600 m radius.
 - Pick the same rubro by shared preferences.
-- Reuse the V2 stay, food, and activity cards.
+- Show suggestions as compact horizontal mini cards inside one titled section with tabs per rubro.
+- Give each mini card a flag that explains the match, and expose tracking attributes for a later Meta Pixel.
 
 ## Capabilities
 

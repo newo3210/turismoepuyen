@@ -21,7 +21,7 @@ import {
 } from "./browser-store";
 import { catalogIconSvg } from "./catalog-icons";
 import { currentPathname, listingSlugFromPath, withBase } from "./site-path";
-import { suggestionsHtml, type CardRenderer } from "./suggestions-view";
+import { bindSuggestions, suggestionsHtml } from "./suggestions-view";
 import {
   clearDemoAuthToken,
   localDemoChangePassword,
@@ -298,11 +298,9 @@ async function renderListing(app: App) {
     clipped = requested;
   }
 
-  // Suggestions - built once so repaints keep them; a failure never blocks the listing.
-  const cards = (window as Window & { TURISMO_V2_CARDS?: CardRenderer }).TURISMO_V2_CARDS;
+  // Suggestions - built once and the open tab survives repaints; a failure never blocks the listing.
   const groups = await app.suggestions.forListing(slug).catch(() => []);
-  const suggestions = suggestionsHtml(groups, currentPathname(), cards);
-  cards?.bind(document);
+  let suggestionTab = "";
 
   const paint = (confirmation = "") => {
     root.innerHTML = `
@@ -384,8 +382,11 @@ async function renderListing(app: App) {
                ${listing.contactEmail ? ` · <a href="mailto:${escapeHtml(listing.contactEmail)}" data-contact-channel="email">Email</a>` : ""}</p>
           </aside>
         </div>
-        ${suggestions}
+        ${suggestionsHtml(groups, currentPathname(), listing.rubro, suggestionTab)}
       </article>`;
+    bindSuggestions(root, (kind) => {
+      suggestionTab = kind;
+    });
     // Coupon load - clip stores the id and does not consume stock.
     root.querySelectorAll("[data-clip]").forEach((btn) => {
       btn.addEventListener("click", () => {

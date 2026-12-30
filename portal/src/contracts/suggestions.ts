@@ -14,6 +14,9 @@ export const activitySchema = z.object({
   excerpt: z.string(),
   photo: z.string(),
   href: z.string().min(1),
+  category: z.string().min(1),
+  detail: z.string().min(1),
+  duration: z.string().optional(),
   points: z.array(geoPointSchema).min(1),
   source: z.string().min(1),
   sameAsSlug: z.string().optional(),
@@ -26,11 +29,17 @@ export type Activity = z.infer<typeof activitySchema>;
 export type SuggestionKind = "stay" | "food" | "activity";
 export type SuggestionBasis = "nearby" | "similar" | "general";
 
-// Suggestion item - card data plus distance and shared traits.
+// Match reason - stable tracking key plus the visitor-facing label.
+export type MatchReason = { key: string; label: string };
+
+// Suggestion item - card data, match reasons, and the few facts a mini card shows.
 export type SuggestionItem = {
   card: CatalogCardView;
   distanceMeters: number | null;
-  shared: string[];
+  reasons: MatchReason[];
+  preferenceMatch: string;
+  detail: string;
+  duration: string;
 };
 
 // Suggestion group - one rubro block at the bottom of a microsite.

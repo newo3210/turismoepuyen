@@ -7,7 +7,7 @@ import { MemoryPortalRepository } from "../src/repositories/memory-repository";
 import { emptyState } from "../src/repositories/portal-repository";
 import { blankListing } from "../src/services/admin-service";
 import { buildSuggestions, distanceMeters } from "../src/services/suggestion-service";
-import { distanceLabel, suggestionsHtml } from "../src/presentation/suggestions-view";
+import { distanceLabel, shortPrice, suggestionsHtml } from "../src/presentation/suggestions-view";
 import { ACTIVITIES } from "../src/catalog/activities";
 import { activitySchema } from "../src/contracts/suggestions";
 
@@ -34,7 +34,7 @@ function add(state: PortalState, slug: string, rubro: Rubro, fields: Partial<Lis
 }
 
 function activity(id: string, meters: number, sameAsSlug?: string): Activity {
-  return { id, title: id, excerpt: "Texto", photo: "/a.jpg", href: "/actividades/", points: [north(meters)], source: "test", sameAsSlug };
+  return { id, title: id, excerpt: "Texto", photo: "/a.jpg", href: "/actividades/", category: "Naturaleza", detail: "Puerto Bonito", points: [north(meters)], source: "test", sameAsSlug };
 }
 
 const ids = (group: { items: Array<{ card: { id: string } }> }) => group.items.map((item) => item.card.id);
@@ -82,7 +82,7 @@ describe("microsite suggestions", () => {
     add(state, "related", "food", { ...north(2000), categories: ["Pizzería"] });
     const [food] = buildSuggestions(state, "f1", []);
     expect(ids(food)).toEqual(["same", "related", "near"]);
-    expect(food.items[0].shared).toContain("Rotisería");
+    expect(food.items[0].reasons[0]).toEqual({ key: "rotiseria", label: "También rotisería" });
   });
 
   it("ranks similar stays by property type and capacity", () => {
@@ -92,7 +92,7 @@ describe("microsite suggestions", () => {
     add(state, "cabin", "stay", { ...north(5000), propertyType: "cabin", maxGuests: 6 });
     const [stay] = buildSuggestions(state, "s1", []);
     expect(ids(stay)).toEqual(["cabin", "hostel"]);
-    expect(stay.items[0].shared).toContain("Cabaña");
+    expect(stay.items[0].reasons.map((row) => row.key)).toContain("misma-categoria");
   });
 
   it("excludes unpublished, disabled, and same-place entries", () => {
@@ -145,6 +145,82 @@ describe("microsite suggestions", () => {
     expect(html).toContain('href="/turismoepuyen/prestadores/f100/"');
     expect(html).toContain("&lt;b&gt;x&lt;/b&gt;");
     expect(suggestionsHtml([], "/")).toBe("");
+  });
+
+  it("leads similar stays with distinctive shared preferences", () => {
+    const state = emptyState();
+    add(state, "s1", "stay", { pets: true, locationHighlights: ["waterfront"] });
+    add(state, "s2", "stay", { pets: true, locationHighlights: ["waterfront"] });
+    const [stay] = buildSuggestions(state, "s1", []);
+    expect(stay.items[0].reasons).toEqual([
+      { key: "pet-friendly", label: "También acepta mascotas" },
+      { key: "vista-lago", label: "Vista al lago" },
+    ]);
+  });
+
+  it("gives every seeded suggestion a reason and a tracking key", async () => {
+    const seed = JSON.parse(readFileSync("public/data/seed.json", "utf8")) as PortalState;
+    const app = createPortalApp(new MemoryPortalRepository(seed));
+    for (const provider of seed.providers) {
+      const groups = await app.suggestions.forListing(provider.slug);
+      for (const item of groups.flatMap((g) => g.items)) {
+        expect(item.reasons.length).toBeGreaterThan(0);
+        expect(item.reasons.length).toBeLessThanOrEqual(2);
+        expect(item.preferenceMatch).toMatch(/^[a-z0-9-]+(,[a-z0-9-]+)?$/);
+      }
+    }
+  });
+
+  it("exposes cross-sell tracking attributes on each mini card", () => {
+    const state = emptyState();
+    add(state, "s1", "stay", { locationHighlights: ["waterfront"] });
+    add(state, "s2", "stay", { locationHighlights: ["waterfront"], approximatePriceText: "ARS 46.500" });
+    add(state, "f1", "food", { ...north(300), categories: ["Regional"] });
+    const html = suggestionsHtml(buildSuggestions(state, "s1", [activity("a1", 200)]), "/", "stay");
+    const cards = html.match(/<a class="card-sugerencia[^>]*>/g) ?? [];
+    expect(cards).toHaveLength(3);
+    for (const card of cards) {
+      expect(card).toContain('data-source="cross_sell"');
+      expect(card).toMatch(/data-category="(alojamiento|gastronomia|actividades)"/);
+      expect(card).toMatch(/data-id="[^"]+"/);
+      expect(card).toMatch(/data-preference-match="[^"]+"/);
+    }
+    expect(html).toContain('data-preference-match="cercania,regional"');
+    expect(html).toMatch(/data-preference-match="vista-lago/);
+    expect(html).toContain("A 300 m de este alojamiento");
+    expect(html).toContain("Desde $46.500");
+    expect(html).not.toMatch(/Abierto|\/noche/);
+  });
+
+  it("renders a titled tabbed section and keeps the selected tab", () => {
+    const state = emptyState();
+    add(state, "s1", "stay");
+    add(state, "s2", "stay");
+    add(state, "f1", "food");
+    const groups = buildSuggestions(state, "s1", []);
+    const html = suggestionsHtml(groups, "/", "stay");
+    expect(html).toContain("Para combinar con tu estadía");
+    expect(html).toMatch(/data-suggestion-tab="food"[^>]*aria-selected="true"/);
+    expect(html).toMatch(/data-suggestion-group="stay"[^>]*hidden/);
+    expect(html).toContain("Ver todas");
+    const next = suggestionsHtml(groups, "/", "stay", "stay");
+    expect(next).toMatch(/data-suggestion-tab="stay"[^>]*aria-selected="true"/);
+    expect(next).not.toMatch(/data-suggestion-group="stay"[^>]*hidden/);
+    expect(suggestionsHtml(groups, "/", "food")).toContain("Para combinar con tu visita");
+  });
+
+  it("shows an activity duration only when it is published", () => {
+    const state = emptyState();
+    add(state, "s1", "stay");
+    const timed = { ...activity("a1", 100), duration: "1 h aprox." };
+    const html = suggestionsHtml(buildSuggestions(state, "s1", [timed, activity("a2", 200)]), "/", "stay");
+    expect(html.match(/data-duration/g)).toHaveLength(1);
+    expect(html).toContain("Puerto Bonito");
+  });
+
+  it("shortens prices", () => {
+    expect(shortPrice("Desde ARS 46.500")).toBe("Desde $46.500");
+    expect(shortPrice("Consultar precio")).toBe("Consultar precio");
   });
 
   it("formats distances for visitors", () => {

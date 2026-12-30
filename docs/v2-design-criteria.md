@@ -21,6 +21,7 @@ After the arrival, the site behaves as a service catalog:
 6. Coupon and offer modules on the home, using the existing coupon rules.
 7. Public provider label: "Registrá tu alojamiento", not "Portal Prestadores".
 8. Catalog cards share one grid size. Mixed-size horizontal modules are not the catalog language.
+9. Microsite suggestions are the exception: compact horizontal mini cards in a tabbed section, each with a match flag and cross-sell tracking attributes.
 
 ## Do not copy
 

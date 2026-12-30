@@ -39,3 +39,28 @@ Suggestions SHALL exclude the current listing, unpublished listings, and disable
 #### Scenario: Unpublished neighbor
 - **WHEN** a nearby listing is unpublished
 - **THEN** it does not appear in any group
+
+### Requirement: Compact suggestion cards
+Suggestions SHALL appear in one titled section with a tab per group and a link to the full directory. Each suggestion SHALL use a compact horizontal card with a link-style action. Desktop SHALL show three cards in a row and mobile SHALL show a horizontally scrollable row.
+
+#### Scenario: Switching tabs
+- **WHEN** a visitor selects another tab
+- **THEN** only that group's cards are visible and the selection survives a repaint of the microsite
+
+#### Scenario: Missing catalog data
+- **WHEN** the catalog has no opening hours or duration for a suggestion
+- **THEN** the card shows no open badge and no duration
+
+### Requirement: Match flag
+Each suggestion card SHALL show a flag with up to two reasons that explain why it was suggested.
+
+#### Scenario: Shared pet policy
+- **WHEN** the current stay and a suggested stay both accept pets
+- **THEN** the flag says that the suggestion also accepts pets
+
+### Requirement: Cross-sell tracking attributes
+Each suggestion card SHALL expose `data-category`, `data-id`, `data-source="cross_sell"`, and `data-preference-match`.
+
+#### Scenario: Shared lake view
+- **WHEN** a stay is suggested because both stays are on the waterfront
+- **THEN** `data-preference-match` contains `vista-lago`
